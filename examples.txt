@@ -1,0 +1,41 @@
+Item Class: Amulets
+Rarity: Rare
+Storm Locket
+Amber Amulet
+--------
+Requires: Level 60
+--------
+Item Level: 82
+--------
+Allocates Explosive Impact (enchant)
+--------
++15 to Strength (implicit)
+--------
++54 to maximum Energy Shield
+19% increased Rarity of Items found
++3 to Level of all Projectile Skills
++33 to Dexterity
++23% to Chaos Resistance
++40 to Spirit
+
+Item Class: Body Armours
+Rarity: Rare
+Maelstrom Guardian
+Runeforged Hardleather Coat
+--------
+Quality: +20%
+Evasion Rating: 1184
+Runic Ward: 140
+--------
+Requires: Level 58, 92 Dex
+--------
+Item Level: 82
+--------
+Gain Deflection Rating equal to 17% of Evasion Rating (implicit)
+--------
++226 to Evasion Rating
+67% increased Evasion Rating
++27 to maximum Life
++27% to Fire Resistance
++20% to Cold Resistance
++21% to Lightning Resistance

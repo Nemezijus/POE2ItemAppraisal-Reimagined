@@ -1,0 +1,39 @@
+{
+ "profiles":{
+ "Defence":["Helmets","Body Armours"],
+ "Mobility":["Boots"],
+ "Attack gloves":["Gloves"],
+ "Block":["Shields","Tower Shields","Crest Shields","Bucklers","Targes"],
+ "Caster":["Wands","Staves","Foci","Focuses","Staffs"],
+ "Minions":["Sceptres","Scepters"],
+ "Martial":["Bows","Crossbows","Quarterstaves","One Hand Maces","Two Hand Maces","One Hand Swords","Two Hand Swords","One Hand Axes","Two Hand Axes","Flails","Claws","Daggers","Spears","Talismans","Traps","Quarterstaffs","One Handed Maces","Two Handed Maces"],
+ "Projectile":["Quivers"],
+ "Utility":["Belts"],
+ "Skill amulet":["Amulets"],
+ "Attack ring":["Rings"],
+ "Recovery":["Life Flasks","Mana Flasks","Flasks","Charms"],
+ "Passive":["Jewels","Abyss Jewels","Time-Lost Jewels"]
+ },
+ "priorities":{
+ "Defence":["defence","life","spirit","levels","deflection","elemental mitigation","resist","rarity"],
+ "Mobility":["movement","life","resist","defence","attribute","rarity"],
+ "Attack gloves":["speed","hit","life","resist","defence","attribute","rarity","accuracy"],
+ "Block":["block","defence","resist","life","levels","spirit","physical"],
+ "Caster":["levels","spell","cast","critical","mana","element","defence","resist","spirit","gain"],
+ "Minions":["levels","minions","spirit","allies","mana","cast"],
+ "Martial":["physical","hit","speed","critical","levels","accuracy","element","gain","projectiles","trap"],
+ "Projectile":["levels","hit","speed","critical","projectiles","physical","accuracy","life","element","gain"],
+ "Utility":["life","resist","attribute","charm","flask","defence","mana"],
+ "Skill amulet":["levels","spirit","life","resist","attribute","rarity","defence","spell","cast","critical","mana"],
+ "Attack ring":["hit","life","resist","attribute","rarity","mana","element","cast","speed"],
+ "Recovery":["charges","duration","recovery","utility"],
+ "Passive":["critical","speed","cast","spell","physical","life","mana","defence","resist","minions","element","projectiles","block","damage","attribute","trap"]
+ },
+ "minimumCraftLevel":75,
+ "preferredRanks":["A","B"],
+ "ranges":{
+ "Boots":{"movement":[[35,35,82],[30,30,65],[25,25,46],[20,20,33],[15,15,16],[10,10,1]]},
+ "Amulets":{"spirit":[[47,50,54],[43,46,46],[38,42,33],[34,37,25],[30,33,16]],"flat ES":[[80,89,80],[71,79,70],[62,70,65],[52,61,54],[42,51,46],[34,41,33],[25,33,25],[21,24,16],[15,20,11],[8,14,1]],"dexterity":[[31,33,74],[28,30,66],[25,27,55],[21,24,44],[17,20,33],[13,16,22],[9,12,11],[5,8,1]],"projectile levels":[[3,3,75],[2,2,41],[1,1,5]]},
+ "Body Armours":{"flat evasion":[[262,300,79],[235,261,75],[208,234,65],[177,207,60],[147,176,54],[117,146,46],[88,116,33],[67,87,25],[47,66,16],[19,46,8],[11,18,1]],"life":[[225,250,80],[200,224,75],[180,199,70],[160,179,65],[140,159,60],[120,139,54],[100,119,46],[80,99,38],[60,79,33],[40,59,24],[30,39,16],[20,29,6],[10,19,1]]}
+ }
+}

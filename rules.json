@@ -1,0 +1,23 @@
+{
+ "version":"1.0.1 target · revision 1",
+ "league":"Conquerors of Wraeclast",
+ "source":"User brief, PoE2DB, MetaBot 1.0.0b. See README for scope.",
+ "recipes":[
+  ["Helmets","ES helmet",78,["Ancestral Tiara","Kamasan Tiara"],["flat ES","increased ES","hybrid ES"],["resists","rarity","minions","critical"]],
+  ["Rings","Attack ring",75,["Ruby Ring","Gold Ring","Prismatic Ring","Topaz Ring","Sapphire Ring"],["physical attack","fire attack","cold attack","lightning attack","life","fire scaling"],["resists","rarity","strength","dexterity"]],
+  ["Body Armours","Armour chest",81,["Warlord Cuirass","Ornate Plate"],["increased armour","flat armour","hybrid armour","life"],["elemental mitigation","resists"]],
+  ["Body Armours","Evasion chest",81,["Slipstrike Vest","Corsair Coat"],["increased evasion","flat evasion","hybrid evasion","life"],["deflection","resists"]],
+  ["Body Armours","Evasion + ES chest",81,["Rambler Jacket"],["life","flat ES","flat evasion","increased ES","increased evasion","mixed defence"],["resists","deflection"]]
+ ],
+ "ranges":{
+ "flat ES":[[61,73,60],[48,60,54],[42,47,46],[36,41,33],[31,35,25],[25,30,16],[18,24,8],[10,17,1]],
+ "increased ES":[[92,100,65],[80,91,60],[68,79,54],[56,67,46],[43,55,33],[27,42,16],[15,26,2]],
+ "element":[[41,45,82],[36,40,71],[31,35,60],[26,30,48],[21,25,36],[16,20,24],[11,15,12],[6,10,1]],
+ "chaos":[[24,27,81],[20,23,68],[16,19,56],[12,15,44],[8,11,30],[4,7,16]],
+ "deflection":[[24,26,81]],"elemental mitigation":[[44,50,81]],
+ "increased armour":[[101,110,75]],"increased evasion":[[101,110,75],[92,100,65],[80,91,60],[68,79,54],[56,67,46],[43,55,33],[27,42,16],[15,26,2]]
+ },
+ "elementUnlocks":{"cold":[82,71,60,50,38,26,14,1],"lightning":[82,71,60,49,37,25,13,1]},
+ "ringPhysical":[[12,19,22,32,75],[10,15,18,26,65]],
+ "essences":{"fire":"Greater Essence of Insulation","cold":"Greater Essence of Thawing","lightning":"Greater Essence of Grounding"}
+}

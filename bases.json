@@ -1,0 +1,736 @@
+{
+  "ranks": {
+    "Amethyst Ring": "A",
+    "Breach Ring": "A",
+    "Gold Amulet": "A",
+    "Prismatic Ring": "A",
+    "Solar Amulet": "A",
+    "Amber Amulet": "B",
+    "Azure Amulet": "B",
+    "Bloodstone Amulet": "B",
+    "Gold Ring": "B",
+    "Jade Amulet": "B",
+    "Lapis Amulet": "B",
+    "Lunar Amulet": "B",
+    "Pearl Ring": "B",
+    "Plate Belt": "B",
+    "Ruby Ring": "B",
+    "Sapphire Ring": "B",
+    "Stellar Amulet": "B",
+    "Topaz Ring": "B",
+    "Unset Ring": "B",
+    "Utility Belt": "B",
+    "Crimson Amulet": "C",
+    "Double Belt": "C",
+    "Emerald Ring": "C",
+    "Fine Belt": "C",
+    "Heavy Belt": "C",
+    "Iron Ring": "C",
+    "Lazuli Ring": "C",
+    "Long Belt": "C",
+    "Rawhide Belt": "C",
+    "Linen Belt": "D",
+    "Mail Belt": "D",
+    "Ornate Belt": "D",
+    "Wide Belt": "D",
+    "Abyssal Cuirass": "A",
+    "Adherent Cuffs": "A",
+    "Akoyan Spear": "A",
+    "Alpha Talisman": "A",
+    "Amphora Trap": "A",
+    "Ancestral Tiara": "A",
+    "Assassin Garb": "A",
+    "Balanced Longsword": "A",
+    "Blacksteel Crest Shield": "A",
+    "Blacksteel Gauntlets": "A",
+    "Blacksteel Sabatons": "A",
+    "Chiming Staff": "A",
+    "Chronal Sceptre": "A",
+    "Cinquedea": "A",
+    "Conjurer Mantle": "A",
+    "Corsair Coat": "A",
+    "Cryptic Crown": "A",
+    "Cryptic Leggings": "A",
+    "Daggerfoot Shoes": "A",
+    "Dark Blade": "A",
+    "Dastard Armour": "A",
+    "Death Mail": "A",
+    "Desert Buckler": "A",
+    "Desolate Crossbow": "A",
+    "Drakeskin Boots": "A",
+    "Dreaming Quarterstaff": "A",
+    "Dueling Wand": "A",
+    "Extravagant Crossbow": "A",
+    "Falconer's Jacket": "A",
+    "Flanged Mace": "A",
+    "Flying Spear": "A",
+    "Freebooter Cap": "A",
+    "Galvanic Wand": "A",
+    "Giant Maul": "A",
+    "Gladiatorial Helm": "A",
+    "Golden Targe": "A",
+    "Greatsword": "A",
+    "Grinning Mask": "A",
+    "Holy Longsword": "A",
+    "Honed Dagger": "A",
+    "Imperial Greathelm": "A",
+    "Jade Talisman": "A",
+    "Kalguuran Shortsword": "A",
+    "Maji Talisman": "A",
+    "Marauding Mace": "A",
+    "Massive Greathammer": "A",
+    "Massive Mitts": "A",
+    "Masterwork Trap": "A",
+    "Mechanised Trap": "A",
+    "Messer": "A",
+    "Molten Shortsword": "A",
+    "Obliterator Bow": "A",
+    "Omen Sceptre": "A",
+    "Plate Piercer": "A",
+    "Polished Bracers": "A",
+    "Primed Quiver": "A",
+    "Rattling Sceptre": "A",
+    "Razor Quarterstaff": "A",
+    "Roaring Staff": "A",
+    "Sanctified Staff": "A",
+    "Secured Wraps": "A",
+    "Sekhema Sandals": "A",
+    "Siege Crossbow": "A",
+    "Sinister Quarterstaff": "A",
+    "Sirenscale Gloves": "A",
+    "Skullcrusher Quarterstaff": "A",
+    "Slipstrike Vest": "A",
+    "Storm Dagger": "A",
+    "Tasalian Focus": "A",
+    "Tasalian Greaves": "A",
+    "Tawhoan Tower Shield": "A",
+    "Tyrant Blade": "A",
+    "Vile Robe": "A",
+    "Visceral Quiver": "A",
+    "Warlord Cuirass": "A",
+    "Warmonger Bow": "A",
+    "Withered Wand": "A",
+    "Wolfskin Mantle": "A",
+    "Acrid Wand": "B",
+    "Aegis Quarterstaff": "B",
+    "Akoyan Club": "B",
+    "Ancestral Sword": "B",
+    "Ancient Buckler": "B",
+    "Ancient Cuffs": "B",
+    "Apostle Leggings": "B",
+    "Ashbark Talisman": "B",
+    "Attuned Wand": "B",
+    "Austere Garb": "B",
+    "Barbed Bracers": "B",
+    "Baroque Targe": "B",
+    "Bolting Quarterstaff": "B",
+    "Cavalry Boots": "B",
+    "Champion Helm": "B",
+    "Charged Dirk": "B",
+    "Charmed Shoes": "B",
+    "Cinched Boots": "B",
+    "Commander Gauntlets": "B",
+    "Cryptic Helm": "B",
+    "Cultist Gauntlets": "B",
+    "Death Mantle": "B",
+    "Desert Cap": "B",
+    "Divine Crown": "B",
+    "Dragonscale Boots": "B",
+    "Elegant Crossbow": "B",
+    "Elegant Wraps": "B",
+    "Fang Talisman": "B",
+    "Faridun Mask": "B",
+    "Feathered Raiment": "B",
+    "Flexed Crossbow": "B",
+    "Flowing Raiment": "B",
+    "Fortified Hammer": "B",
+    "Fortress Sabatons": "B",
+    "Fortress Tower Shield": "B",
+    "Frigid Wand": "B",
+    "Fungal Talisman": "B",
+    "Gelid Staff": "B",
+    "Gemini Bow": "B",
+    "Gemini Crossbow": "B",
+    "Gleaming Cuffs": "B",
+    "Grand Bracers": "B",
+    "Grand Spear": "B",
+    "Guardian Bow": "B",
+    "Heavy Trap": "B",
+    "Hexed Blade": "B",
+    "Imperial Sword": "B",
+    "Infernal Crossbow": "B",
+    "Kamasan Tiara": "B",
+    "Khanda": "B",
+    "Lethal Trap": "B",
+    "Leyline Focus": "B",
+    "Luxurious Slippers": "B",
+    "Masked Greathelm": "B",
+    "Mortuary Sword": "B",
+    "Noble Sabatons": "B",
+    "Opulent Gloves": "B",
+    "Ornate Greaves": "B",
+    "Ornate Knife": "B",
+    "Ornate Mitts": "B",
+    "Ornate Plate": "B",
+    "Overclad Armour": "B",
+    "Paragon Greathelm": "B",
+    "Paralysing Staff": "B",
+    "Penetrating Quiver": "B",
+    "Quickslip Shoes": "B",
+    "Rambler Jacket": "B",
+    "Reaping Staff": "B",
+    "Regalia Longsword": "B",
+    "Rending Staff": "B",
+    "Ritual Dagger": "B",
+    "Sabre": "B",
+    "Sacramental Robe": "B",
+    "Sacred Focus": "B",
+    "Sacred Maul": "B",
+    "Saintly Crown": "B",
+    "Sandsworn Sandals": "B",
+    "Searing Wand": "B",
+    "Seastorm Mantle": "B",
+    "Shrine Sceptre": "B",
+    "Siphoning Wand": "B",
+    "Soaring Mask": "B",
+    "Soaring Spear": "B",
+    "Soaring Targe": "B",
+    "Sorcerous Tiara": "B",
+    "Spectral Kris": "B",
+    "Spiked Spear": "B",
+    "Stalking Bracers": "B",
+    "Stalking Spear": "B",
+    "Stoic Sceptre": "B",
+    "Striking Quarterstaff": "B",
+    "Swiftstalker Coat": "B",
+    "Tawhoan Greatclub": "B",
+    "Temple Spear": "B",
+    "Thane Mail": "B",
+    "Thunder Talisman": "B",
+    "Torment Club": "B",
+    "Totemic Greatclub": "B",
+    "Toxic Quiver": "B",
+    "Trapper Hood": "B",
+    "Trarthan Cannon": "B",
+    "Umbral Garb": "B",
+    "Utzaal Cuirass": "B",
+    "Vaal Crest Shield": "B",
+    "Vaal Gloves": "B",
+    "Vaal Greaves": "B",
+    "Vaal Mitts": "B",
+    "Vaal Tower Shield": "B",
+    "Vaal Wraps": "B",
+    "Volant Quiver": "B",
+    "Voltaic Trap": "B",
+    "Warbow": "B",
+    "Warlock Leggings": "B",
+    "Woven Cap": "B",
+    "Wyrmscale Coat": "B",
+    "Adorned Coat": "C",
+    "Adorned Gloves": "C",
+    "Aegis Buckler": "C",
+    "Aeonic Quarterstaff": "C",
+    "Anvil Maul": "C",
+    "Arcane Raiment": "C",
+    "Archon Crown": "C",
+    "Arsonist's Trap": "C",
+    "Ashen Staff": "C",
+    "Belted Coat": "C",
+    "Blacksteel Tower Shield": "C",
+    "Bladed Shoes": "C",
+    "Bold Sabatons": "C",
+    "Bone Wand": "C",
+    "Bound Cuffs": "C",
+    "Bound Sandals": "C",
+    "Brigand Mask": "C",
+    "Bulwark Greaves": "C",
+    "Chieftain Bow": "C",
+    "Clasped Sceptre": "C",
+    "Clockwork Trap": "C",
+    "Commander Sword": "C",
+    "Condemned Talisman": "C",
+    "Conqueror Plate": "C",
+    "Corvus Mantle": "C",
+    "Covert Hood": "C",
+    "Crescent Dagger": "C",
+    "Crown Mace": "C",
+    "Death Mask": "C",
+    "Destroyer Mitts": "C",
+    "Dread Longsword": "C",
+    "Druidic Crown": "C",
+    "Druidic Focus": "C",
+    "Druidic Staff": "C",
+    "Elaborate Sandals": "C",
+    "Embroidered Boots": "C",
+    "Engraved Bracers": "C",
+    "Engraved Crossbow": "C",
+    "Enlightened Robe": "C",
+    "Faithful Leggings": "C",
+    "Fanatic Bow": "C",
+    "Fanatic Greathammer": "C",
+    "Gallant Helm": "C",
+    "Goliath Greathelm": "C",
+    "Grand Targe": "C",
+    "Grim Gloves": "C",
+    "Guardian Greathelm": "C",
+    "Guardian Spear": "C",
+    "Gutspike Buckler": "C",
+    "Hardened Bracers": "C",
+    "Heroic Armour": "C",
+    "Hook Trap": "C",
+    "Intricate Crest Shield": "C",
+    "Intricate Crossbow": "C",
+    "Ironwood Greathammer": "C",
+    "Jaw Trap": "C",
+    "Knightly Mitts": "C",
+    "Leatherplate Boots": "C",
+    "Lithe Blade": "C",
+    "Lunar Quarterstaff": "C",
+    "Machete": "C",
+    "Magus Tiara": "C",
+    "Maji Platemail": "C",
+    "Mammoth Targe": "C",
+    "Midnight Dirk": "C",
+    "Molten Hammer": "C",
+    "Oracular Focus": "C",
+    "Orichalcum Spear": "C",
+    "Ornate Buckler": "C",
+    "Ornate Gauntlets": "C",
+    "Ornate Longsword": "C",
+    "Parrying Dagger": "C",
+    "Pearl Buckler": "C",
+    "Pious Leggings": "C",
+    "Pious Quarterstaff": "C",
+    "Plumed Cap": "C",
+    "Pronged Spear": "C",
+    "Pyrophyte Staff": "C",
+    "Reckoner Jacket": "C",
+    "Refined Trap": "C",
+    "Righteous Cuffs": "C",
+    "Royal Tower Shield": "C",
+    "Ruination Maul": "C",
+    "Runic Shortsword": "C",
+    "Seaglass Spear": "C",
+    "Sekheman Crest Shield": "C",
+    "Signet Cuffs": "C",
+    "Simple Dagger": "C",
+    "Skycrown Tiara": "C",
+    "Sleek Jacket": "C",
+    "Soldier Cuirass": "C",
+    "Spiny Talisman": "C",
+    "Steelmail Gauntlets": "C",
+    "Stout Crossbow": "C",
+    "Strife Pick": "C",
+    "Temporal Blade": "C",
+    "Totemic Greaves": "C",
+    "Tournament Mail": "C",
+    "Two-Point Quiver": "C",
+    "Utility Wraps": "C",
+    "Vampiric Sword": "C",
+    "Venerated Mantle": "C",
+    "Veteran Sabatons": "C",
+    "Volatile Wand": "C",
+    "Voltaic Staff": "C",
+    "Wanderer Shoes": "C",
+    "War Wraps": "C",
+    "Warded Helm": "C",
+    "Warmonger Greathelm": "C",
+    "Wildwood Talisman": "C",
+    "Wrath Sceptre": "C",
+    "Zenith Vestments": "C",
+    "Anima Quarterstaff": "D",
+    "Attuned Focus": "D",
+    "Aureate Targe": "D",
+    "Blunt Quiver": "D",
+    "Buckled Wraps": "D",
+    "Burnished Gauntlets": "D",
+    "Cavalry Bow": "D",
+    "Closed Helm": "D",
+    "Conscripted Instrument": "D",
+    "Corsair Cap": "D",
+    "Covered Sabatons": "D",
+    "Cursed Blade": "D",
+    "Decorated Helm": "D",
+    "Defiant Tower Shield": "D",
+    "Deified Crest Shield": "D",
+    "Detailed Mitts": "D",
+    "Edged Buckler": "D",
+    "Embroidered Gloves": "D",
+    "Empyreal Crest Shield": "D",
+    "Esoteric Crossbow": "D",
+    "Execratus Hammer": "D",
+    "Exquisite Vest": "D",
+    "Fierce Greathelm": "D",
+    "Fine Bracers": "D",
+    "Flamberge": "D",
+    "Flared Boots": "D",
+    "Flax Sandals": "D",
+    "Flexile Sabatons": "D",
+    "Furtive Wraps": "D",
+    "Gilded Vestments": "D",
+    "Gilt Leggings": "D",
+    "Gladiator Armour": "D",
+    "Glorious Plate": "D",
+    "Goldcast Cuffs": "D",
+    "Gothic Sword": "D",
+    "Graceful Quarterstaff": "D",
+    "Hardleather Coat": "D",
+    "Havoc Raiment": "D",
+    "Heavy Bow": "D",
+    "Helix Spear": "D",
+    "Hungering Longsword": "D",
+    "Hunting Shoes": "D",
+    "Intricate Gloves": "D",
+    "Ironwood Shortbow": "D",
+    "Jade Tiara": "D",
+    "Kalguuran Cuffs": "D",
+    "Lamellar Mail": "D",
+    "Laminate Buckler": "D",
+    "Lavish Crown": "D",
+    "Lead Trap": "D",
+    "Leatherbound Hood": "D",
+    "Lizardscale Boots": "D",
+    "Lumbering Talisman": "D",
+    "Lumen Mace": "D",
+    "Mail Breaker": "D",
+    "Medallion Trap": "D",
+    "Monastic Garb": "D",
+    "Mosaic Targe": "D",
+    "Noble Circlet": "D",
+    "Pauascale Gloves": "D",
+    "Phalanx Tower Shield": "D",
+    "Phantom Kris": "D",
+    "Plate Gauntlets": "D",
+    "Precise Greathammer": "D",
+    "Radiant Focus": "D",
+    "Reefsteel Greaves": "D",
+    "Revered Vestments": "D",
+    "Roaring Talisman": "D",
+    "Sentinel Greathelm": "D",
+    "Serrated Quiver": "D",
+    "Shaded Mask": "D",
+    "Smooth Quarterstaff": "D",
+    "Solid Mask": "D",
+    "Spined Bracers": "D",
+    "Spiral Wraps": "D",
+    "Steelpoint Shoes": "D",
+    "Strider Vest": "D",
+    "Striking Spear": "D",
+    "Studded Sandals": "D",
+    "Titan Mitts": "D",
+    "Twilight Tiara": "D",
+    "Velour Shoes": "D",
+    "Velvet Cap": "D",
+    "Weaver Leggings": "D",
+    "Wingbeat Talisman": "D"
+  },
+  "economy": {
+    "Abyssal Cuirass": [
+      [
+        82,
+        "A"
+      ]
+    ],
+    "Ancestral Tiara": [
+      [
+        82,
+        "A"
+      ]
+    ],
+    "Gold Amulet": [
+      [
+        82,
+        "A"
+      ],
+      [
+        81,
+        "A"
+      ],
+      [
+        79,
+        "B"
+      ]
+    ],
+    "Golden Charm": [
+      [
+        82,
+        "A"
+      ],
+      [
+        81,
+        "B"
+      ],
+      [
+        79,
+        "B"
+      ]
+    ],
+    "Greatsword": [
+      [
+        82,
+        "A"
+      ],
+      [
+        81,
+        "A"
+      ]
+    ],
+    "Massive Mitts": [
+      [
+        82,
+        "A"
+      ],
+      [
+        81,
+        "B"
+      ]
+    ],
+    "Omen Sceptre": [
+      [
+        82,
+        "A"
+      ]
+    ],
+    "Plate Piercer": [
+      [
+        82,
+        "A"
+      ]
+    ],
+    "Prismatic Ring": [
+      [
+        82,
+        "A"
+      ]
+    ],
+    "Ruby Charm": [
+      [
+        82,
+        "A"
+      ],
+      [
+        81,
+        "B"
+      ],
+      [
+        79,
+        "B"
+      ]
+    ],
+    "Sekhema Sandals": [
+      [
+        82,
+        "A"
+      ]
+    ],
+    "Sinister Quarterstaff": [
+      [
+        82,
+        "A"
+      ]
+    ],
+    "Solar Amulet": [
+      [
+        82,
+        "A"
+      ],
+      [
+        81,
+        "B"
+      ]
+    ],
+    "Tasalian Greaves": [
+      [
+        82,
+        "A"
+      ]
+    ],
+    "Vile Robe": [
+      [
+        82,
+        "A"
+      ]
+    ],
+    "Warmonger Bow": [
+      [
+        82,
+        "A"
+      ]
+    ],
+    "Akoyan Spear": [
+      [
+        82,
+        "B"
+      ]
+    ],
+    "Amethyst Ring": [
+      [
+        82,
+        "B"
+      ]
+    ],
+    "Assassin Garb": [
+      [
+        82,
+        "B"
+      ]
+    ],
+    "Blacksteel Sabatons": [
+      [
+        82,
+        "B"
+      ]
+    ],
+    "Chronal Sceptre": [
+      [
+        82,
+        "B"
+      ]
+    ],
+    "Crescent Dagger": [
+      [
+        82,
+        "B"
+      ]
+    ],
+    "Flanged Mace": [
+      [
+        82,
+        "B"
+      ]
+    ],
+    "Hexed Blade": [
+      [
+        82,
+        "B"
+      ]
+    ],
+    "Holy Longsword": [
+      [
+        82,
+        "B"
+      ]
+    ],
+    "Honed Dagger": [
+      [
+        82,
+        "B"
+      ]
+    ],
+    "Khanda": [
+      [
+        82,
+        "B"
+      ]
+    ],
+    "Massive Greathammer": [
+      [
+        82,
+        "B"
+      ]
+    ],
+    "Obliterator Bow": [
+      [
+        82,
+        "B"
+      ]
+    ],
+    "Ornate Greaves": [
+      [
+        82,
+        "B"
+      ]
+    ],
+    "Ornate Knife": [
+      [
+        82,
+        "B"
+      ]
+    ],
+    "Plate Belt": [
+      [
+        82,
+        "B"
+      ]
+    ],
+    "Rattling Sceptre": [
+      [
+        82,
+        "B"
+      ]
+    ],
+    "Ritual Dagger": [
+      [
+        82,
+        "B"
+      ]
+    ],
+    "Ruby Ring": [
+      [
+        82,
+        "B"
+      ]
+    ],
+    "Sapphire Ring": [
+      [
+        82,
+        "B"
+      ]
+    ],
+    "Sirenscale Gloves": [
+      [
+        82,
+        "B"
+      ]
+    ],
+    "Slipstrike Vest": [
+      [
+        82,
+        "B"
+      ]
+    ],
+    "Spectral Kris": [
+      [
+        82,
+        "B"
+      ]
+    ],
+    "Storm Dagger": [
+      [
+        82,
+        "B"
+      ]
+    ],
+    "Topaz Ring": [
+      [
+        82,
+        "B"
+      ]
+    ],
+    "Vaal Greaves": [
+      [
+        82,
+        "B"
+      ]
+    ],
+    "Vaal Mitts": [
+      [
+        82,
+        "B"
+      ]
+    ],
+    "Warlord Cuirass": [
+      [
+        82,
+        "B"
+      ]
+    ],
+    "Gold Ring": [
+      [
+        81,
+        "B"
+      ]
+    ]
+  },
+  "version": "1.0.3b.2026.362.9"
+}

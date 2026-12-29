@@ -1,0 +1,54 @@
+Item Class: Body Armours
+Rarity: Magic
+Rapturous Rambler Jacket of Obsidian Skin
+--------
+Evasion Rating: 248
+Energy Shield: 76
+--------
+Requires: Level 70, 67 Dex, 67 Int
+--------
+Item Level: 82
+--------
+{ Implicit Modifier — Chaos, Resistance }
++9(7-13)% to Chaos Resistance
+--------
+{ Prefix Modifier "Rapturous" (Tier: 2) — Life }
++217(200-224) to maximum Life
+{ Suffix Modifier "of Obsidian Skin" (Tier: 1) }
++295(254-304) to Stun Threshold
+
+Item Class: Body Armours
+Rarity: Rare
+Horror Salvation
+Ornate Plate
+--------
+Armour: 496
+--------
+Requires: Level 70, 121 (unmet) Str
+--------
+Sockets: S S
+--------
+Item Level: 82
+--------
+{ Implicit Modifier — Life }
+Regenerate 1.93(1.5-2.5)% of maximum Life per second
+--------
+{ Prefix Modifier "Jagged" (Tier: 1) — Damage, Physical }
+149(101-151) to 163(152-220) Physical Thorns damage
+{ Suffix Modifier "of Convalescence" (Tier: 5) — Life }
+15.4(13.1-18) Life Regeneration per second
+{ Suffix Modifier "of Steel Skin" (Tier: 6) }
++88(73-97) to Stun Threshold
+{ Suffix Modifier "of Ephij" (Tier: 1) — Elemental, Lightning, Resistance }
++41(41-45)% to Lightning Resistance
+
+Item Class: Helmets
+Rarity: Magic
+Ancestral Tiara
+--------
+Energy Shield: 216
+--------
+Item Level: 82
+--------
+98% increased Energy Shield
++43% to Fire Resistance

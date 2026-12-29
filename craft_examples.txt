@@ -1,0 +1,36 @@
+Item Class: Spears
+Rarity: Magic
+Devastating Flying Spear of the Gladiator
+--------
+Physical Damage: 47-79
+Critical Hit Chance: 5.00%
+Attacks per Second: 1.55
+--------
+Requires: Level 78, 50 (unmet) Str, 127 (unmet) Dex
+--------
+Item Level: 81
+--------
+{ Implicit Modifier }
+30(25-35)% increased Projectile Speed with this Weapon
+--------
+Grants Skill: Spear Throw
+--------
+{ Prefix Modifier "Devastating" (Tier: 1) — Damage, Elemental, Fire, Cold, Lightning }
+90(87-100)% increased Elemental Damage with Attacks
+{ Suffix Modifier "of the Gladiator" (Tier: 2) }
+Causes 70(61-70)% increased Stun Buildup
+
+Item Class: Helmets
+Rarity: Magic
+Unassailable Ancestral Tiara of the Ice
+--------
+Energy Shield: 209 (augmented)
+--------
+Requires: Level 80, 115 Int
+--------
+Item Level: 81
+--------
+{ Prefix Modifier "Unassailable" (Tier: 1) — Energy Shield }
+92(92-100)% increased Energy Shield
+{ Suffix Modifier "of the Ice" (Tier: 2) — Elemental, Cold, Resistance }
++37(36-40)% to Cold Resistance

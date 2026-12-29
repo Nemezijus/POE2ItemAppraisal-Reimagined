@@ -1,0 +1,35 @@
+Item Class: Gloves
+Rarity: Rare
+Storm Grip
+Secured Wraps
+--------
+Evasion Rating: 185
+--------
+Item Level: 82
+--------
+{ Prefix Modifier "Hale" (Tier: 9) }
++14 to maximum Life
+{ Fractured Suffix Modifier "of Dueling" (Tier: 1) }
++2 to Level of all Melee Skills
+{ Suffix Modifier "of Ruin" (Tier: 1) }
+34% increased Critical Hit Chance
+--------
+Fractured Item
+
+Item Class: Rings
+Rarity: Rare
+Gale Loop
+Topaz Ring
+--------
+Item Level: 82
+--------
+{ Prefix Modifier "Flaring" (Tier: 1) }
+Adds 18 to 29 Physical Damage to Attacks
+{ Prefix Modifier "Virile" (Tier: 1) }
++135 to maximum Life
+{ Suffix Modifier "of the Kiln" (Tier: 5) }
++22% to Fire Resistance
+{ Suffix Modifier "of Exile" (Tier: 2) }
++23% to Chaos Resistance
+{ Suffix Modifier "of the Phantom" (Tier: 1) }
++33 to Dexterity

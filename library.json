@@ -1,0 +1,1554 @@
+{
+  "Orb of Transmutation": [
+    "Orbs",
+    "Start a normal item with one random magic roll."
+  ],
+  "Greater Orb of Transmutation": [
+    "Orbs",
+    "Start a normal item with one random magic roll. Minimum modifier level 44. This does not guarantee a high tier."
+  ],
+  "Perfect Orb of Transmutation": [
+    "Orbs",
+    "Start a normal item with one random magic roll. Minimum modifier level 70. This does not guarantee a high tier."
+  ],
+  "Orb of Augmentation": [
+    "Orbs",
+    "Add the missing roll to a magic item."
+  ],
+  "Greater Orb of Augmentation": [
+    "Orbs",
+    "Add the missing roll to a magic item. Minimum modifier level 44. This does not guarantee a high tier."
+  ],
+  "Perfect Orb of Augmentation": [
+    "Orbs",
+    "Add the missing roll to a magic item. Minimum modifier level 70. This does not guarantee a high tier."
+  ],
+  "Regal Orb": [
+    "Orbs",
+    "Keep magic rolls and add one random roll while upgrading to rare."
+  ],
+  "Greater Regal Orb": [
+    "Orbs",
+    "Keep magic rolls and add one random roll while upgrading to rare. Minimum modifier level 35. This does not guarantee a high tier."
+  ],
+  "Perfect Regal Orb": [
+    "Orbs",
+    "Keep magic rolls and add one random roll while upgrading to rare. Minimum modifier level 50. This does not guarantee a high tier."
+  ],
+  "Exalted Orb": [
+    "Orbs",
+    "Fill a free rare slot with a random roll."
+  ],
+  "Greater Exalted Orb": [
+    "Orbs",
+    "Fill a free rare slot with a random roll. Minimum modifier level 35. This does not guarantee a high tier."
+  ],
+  "Perfect Exalted Orb": [
+    "Orbs",
+    "Fill a free rare slot with a random roll. Minimum modifier level 50. This does not guarantee a high tier."
+  ],
+  "Chaos Orb": [
+    "Orbs",
+    "Exchange one random rare modifier for another. Can lose a key roll."
+  ],
+  "Greater Chaos Orb": [
+    "Orbs",
+    "Exchange one random rare modifier for another. Can lose a key roll. Minimum modifier level 35. This does not guarantee a high tier."
+  ],
+  "Perfect Chaos Orb": [
+    "Orbs",
+    "Exchange one random rare modifier for another. Can lose a key roll. Minimum modifier level 50. This does not guarantee a high tier."
+  ],
+  "Scroll of Wisdom": [
+    "Orbs",
+    "Identify hidden modifiers."
+  ],
+  "Orb of Alchemy": [
+    "Orbs",
+    "Turn normal or magic gear into a rare with four random rolls."
+  ],
+  "Orb of Chance": [
+    "Orbs",
+    "Gamble a normal base for a unique. Failure can destroy it."
+  ],
+  "Orb of Annulment": [
+    "Orbs",
+    "Delete one random modifier. Can ruin the item."
+  ],
+  "Divine Orb": [
+    "Orbs",
+    "Reroll values within existing ranges. Cannot upgrade the tier."
+  ],
+  "Fracturing Orb": [
+    "Orbs",
+    "Locks a random eligible modifier on a rare with at least four fracturable modifiers. You cannot pick the result."
+  ],
+  "Hinekora's Lock": [
+    "Orbs",
+    "Preview the next currency outcome before committing."
+  ],
+  "Mirror of Kalandra": [
+    "Orbs",
+    "Duplicate an eligible item. The mirrored copy cannot be crafted."
+  ],
+  "Artificer's Orb": [
+    "Orbs",
+    "Add an augment socket to eligible armour, martial weapons, wands or staves."
+  ],
+  "Orb of Extraction": [
+    "Orbs",
+    "Destroy gear to recover its non-bound socketed augments."
+  ],
+  "Vaal Orb": [
+    "Orbs",
+    "Corrupt with unpredictable results. Finish ordinary crafting first."
+  ],
+  "Architect's Orb": [
+    "Orbs",
+    "Risk altering or destroying corrupted gear or a jewel."
+  ],
+  "Crystallised Corruption": [
+    "Orbs",
+    "Risk altering or destroying a corrupted skill gem."
+  ],
+  "Core Destabiliser": [
+    "Orbs",
+    "Randomly change a Soul Core, risking destruction."
+  ],
+  "Vaal Cultivation Orb": [
+    "Orbs",
+    "Alter Vaal unique modifiers or exchange another unique for a corrupted one."
+  ],
+  "Ancient Infuser": [
+    "Orbs",
+    "Corrupt and randomly alter a tablet."
+  ],
+  "Armourer's Scrap": [
+    "Finishing",
+    "Improve quality on armour."
+  ],
+  "Blacksmith's Whetstone": [
+    "Finishing",
+    "Improve quality on martial weapons."
+  ],
+  "Arcanist's Etcher": [
+    "Finishing",
+    "Improve quality on wands, staves and sceptres."
+  ],
+  "Glassblower's Bauble": [
+    "Finishing",
+    "Improve quality on flasks."
+  ],
+  "Gemcutter's Prism": [
+    "Finishing",
+    "Improve quality on skill gems."
+  ],
+  "Lesser Jeweller's Orb": [
+    "Finishing",
+    "Set a skill gem to 3 support sockets."
+  ],
+  "Greater Jeweller's Orb": [
+    "Finishing",
+    "Set a skill gem to 4 support sockets."
+  ],
+  "Perfect Jeweller's Orb": [
+    "Finishing",
+    "Set a skill gem to 5 support sockets."
+  ],
+  "Flesh Catalyst": [
+    "Catalysts",
+    "Enhance life modifiers on a ring or amulet. Replaces other quality."
+  ],
+  "Refined Flesh Catalyst": [
+    "Catalysts",
+    "Enhance life modifiers on a jewel. Replaces other quality."
+  ],
+  "Neural Catalyst": [
+    "Catalysts",
+    "Enhance mana modifiers on a ring or amulet. Replaces other quality."
+  ],
+  "Refined Neural Catalyst": [
+    "Catalysts",
+    "Enhance mana modifiers on a jewel. Replaces other quality."
+  ],
+  "Carapace Catalyst": [
+    "Catalysts",
+    "Enhance defence modifiers on a ring or amulet. Replaces other quality."
+  ],
+  "Refined Carapace Catalyst": [
+    "Catalysts",
+    "Enhance defence modifiers on a jewel. Replaces other quality."
+  ],
+  "Uul-Netol's Catalyst": [
+    "Catalysts",
+    "Enhance physical modifiers on a ring or amulet. Replaces other quality."
+  ],
+  "Refined Uul-Netol's Catalyst": [
+    "Catalysts",
+    "Enhance physical modifiers on a jewel. Replaces other quality."
+  ],
+  "Xoph's Catalyst": [
+    "Catalysts",
+    "Enhance fire modifiers on a ring or amulet. Replaces other quality."
+  ],
+  "Refined Xoph's Catalyst": [
+    "Catalysts",
+    "Enhance fire modifiers on a jewel. Replaces other quality."
+  ],
+  "Tul's Catalyst": [
+    "Catalysts",
+    "Enhance cold modifiers on a ring or amulet. Replaces other quality."
+  ],
+  "Refined Tul's Catalyst": [
+    "Catalysts",
+    "Enhance cold modifiers on a jewel. Replaces other quality."
+  ],
+  "Esh's Catalyst": [
+    "Catalysts",
+    "Enhance lightning modifiers on a ring or amulet. Replaces other quality."
+  ],
+  "Refined Esh's Catalyst": [
+    "Catalysts",
+    "Enhance lightning modifiers on a jewel. Replaces other quality."
+  ],
+  "Chayula's Catalyst": [
+    "Catalysts",
+    "Enhance chaos modifiers on a ring or amulet. Replaces other quality."
+  ],
+  "Refined Chayula's Catalyst": [
+    "Catalysts",
+    "Enhance chaos modifiers on a jewel. Replaces other quality."
+  ],
+  "Reaver Catalyst": [
+    "Catalysts",
+    "Enhance attack modifiers on a ring or amulet. Replaces other quality."
+  ],
+  "Refined Reaver Catalyst": [
+    "Catalysts",
+    "Enhance attack modifiers on a jewel. Replaces other quality."
+  ],
+  "Sibilant Catalyst": [
+    "Catalysts",
+    "Enhance caster modifiers on a ring or amulet. Replaces other quality."
+  ],
+  "Refined Sibilant Catalyst": [
+    "Catalysts",
+    "Enhance caster modifiers on a jewel. Replaces other quality."
+  ],
+  "Skittering Catalyst": [
+    "Catalysts",
+    "Enhance speed modifiers on a ring or amulet. Replaces other quality."
+  ],
+  "Refined Skittering Catalyst": [
+    "Catalysts",
+    "Enhance speed modifiers on a jewel. Replaces other quality."
+  ],
+  "Adaptive Catalyst": [
+    "Catalysts",
+    "Enhance attribute modifiers on a ring or amulet. Replaces other quality."
+  ],
+  "Refined Adaptive Catalyst": [
+    "Catalysts",
+    "Enhance attribute modifiers on a jewel. Replaces other quality."
+  ],
+  "Necrotic Catalyst": [
+    "Catalysts",
+    "Enhance minion modifiers on a ring or amulet. Replaces other quality."
+  ],
+  "Refined Necrotic Catalyst": [
+    "Catalysts",
+    "Enhance minion modifiers on a jewel. Replaces other quality."
+  ],
+  "Lesser Essence of the Body": [
+    "Essences",
+    "Upgrade eligible magic gear to rare with maximum life. Check that the family is free."
+  ],
+  "Essence of the Body": [
+    "Essences",
+    "Upgrade eligible magic gear to rare with maximum life. Check that the family is free."
+  ],
+  "Greater Essence of the Body": [
+    "Essences",
+    "Upgrade eligible magic gear to rare with maximum life. Check that the family is free."
+  ],
+  "Perfect Essence of the Body": [
+    "Essences",
+    "Replace a random rare roll with percentage life on body armour. Risk of losing a good roll."
+  ],
+  "Lesser Essence of the Mind": [
+    "Essences",
+    "Upgrade eligible magic gear to rare with maximum mana. Check that the family is free."
+  ],
+  "Essence of the Mind": [
+    "Essences",
+    "Upgrade eligible magic gear to rare with maximum mana. Check that the family is free."
+  ],
+  "Greater Essence of the Mind": [
+    "Essences",
+    "Upgrade eligible magic gear to rare with maximum mana. Check that the family is free."
+  ],
+  "Perfect Essence of the Mind": [
+    "Essences",
+    "Replace a random rare roll with percentage mana on rings. Risk of losing a good roll."
+  ],
+  "Lesser Essence of Enhancement": [
+    "Essences",
+    "Upgrade eligible magic gear to rare with local defences. Check that the family is free."
+  ],
+  "Essence of Enhancement": [
+    "Essences",
+    "Upgrade eligible magic gear to rare with local defences. Check that the family is free."
+  ],
+  "Greater Essence of Enhancement": [
+    "Essences",
+    "Upgrade eligible magic gear to rare with local defences. Check that the family is free."
+  ],
+  "Perfect Essence of Enhancement": [
+    "Essences",
+    "Replace a random rare roll with global defences on amulets. Risk of losing a good roll."
+  ],
+  "Lesser Essence of Abrasion": [
+    "Essences",
+    "Upgrade eligible magic gear to rare with flat physical damage. Check that the family is free."
+  ],
+  "Essence of Abrasion": [
+    "Essences",
+    "Upgrade eligible magic gear to rare with flat physical damage. Check that the family is free."
+  ],
+  "Greater Essence of Abrasion": [
+    "Essences",
+    "Upgrade eligible magic gear to rare with flat physical damage. Check that the family is free."
+  ],
+  "Perfect Essence of Abrasion": [
+    "Essences",
+    "Replace a random rare roll with extra physical damage. Risk of losing a good roll."
+  ],
+  "Lesser Essence of Flames": [
+    "Essences",
+    "Upgrade eligible magic gear to rare with flat fire damage. Check that the family is free."
+  ],
+  "Essence of Flames": [
+    "Essences",
+    "Upgrade eligible magic gear to rare with flat fire damage. Check that the family is free."
+  ],
+  "Greater Essence of Flames": [
+    "Essences",
+    "Upgrade eligible magic gear to rare with flat fire damage. Check that the family is free."
+  ],
+  "Perfect Essence of Flames": [
+    "Essences",
+    "Replace a random rare roll with extra fire damage. Risk of losing a good roll."
+  ],
+  "Lesser Essence of Ice": [
+    "Essences",
+    "Upgrade eligible magic gear to rare with flat cold damage. Check that the family is free."
+  ],
+  "Essence of Ice": [
+    "Essences",
+    "Upgrade eligible magic gear to rare with flat cold damage. Check that the family is free."
+  ],
+  "Greater Essence of Ice": [
+    "Essences",
+    "Upgrade eligible magic gear to rare with flat cold damage. Check that the family is free."
+  ],
+  "Perfect Essence of Ice": [
+    "Essences",
+    "Replace a random rare roll with extra cold damage. Risk of losing a good roll."
+  ],
+  "Lesser Essence of Electricity": [
+    "Essences",
+    "Upgrade eligible magic gear to rare with flat lightning damage. Check that the family is free."
+  ],
+  "Essence of Electricity": [
+    "Essences",
+    "Upgrade eligible magic gear to rare with flat lightning damage. Check that the family is free."
+  ],
+  "Greater Essence of Electricity": [
+    "Essences",
+    "Upgrade eligible magic gear to rare with flat lightning damage. Check that the family is free."
+  ],
+  "Perfect Essence of Electricity": [
+    "Essences",
+    "Replace a random rare roll with extra lightning damage. Risk of losing a good roll."
+  ],
+  "Lesser Essence of Ruin": [
+    "Essences",
+    "Upgrade eligible magic gear to rare with chaos resistance. Check that the family is free."
+  ],
+  "Essence of Ruin": [
+    "Essences",
+    "Upgrade eligible magic gear to rare with chaos resistance. Check that the family is free."
+  ],
+  "Greater Essence of Ruin": [
+    "Essences",
+    "Upgrade eligible magic gear to rare with chaos resistance. Check that the family is free."
+  ],
+  "Perfect Essence of Ruin": [
+    "Essences",
+    "Replace a random rare roll with physical hits partly taken as chaos on body armour. Risk of losing a good roll."
+  ],
+  "Lesser Essence of Battle": [
+    "Essences",
+    "Upgrade eligible magic gear to rare with accuracy. Check that the family is free."
+  ],
+  "Essence of Battle": [
+    "Essences",
+    "Upgrade eligible magic gear to rare with accuracy. Check that the family is free."
+  ],
+  "Greater Essence of Battle": [
+    "Essences",
+    "Upgrade eligible magic gear to rare with accuracy. Check that the family is free."
+  ],
+  "Perfect Essence of Battle": [
+    "Essences",
+    "Replace a random rare roll with attack skill levels. Risk of losing a good roll."
+  ],
+  "Lesser Essence of Sorcery": [
+    "Essences",
+    "Upgrade eligible magic gear to rare with spell damage. Check that the family is free."
+  ],
+  "Essence of Sorcery": [
+    "Essences",
+    "Upgrade eligible magic gear to rare with spell damage. Check that the family is free."
+  ],
+  "Greater Essence of Sorcery": [
+    "Essences",
+    "Upgrade eligible magic gear to rare with spell damage. Check that the family is free."
+  ],
+  "Perfect Essence of Sorcery": [
+    "Essences",
+    "Replace a random rare roll with spell skill levels. Risk of losing a good roll."
+  ],
+  "Lesser Essence of Haste": [
+    "Essences",
+    "Upgrade eligible magic gear to rare with attack speed. Check that the family is free."
+  ],
+  "Essence of Haste": [
+    "Essences",
+    "Upgrade eligible magic gear to rare with attack speed. Check that the family is free."
+  ],
+  "Greater Essence of Haste": [
+    "Essences",
+    "Upgrade eligible magic gear to rare with attack speed. Check that the family is free."
+  ],
+  "Perfect Essence of Haste": [
+    "Essences",
+    "Replace a random rare roll with Onslaught on kill. Risk of losing a good roll."
+  ],
+  "Lesser Essence of the Infinite": [
+    "Essences",
+    "Upgrade eligible magic gear to rare with an attribute. Check that the family is free."
+  ],
+  "Essence of the Infinite": [
+    "Essences",
+    "Upgrade eligible magic gear to rare with an attribute. Check that the family is free."
+  ],
+  "Greater Essence of the Infinite": [
+    "Essences",
+    "Upgrade eligible magic gear to rare with an attribute. Check that the family is free."
+  ],
+  "Perfect Essence of the Infinite": [
+    "Essences",
+    "Replace a random rare roll with percentage attribute on amulets. Risk of losing a good roll."
+  ],
+  "Lesser Essence of Seeking": [
+    "Essences",
+    "Upgrade eligible magic gear to rare with critical hit chance. Check that the family is free."
+  ],
+  "Essence of Seeking": [
+    "Essences",
+    "Upgrade eligible magic gear to rare with critical hit chance. Check that the family is free."
+  ],
+  "Greater Essence of Seeking": [
+    "Essences",
+    "Upgrade eligible magic gear to rare with critical hit chance. Check that the family is free."
+  ],
+  "Perfect Essence of Seeking": [
+    "Essences",
+    "Replace a random rare roll with critical damage mitigation on body armour. Risk of losing a good roll."
+  ],
+  "Lesser Essence of Insulation": [
+    "Essences",
+    "Upgrade eligible magic gear to rare with fire resistance. Check that the family is free."
+  ],
+  "Essence of Insulation": [
+    "Essences",
+    "Upgrade eligible magic gear to rare with fire resistance. Check that the family is free."
+  ],
+  "Greater Essence of Insulation": [
+    "Essences",
+    "Upgrade eligible magic gear to rare with fire resistance. Check that the family is free."
+  ],
+  "Perfect Essence of Insulation": [
+    "Essences",
+    "Replace a random rare roll with fire recoup on belts. Risk of losing a good roll."
+  ],
+  "Lesser Essence of Thawing": [
+    "Essences",
+    "Upgrade eligible magic gear to rare with cold resistance. Check that the family is free."
+  ],
+  "Essence of Thawing": [
+    "Essences",
+    "Upgrade eligible magic gear to rare with cold resistance. Check that the family is free."
+  ],
+  "Greater Essence of Thawing": [
+    "Essences",
+    "Upgrade eligible magic gear to rare with cold resistance. Check that the family is free."
+  ],
+  "Perfect Essence of Thawing": [
+    "Essences",
+    "Replace a random rare roll with cold recoup on helmets. Risk of losing a good roll."
+  ],
+  "Lesser Essence of Grounding": [
+    "Essences",
+    "Upgrade eligible magic gear to rare with lightning resistance. Check that the family is free."
+  ],
+  "Essence of Grounding": [
+    "Essences",
+    "Upgrade eligible magic gear to rare with lightning resistance. Check that the family is free."
+  ],
+  "Greater Essence of Grounding": [
+    "Essences",
+    "Upgrade eligible magic gear to rare with lightning resistance. Check that the family is free."
+  ],
+  "Perfect Essence of Grounding": [
+    "Essences",
+    "Replace a random rare roll with lightning recoup on gloves. Risk of losing a good roll."
+  ],
+  "Lesser Essence of Alacrity": [
+    "Essences",
+    "Upgrade eligible magic gear to rare with cast speed. Check that the family is free."
+  ],
+  "Essence of Alacrity": [
+    "Essences",
+    "Upgrade eligible magic gear to rare with cast speed. Check that the family is free."
+  ],
+  "Greater Essence of Alacrity": [
+    "Essences",
+    "Upgrade eligible magic gear to rare with cast speed. Check that the family is free."
+  ],
+  "Perfect Essence of Alacrity": [
+    "Essences",
+    "Replace a random rare roll with mana cost efficiency. Risk of losing a good roll."
+  ],
+  "Lesser Essence of Opulence": [
+    "Essences",
+    "Upgrade eligible magic gear to rare with item rarity. Check that the family is free."
+  ],
+  "Essence of Opulence": [
+    "Essences",
+    "Upgrade eligible magic gear to rare with item rarity. Check that the family is free."
+  ],
+  "Greater Essence of Opulence": [
+    "Essences",
+    "Upgrade eligible magic gear to rare with item rarity. Check that the family is free."
+  ],
+  "Perfect Essence of Opulence": [
+    "Essences",
+    "Replace a random rare roll with gold quantity on gloves. Risk of losing a good roll."
+  ],
+  "Lesser Essence of Command": [
+    "Essences",
+    "Upgrade eligible magic gear to rare with ally damage. Check that the family is free."
+  ],
+  "Essence of Command": [
+    "Essences",
+    "Upgrade eligible magic gear to rare with ally damage. Check that the family is free."
+  ],
+  "Greater Essence of Command": [
+    "Essences",
+    "Upgrade eligible magic gear to rare with ally damage. Check that the family is free."
+  ],
+  "Perfect Essence of Command": [
+    "Essences",
+    "Replace a random rare roll with aura magnitude on sceptres. Risk of losing a good roll."
+  ],
+  "Essence of Hysteria": [
+    "Essences",
+    "Removes a random modifier from a rare. Gloves gain 25–29% increased Critical Damage Bonus as a suffix. Helmets gain a minion level. Boots gain 30% movement speed."
+  ],
+  "Essence of Delirium": [
+    "Essences",
+    "Replace a random rare modifier with a random notable on body armour."
+  ],
+  "Essence of Horror": [
+    "Essences",
+    "Replace a random rare modifier with stronger socketed augments on gloves or boots."
+  ],
+  "Essence of Insanity": [
+    "Essences",
+    "Replace a random rare modifier with two enchants upon belt corruption."
+  ],
+  "Essence of the Abyss": [
+    "Essences",
+    "Replace a random rare modifier with Mark of the Abyssal Lord."
+  ],
+  "Essence of the Breach": [
+    "Essences",
+    "Replaces a random modifier with a fractured crafted prefix giving +20% maximum quality on rings and amulets. Actual quality still needs catalysts."
+  ],
+  "Essence of the Sanguar": [
+    "Essences",
+    "Replace a random rare modifier with Corrupted Blood from empowered spells."
+  ],
+  "Bloodbound Essence": [
+    "Essences",
+    "Replace a random rare modifier with Corrupted Blood from martial critical hits."
+  ],
+  "Omen of Sinistral Coronation": [
+    "Omens",
+    "Activate before use. Regal adds a prefix."
+  ],
+  "Omen of Sinistral Exaltation": [
+    "Omens",
+    "Activate before use. Exalted adds a prefix."
+  ],
+  "Omen of Sinistral Alchemy": [
+    "Omens",
+    "Activate before use. Alchemy maximises prefixes."
+  ],
+  "Omen of Sinistral Erasure": [
+    "Omens",
+    "Activate before use. Chaos removes a prefix."
+  ],
+  "Omen of Sinistral Annulment": [
+    "Omens",
+    "Activate before use. Annulment removes a prefix."
+  ],
+  "Omen of Sinistral Necromancy": [
+    "Omens",
+    "Activate before use. Desecration targets a prefix."
+  ],
+  "Omen of Sinistral Crystallisation": [
+    "Omens",
+    "Activate before use. Perfect or corrupted essence removes a prefix."
+  ],
+  "Omen of Dextral Coronation": [
+    "Omens",
+    "Activate before use. Regal adds a suffix."
+  ],
+  "Omen of Dextral Exaltation": [
+    "Omens",
+    "Activate before use. Exalted adds a suffix."
+  ],
+  "Omen of Dextral Alchemy": [
+    "Omens",
+    "Activate before use. Alchemy maximises suffixes."
+  ],
+  "Omen of Dextral Erasure": [
+    "Omens",
+    "Activate before use. Chaos removes a suffix."
+  ],
+  "Omen of Dextral Annulment": [
+    "Omens",
+    "Activate before use. Annulment removes a suffix."
+  ],
+  "Omen of Dextral Necromancy": [
+    "Omens",
+    "Activate before use. Desecration targets a suffix."
+  ],
+  "Omen of Dextral Crystallisation": [
+    "Omens",
+    "Activate before use. Perfect or corrupted essence removes a suffix."
+  ],
+  "Omen of Whittling": [
+    "Omens",
+    "Activate before use. Chaos removes the lowest modifier level. Tier number alone cannot identify it."
+  ],
+  "Omen of Corruption": [
+    "Omens",
+    "Activate before use. Vaal must change the item. The outcome may be harmful."
+  ],
+  "Omen of Greater Exaltation": [
+    "Omens",
+    "Activate before use. Exalted adds two rolls. Check free slots."
+  ],
+  "Omen of Greater Annulment": [
+    "Omens",
+    "Activate before use. Annulment removes two rolls."
+  ],
+  "Omen of Homogenising Exaltation": [
+    "Omens",
+    "Activate before use. Bias the Exalted addition toward an existing modifier type."
+  ],
+  "Omen of Homogenising Coronation": [
+    "Omens",
+    "Activate before use. Bias the Regal addition toward an existing type."
+  ],
+  "Omen of the Blessed": [
+    "Omens",
+    "Activate before use. Divine rerolls implicits only."
+  ],
+  "Omen of Chance": [
+    "Omens",
+    "Activate before use. Protect against destruction when using Chance."
+  ],
+  "Omen of the Ancients": [
+    "Omens",
+    "Activate before use. Chance produces a random matching unique."
+  ],
+  "Omen of Sanctification": [
+    "Omens",
+    "Activate before use. Divine sanctifies a rare. Treat as a finishing step."
+  ],
+  "Omen of Catalysing Exaltation": [
+    "Omens",
+    "Activate before use. Exalted consumes catalyst quality and favours its tag. No guaranteed roll."
+  ],
+  "Omen of Abyssal Echoes": [
+    "Omens",
+    "Activate before use. Reroll the reveal choices once."
+  ],
+  "Omen of the Sovereign": [
+    "Omens",
+    "Activate before use. Seek a Ulaman desecration."
+  ],
+  "Omen of the Liege": [
+    "Omens",
+    "Activate before use. Seek an Amanamu desecration."
+  ],
+  "Omen of the Blackblooded": [
+    "Omens",
+    "Activate before use. Seek a Kurgal desecration."
+  ],
+  "Omen of Putrefaction": [
+    "Omens",
+    "Activate before use. Replace existing affixes with desecrated ones and corrupt. Extremely risky."
+  ],
+  "Omen of Light": [
+    "Omens",
+    "Activate before use. Annulment targets a desecrated modifier."
+  ],
+  "Gnawed Jawbone": [
+    "Abyss",
+    "Desecrate a rare weapon or quiver. Reveal at the Well of Souls. Item level 64 or lower."
+  ],
+  "Preserved Jawbone": [
+    "Abyss",
+    "Desecrate a rare weapon or quiver. Reveal at the Well of Souls. No extra level floor."
+  ],
+  "Ancient Jawbone": [
+    "Abyss",
+    "Desecrate a rare weapon or quiver. Reveal at the Well of Souls. Minimum modifier level 40."
+  ],
+  "Gnawed Rib": [
+    "Abyss",
+    "Desecrate a rare armour. Reveal at the Well of Souls. Item level 64 or lower."
+  ],
+  "Preserved Rib": [
+    "Abyss",
+    "Desecrate a rare armour. Reveal at the Well of Souls. No extra level floor."
+  ],
+  "Ancient Rib": [
+    "Abyss",
+    "Desecrate a rare armour. Reveal at the Well of Souls. Minimum modifier level 40."
+  ],
+  "Gnawed Collarbone": [
+    "Abyss",
+    "Desecrate a rare amulet, ring or belt. Reveal at the Well of Souls. Item level 64 or lower."
+  ],
+  "Preserved Collarbone": [
+    "Abyss",
+    "Desecrate a rare amulet, ring or belt. Reveal at the Well of Souls. No extra level floor."
+  ],
+  "Ancient Collarbone": [
+    "Abyss",
+    "Desecrate a rare amulet, ring or belt. Reveal at the Well of Souls. Minimum modifier level 40."
+  ],
+  "Preserved Cranium": [
+    "Abyss",
+    "Desecrate a rare jewel."
+  ],
+  "Preserved Vertebrae": [
+    "Abyss",
+    "Desecrate a rare waystone."
+  ],
+  "Altered Collarbone": [
+    "Abyss",
+    "Desecrate a rare amulet, ring or belt with a chance of otherworldly rolls."
+  ],
+  "Vaal Armourer's Infuser": [
+    "Finishing",
+    "Push quality beyond the cap on armour. Can corrupt."
+  ],
+  "Vaal Blacksmith's Infuser": [
+    "Finishing",
+    "Push quality beyond the cap on martial weapons. Can corrupt."
+  ],
+  "Vaal Arcanist's Infuser": [
+    "Finishing",
+    "Push quality beyond the cap on caster weapons. Can corrupt."
+  ],
+  "Vaal Catalysing Infuser": [
+    "Finishing",
+    "Push quality beyond the cap on rings or amulets. Can corrupt."
+  ],
+  "Yaomac's Orb of Sacrifice": [
+    "Finishing",
+    "Upgrade a corruption enchant on rare weapons or quivers at the cost of a random modifier."
+  ],
+  "Kopec's Orb of Sacrifice": [
+    "Finishing",
+    "Upgrade a corruption enchant on rare armour at the cost of a random modifier."
+  ],
+  "Kamasa's Orb of Sacrifice": [
+    "Finishing",
+    "Upgrade a corruption enchant on rare jewellery at the cost of a random modifier."
+  ],
+  "Yugul's Orb of Sacrifice": [
+    "Finishing",
+    "Upgrade a corruption enchant on rare jewels at the cost of a random modifier."
+  ],
+  "Blazing Flux": [
+    "Flux",
+    "Convert a random eligible elemental resistance to fire."
+  ],
+  "Chilling Flux": [
+    "Flux",
+    "Convert a random eligible elemental resistance to cold."
+  ],
+  "Crackling Flux": [
+    "Flux",
+    "Convert a random eligible elemental resistance to lightning."
+  ],
+  "Void Flux": [
+    "Flux",
+    "Convert a random eligible elemental resistance to chaos."
+  ],
+  "Perfect Flux": [
+    "Flux",
+    "Raise item skills to level 20."
+  ],
+  "Thaumaturgic Flux (Level 5)": [
+    "Flux",
+    "Upgrade a Kalguuran gem to level 5."
+  ],
+  "Thaumaturgic Flux (Level 6)": [
+    "Flux",
+    "Upgrade a Kalguuran gem to level 6."
+  ],
+  "Thaumaturgic Flux (Level 7)": [
+    "Flux",
+    "Upgrade a Kalguuran gem to level 7."
+  ],
+  "Thaumaturgic Flux (Level 8)": [
+    "Flux",
+    "Upgrade a Kalguuran gem to level 8."
+  ],
+  "Thaumaturgic Flux (Level 9)": [
+    "Flux",
+    "Upgrade a Kalguuran gem to level 9."
+  ],
+  "Thaumaturgic Flux (Level 10)": [
+    "Flux",
+    "Upgrade a Kalguuran gem to level 10."
+  ],
+  "Thaumaturgic Flux (Level 11)": [
+    "Flux",
+    "Upgrade a Kalguuran gem to level 11."
+  ],
+  "Thaumaturgic Flux (Level 12)": [
+    "Flux",
+    "Upgrade a Kalguuran gem to level 12."
+  ],
+  "Thaumaturgic Flux (Level 13)": [
+    "Flux",
+    "Upgrade a Kalguuran gem to level 13."
+  ],
+  "Thaumaturgic Flux (Level 14)": [
+    "Flux",
+    "Upgrade a Kalguuran gem to level 14."
+  ],
+  "Thaumaturgic Flux (Level 15)": [
+    "Flux",
+    "Upgrade a Kalguuran gem to level 15."
+  ],
+  "Thaumaturgic Flux (Level 16)": [
+    "Flux",
+    "Upgrade a Kalguuran gem to level 16."
+  ],
+  "Thaumaturgic Flux (Level 17)": [
+    "Flux",
+    "Upgrade a Kalguuran gem to level 17."
+  ],
+  "Thaumaturgic Flux (Level 18)": [
+    "Flux",
+    "Upgrade a Kalguuran gem to level 18."
+  ],
+  "Thaumaturgic Flux (Level 19)": [
+    "Flux",
+    "Upgrade a Kalguuran gem to level 19."
+  ],
+  "Thaumaturgic Flux (Level 20)": [
+    "Flux",
+    "Upgrade a Kalguuran gem to level 20."
+  ],
+  "Runic Alloy": [
+    "Alloys",
+    "Replace a random rare roll. Example effect • Runic Ward on rings. Check the base before using."
+  ],
+  "Adaptive Alloy": [
+    "Alloys",
+    "Replace a random rare roll. Example effect • extra fire damage while missing ward on caster weapons. Check the base before using."
+  ],
+  "Protective Alloy": [
+    "Alloys",
+    "Replace a random rare roll. Example effect • ward recovery on belts. Check the base before using."
+  ],
+  "Expansive Alloy": [
+    "Alloys",
+    "Replace a random rare roll. Example effect • remnant pickup range on gloves. Check the base before using."
+  ],
+  "Swift Alloy": [
+    "Alloys",
+    "Replace a random rare roll. Example effect • cast speed on gloves. Check the base before using."
+  ],
+  "Cyclonic Alloy": [
+    "Alloys",
+    "Replace a random rare roll. Example effect • weaker slows on chests. Check the base before using."
+  ],
+  "Prismatic Alloy": [
+    "Alloys",
+    "Replace a random rare roll. Example effect • elemental penetration on gloves. Check the base before using."
+  ],
+  "Mystic Alloy": [
+    "Alloys",
+    "Replace a random rare roll. Example effect • spell area on helmets. Check the base before using."
+  ],
+  "Sovereign Alloy": [
+    "Alloys",
+    "Replace a random rare roll. Example effect • augment effect on weapons. Check the base before using."
+  ],
+  "Celestial Alloy": [
+    "Alloys",
+    "Replace a random rare roll. Example effect • mana on staves or wands. Check the base before using."
+  ],
+  "Transcendent Alloy": [
+    "Alloys",
+    "Replace a random rare roll. Example effect • extra cold damage on staves. Check the base before using."
+  ],
+  "The Runebinder's Alloy": [
+    "Alloys",
+    "Replace a random rare roll. Example effect • elemental skill limit on wands. Check the base before using."
+  ],
+  "The Runefather's Alloy": [
+    "Alloys",
+    "Replace a random rare roll. Example effect • glory retention on maces. Check the base before using."
+  ],
+  "Crimson Iron": [
+    "Forgemarks",
+    "Choose a roll on a weapon or quiver. Replace with a Forgemark up to ilvl 64."
+  ],
+  "Sanguine Iron": [
+    "Forgemarks",
+    "Choose a roll on a weapon or quiver. Greater Forgemark, modifier floor 35."
+  ],
+  "Sovereign Iron": [
+    "Forgemarks",
+    "Choose a roll on a weapon or quiver. Perfect Forgemark, modifier floor 50."
+  ],
+  "Sanguar Resin": [
+    "Forgemarks",
+    "Choose a roll on a weapon or quiver. Mark for a tier upgrade at the bench, ilvl 35 or lower."
+  ],
+  "Scarlet Hide": [
+    "Forgemarks",
+    "Choose a roll on a armour or belt. Replace with a Forgemark up to ilvl 64."
+  ],
+  "Incurable Hide": [
+    "Forgemarks",
+    "Choose a roll on a armour or belt. Greater Forgemark, modifier floor 35."
+  ],
+  "Undying Hide": [
+    "Forgemarks",
+    "Choose a roll on a armour or belt. Perfect Forgemark, modifier floor 50."
+  ],
+  "Sanguar Thread": [
+    "Forgemarks",
+    "Choose a roll on a armour or belt. Mark for a tier upgrade at the bench, ilvl 35 or lower."
+  ],
+  "Vermilion Gold": [
+    "Forgemarks",
+    "Choose a roll on a amulet or ring. Replace with a Forgemark up to ilvl 64."
+  ],
+  "Auric Gold": [
+    "Forgemarks",
+    "Choose a roll on a amulet or ring. Greater Forgemark, modifier floor 35."
+  ],
+  "Eternal Gold": [
+    "Forgemarks",
+    "Choose a roll on a amulet or ring. Perfect Forgemark, modifier floor 50."
+  ],
+  "Sanguar Oil": [
+    "Forgemarks",
+    "Choose a roll on a amulet or ring. Mark for a tier upgrade at the bench, ilvl 35 or lower."
+  ],
+  "Raw Bloodstone": [
+    "Forgemarks",
+    "Replace a chosen jewel modifier with a Forgemark."
+  ],
+  "Bloodvial of Komaki": [
+    "Forgemarks",
+    "Replace a selected suffix on a weapon with a Bloodmark. Modifier floor 65."
+  ],
+  "Bloodvial of Eldra": [
+    "Forgemarks",
+    "Replace a selected suffix on armour with a Bloodmark. Modifier floor 65."
+  ],
+  "Bloodvial of Rithva": [
+    "Forgemarks",
+    "Replace a selected suffix on an amulet or ring with a Bloodmark. Modifier floor 65."
+  ],
+  "Bloodvial of Sevira": [
+    "Forgemarks",
+    "Replace a selected suffix on an amulet or belt with a Bloodmark. Modifier floor 65."
+  ],
+  "Diluted Liquid Ire": [
+    "Emotions",
+    "Replace a random rare basic jewel modifier. Armour, ES or evasion depending on jewel."
+  ],
+  "Ancient Diluted Liquid Ire": [
+    "Emotions",
+    "Replace a random Time-Lost jewel roll with a crafted effect. Check colour and radius before committing."
+  ],
+  "Diluted Liquid Guilt": [
+    "Emotions",
+    "Replace a random rare basic jewel modifier. Fire, cold or lightning damage depending on jewel."
+  ],
+  "Ancient Diluted Liquid Guilt": [
+    "Emotions",
+    "Replace a random Time-Lost jewel roll with a crafted effect. Check colour and radius before committing."
+  ],
+  "Diluted Liquid Greed": [
+    "Emotions",
+    "Replace a random rare basic jewel modifier. Physical, chaos or elemental damage depending on jewel."
+  ],
+  "Ancient Diluted Liquid Greed": [
+    "Emotions",
+    "Replace a random Time-Lost jewel roll with a crafted effect. Check colour and radius before committing."
+  ],
+  "Liquid Paranoia": [
+    "Emotions",
+    "Replace a random rare basic jewel modifier. Attack damage, cast speed or attack speed depending on jewel."
+  ],
+  "Ancient Liquid Paranoia": [
+    "Emotions",
+    "Replace a random Time-Lost jewel roll with a crafted effect. Check colour and radius before committing."
+  ],
+  "Liquid Envy": [
+    "Emotions",
+    "Replace a random rare basic jewel modifier. Life costs, spell damage or cooldown recovery depending on jewel."
+  ],
+  "Ancient Liquid Envy": [
+    "Emotions",
+    "Replace a random Time-Lost jewel roll with a crafted effect. Check colour and radius before committing."
+  ],
+  "Liquid Disgust": [
+    "Emotions",
+    "Replace a random rare basic jewel modifier. Life regen, mana or life on kill depending on jewel."
+  ],
+  "Ancient Liquid Disgust": [
+    "Emotions",
+    "Replace a random Time-Lost jewel roll with a crafted effect. Check colour and radius before committing."
+  ],
+  "Liquid Despair": [
+    "Emotions",
+    "Replace a random rare basic jewel modifier. Rage, duration or ailment magnitude depending on jewel."
+  ],
+  "Ancient Liquid Despair": [
+    "Emotions",
+    "Replace a random Time-Lost jewel roll with a crafted effect. Check colour and radius before committing."
+  ],
+  "Concentrated Liquid Fear": [
+    "Emotions",
+    "Replace a random rare basic jewel modifier. Critical damage bonus depending on jewel."
+  ],
+  "Ancient Concentrated Liquid Fear": [
+    "Emotions",
+    "Replace a random Time-Lost jewel roll with a crafted effect. Check colour and radius before committing."
+  ],
+  "Concentrated Liquid Suffering": [
+    "Emotions",
+    "Replace a random rare basic jewel modifier. Max rage, area or movement speed depending on jewel."
+  ],
+  "Ancient Concentrated Liquid Suffering": [
+    "Emotions",
+    "Replace a random Time-Lost jewel roll with a crafted effect. Check colour and radius before committing."
+  ],
+  "Concentrated Liquid Isolation": [
+    "Emotions",
+    "Replace a random rare basic jewel modifier. Maximum fire, cold or lightning resistance depending on jewel."
+  ],
+  "Ancient Concentrated Liquid Isolation": [
+    "Emotions",
+    "Replace a random Time-Lost jewel roll with a crafted effect. Check colour and radius before committing."
+  ],
+  "Potent Liquid Melancholy": [
+    "Emotions",
+    "Replace a random rare basic jewel modifier. Conditional debilitate, exposure or blind depending on jewel."
+  ],
+  "Ancient Potent Liquid Melancholy": [
+    "Emotions",
+    "Replace a random Time-Lost jewel roll with a crafted effect. Check colour and radius before committing."
+  ],
+  "Potent Liquid Ferocity": [
+    "Emotions",
+    "Replace a random rare basic jewel modifier. Stronger prefixes or suffixes depending on jewel."
+  ],
+  "Ancient Potent Liquid Ferocity": [
+    "Emotions",
+    "Replace a random Time-Lost jewel roll with a crafted effect. Check colour and radius before committing."
+  ],
+  "Potent Liquid Contempt": [
+    "Emotions",
+    "Replace a random rare basic jewel modifier. Extra suffix or prefix capacity depending on jewel."
+  ],
+  "Ancient Potent Liquid Contempt": [
+    "Emotions",
+    "Replace a random Time-Lost jewel roll with a crafted effect. Check colour and radius before committing."
+  ],
+  "Hayoxi's Soul Core of Heatproofing": [
+    "Soul cores",
+    "Helmet • apply armour against cold."
+  ],
+  "Zalatl's Soul Core of Insulation": [
+    "Soul cores",
+    "Boots • apply armour against lightning."
+  ],
+  "Topotante's Soul Core of Dampening": [
+    "Soul cores",
+    "Gloves • apply armour against fire."
+  ],
+  "Atmohua's Soul Core of Retreat": [
+    "Soul cores",
+    "Chest • scale ES from your focus."
+  ],
+  "Quipolatl's Soul Core of Flow": [
+    "Soul cores",
+    "Helmet • duration and cooldown recovery."
+  ],
+  "Tzamoto's Soul Core of Ferocity": [
+    "Soul cores",
+    "Helmet • raise rage cap."
+  ],
+  "Uromoti's Soul Core of Attenuation": [
+    "Soul cores",
+    "Boots • longer curses and poison."
+  ],
+  "Opiloti's Soul Core of Assault": [
+    "Soul cores",
+    "Martial • chance of a second Frenzy charge."
+  ],
+  "Guatelitzi's Soul Core of Endurance": [
+    "Soul cores",
+    "Martial • chance of a second Endurance charge."
+  ],
+  "Xopec's Soul Core of Power": [
+    "Soul cores",
+    "Martial • chance of a second Power charge."
+  ],
+  "Estazunti's Soul Core of Convalescence": [
+    "Soul cores",
+    "Boots • faster recoup."
+  ],
+  "Tacati's Soul Core of Affliction": [
+    "Soul cores",
+    "Helmet • lower chaos resistance on cursed enemies."
+  ],
+  "Cholotl's Soul Core of War": [
+    "Soul cores",
+    "Bow • chance to chain off terrain."
+  ],
+  "Citaqualotl's Soul Core of Foulness": [
+    "Soul cores",
+    "Martial • added chaos."
+  ],
+  "Xipocado's Soul Core of Dominion": [
+    "Soul cores",
+    "Wand or staff • minion command damage."
+  ],
+  "Jiquani's Soul Core of Automation": [
+    "Soul cores",
+    "Weapon • boost Totem skills by one level."
+  ],
+  "Jiquani's Soul Core of Malediction": [
+    "Soul cores",
+    "Weapon • boost Curse skills by one level."
+  ],
+  "Jiquani's Soul Core of Targeting": [
+    "Soul cores",
+    "Weapon • boost Mark skills by one level."
+  ],
+  "Jiquani's Soul Core of Rallying": [
+    "Soul cores",
+    "Weapon • boost Warcry skills by one level."
+  ],
+  "Jiquani's Soul Core of Radiance": [
+    "Soul cores",
+    "Weapon • boost Herald skills by one level."
+  ],
+  "Jiquani's Soul Core of Severing": [
+    "Soul cores",
+    "Weapon • boost Strike skills by one level."
+  ],
+  "Jiquani's Soul Core of Rippling": [
+    "Soul cores",
+    "Weapon • boost Nova skills by one level."
+  ],
+  "Jiquani's Soul Core of Quaking": [
+    "Soul cores",
+    "Weapon • boost Slam skills by one level."
+  ],
+  "Jiquani's Soul Core of Munitions": [
+    "Soul cores",
+    "Weapon • boost Grenade skills by one level."
+  ],
+  "Jiquani's Soul Core of Snares": [
+    "Soul cores",
+    "Weapon • boost Hazard skills by one level."
+  ],
+  "Jiquani's Soul Core of Abundance": [
+    "Soul cores",
+    "Weapon • boost Plant skills by one level."
+  ],
+  "Jiquani's Soul Core of Squalls": [
+    "Soul cores",
+    "Weapon • boost Wind skills by one level."
+  ],
+  "Jiquani's Soul Core of Thundering": [
+    "Soul cores",
+    "Weapon • boost Storm skills by one level."
+  ],
+  "Atziri's Soul Core of Devotion": [
+    "Soul cores",
+    "Helmet spirit scales with corrupted equipment."
+  ],
+  "Atziri's Soul Core of Vitality": [
+    "Soul cores",
+    "Chest life scales with corrupted equipment."
+  ],
+  "Atziri's Soul Core of Alacrity": [
+    "Soul cores",
+    "Glove skill speed scales with corrupted equipment."
+  ],
+  "Atziri's Soul Core of Inoculation": [
+    "Soul cores",
+    "Boot chaos resistance scales with corrupted equipment."
+  ],
+  "Soul Core of Vizoma": [
+    "Soul cores",
+    "Martial • improve accuracy."
+  ],
+  "Soul Core of Tacati": [
+    "Soul cores",
+    "Martial • improve poison magnitude. Armour • chaos resistance."
+  ],
+  "Soul Core of Opiloti": [
+    "Soul cores",
+    "Martial • improve bleed magnitude."
+  ],
+  "Soul Core of Jiquani": [
+    "Soul cores",
+    "Martial • improve life on kill."
+  ],
+  "Soul Core of Zalatl": [
+    "Soul cores",
+    "Martial • improve mana on kill."
+  ],
+  "Soul Core of Citaqualotl": [
+    "Soul cores",
+    "Martial • improve elemental attack damage. Armour • elemental resistances."
+  ],
+  "Soul Core of Puhuarte": [
+    "Soul cores",
+    "Martial • improve ignite strength."
+  ],
+  "Soul Core of Tzamoto": [
+    "Soul cores",
+    "Martial • improve freeze buildup."
+  ],
+  "Soul Core of Xopec": [
+    "Soul cores",
+    "Martial • improve shock magnitude."
+  ],
+  "Soul Core of Azcapa": [
+    "Soul cores",
+    "Martial • improve spirit. Gloves • more gold."
+  ],
+  "Soul Core of Topotante": [
+    "Soul cores",
+    "Martial • improve elemental penetration."
+  ],
+  "Soul Core of Quipolatl": [
+    "Soul cores",
+    "Martial • improve attack speed."
+  ],
+  "Soul Core of Ticaba": [
+    "Soul cores",
+    "Martial • improve critical damage."
+  ],
+  "Soul Core of Atmohua": [
+    "Soul cores",
+    "Shift some requirements to strength."
+  ],
+  "Soul Core of Cholotl": [
+    "Soul cores",
+    "Shift some requirements to dexterity."
+  ],
+  "Soul Core of Zantipi": [
+    "Soul cores",
+    "Shift some requirements to intelligence."
+  ],
+  "Lesser Desert Rune": [
+    "Runes",
+    "Fire damage or fire resistance. Check the equipment slot for the exact effect."
+  ],
+  "Desert Rune": [
+    "Runes",
+    "Fire damage or fire resistance. Check the equipment slot for the exact effect."
+  ],
+  "Greater Desert Rune": [
+    "Runes",
+    "Fire damage or fire resistance. Check the equipment slot for the exact effect."
+  ],
+  "Perfect Desert Rune": [
+    "Runes",
+    "Fire damage or fire resistance. Check the equipment slot for the exact effect."
+  ],
+  "Lesser Glacial Rune": [
+    "Runes",
+    "Cold damage or cold resistance. Check the equipment slot for the exact effect."
+  ],
+  "Glacial Rune": [
+    "Runes",
+    "Cold damage or cold resistance. Check the equipment slot for the exact effect."
+  ],
+  "Greater Glacial Rune": [
+    "Runes",
+    "Cold damage or cold resistance. Check the equipment slot for the exact effect."
+  ],
+  "Perfect Glacial Rune": [
+    "Runes",
+    "Cold damage or cold resistance. Check the equipment slot for the exact effect."
+  ],
+  "Lesser Storm Rune": [
+    "Runes",
+    "Lightning damage or lightning resistance. Check the equipment slot for the exact effect."
+  ],
+  "Storm Rune": [
+    "Runes",
+    "Lightning damage or lightning resistance. Check the equipment slot for the exact effect."
+  ],
+  "Greater Storm Rune": [
+    "Runes",
+    "Lightning damage or lightning resistance. Check the equipment slot for the exact effect."
+  ],
+  "Perfect Storm Rune": [
+    "Runes",
+    "Lightning damage or lightning resistance. Check the equipment slot for the exact effect."
+  ],
+  "Lesser Iron Rune": [
+    "Runes",
+    "Physical scaling, spell damage or local defences. Check the equipment slot for the exact effect."
+  ],
+  "Iron Rune": [
+    "Runes",
+    "Physical scaling, spell damage or local defences. Check the equipment slot for the exact effect."
+  ],
+  "Greater Iron Rune": [
+    "Runes",
+    "Physical scaling, spell damage or local defences. Check the equipment slot for the exact effect."
+  ],
+  "Perfect Iron Rune": [
+    "Runes",
+    "Physical scaling, spell damage or local defences. Check the equipment slot for the exact effect."
+  ],
+  "Lesser Body Rune": [
+    "Runes",
+    "Life leech, ES or maximum life. Check the equipment slot for the exact effect."
+  ],
+  "Body Rune": [
+    "Runes",
+    "Life leech, ES or maximum life. Check the equipment slot for the exact effect."
+  ],
+  "Greater Body Rune": [
+    "Runes",
+    "Life leech, ES or maximum life. Check the equipment slot for the exact effect."
+  ],
+  "Perfect Body Rune": [
+    "Runes",
+    "Life leech, ES or maximum life. Check the equipment slot for the exact effect."
+  ],
+  "Lesser Mind Rune": [
+    "Runes",
+    "Mana leech or maximum mana. Check the equipment slot for the exact effect."
+  ],
+  "Mind Rune": [
+    "Runes",
+    "Mana leech or maximum mana. Check the equipment slot for the exact effect."
+  ],
+  "Greater Mind Rune": [
+    "Runes",
+    "Mana leech or maximum mana. Check the equipment slot for the exact effect."
+  ],
+  "Perfect Mind Rune": [
+    "Runes",
+    "Mana leech or maximum mana. Check the equipment slot for the exact effect."
+  ],
+  "Lesser Rebirth Rune": [
+    "Runes",
+    "Kill recovery, ES recharge or life regeneration. Check the equipment slot for the exact effect."
+  ],
+  "Rebirth Rune": [
+    "Runes",
+    "Kill recovery, ES recharge or life regeneration. Check the equipment slot for the exact effect."
+  ],
+  "Greater Rebirth Rune": [
+    "Runes",
+    "Kill recovery, ES recharge or life regeneration. Check the equipment slot for the exact effect."
+  ],
+  "Perfect Rebirth Rune": [
+    "Runes",
+    "Kill recovery, ES recharge or life regeneration. Check the equipment slot for the exact effect."
+  ],
+  "Lesser Inspiration Rune": [
+    "Runes",
+    "Mana on kill or mana regeneration. Check the equipment slot for the exact effect."
+  ],
+  "Inspiration Rune": [
+    "Runes",
+    "Mana on kill or mana regeneration. Check the equipment slot for the exact effect."
+  ],
+  "Greater Inspiration Rune": [
+    "Runes",
+    "Mana on kill or mana regeneration. Check the equipment slot for the exact effect."
+  ],
+  "Perfect Inspiration Rune": [
+    "Runes",
+    "Mana on kill or mana regeneration. Check the equipment slot for the exact effect."
+  ],
+  "Lesser Stone Rune": [
+    "Runes",
+    "Stun buildup or threshold. Check the equipment slot for the exact effect."
+  ],
+  "Stone Rune": [
+    "Runes",
+    "Stun buildup or threshold. Check the equipment slot for the exact effect."
+  ],
+  "Greater Stone Rune": [
+    "Runes",
+    "Stun buildup or threshold. Check the equipment slot for the exact effect."
+  ],
+  "Perfect Stone Rune": [
+    "Runes",
+    "Stun buildup or threshold. Check the equipment slot for the exact effect."
+  ],
+  "Lesser Vision Rune": [
+    "Runes",
+    "Accuracy, spell crit or flask recovery. Check the equipment slot for the exact effect."
+  ],
+  "Vision Rune": [
+    "Runes",
+    "Accuracy, spell crit or flask recovery. Check the equipment slot for the exact effect."
+  ],
+  "Greater Vision Rune": [
+    "Runes",
+    "Accuracy, spell crit or flask recovery. Check the equipment slot for the exact effect."
+  ],
+  "Perfect Vision Rune": [
+    "Runes",
+    "Accuracy, spell crit or flask recovery. Check the equipment slot for the exact effect."
+  ],
+  "Lesser Robust Rune": [
+    "Runes",
+    "Strength. Check the equipment slot for the exact effect."
+  ],
+  "Robust Rune": [
+    "Runes",
+    "Strength. Check the equipment slot for the exact effect."
+  ],
+  "Greater Robust Rune": [
+    "Runes",
+    "Strength. Check the equipment slot for the exact effect."
+  ],
+  "Perfect Robust Rune": [
+    "Runes",
+    "Strength. Check the equipment slot for the exact effect."
+  ],
+  "Lesser Adept Rune": [
+    "Runes",
+    "Dexterity. Check the equipment slot for the exact effect."
+  ],
+  "Adept Rune": [
+    "Runes",
+    "Dexterity. Check the equipment slot for the exact effect."
+  ],
+  "Greater Adept Rune": [
+    "Runes",
+    "Dexterity. Check the equipment slot for the exact effect."
+  ],
+  "Perfect Adept Rune": [
+    "Runes",
+    "Dexterity. Check the equipment slot for the exact effect."
+  ],
+  "Lesser Resolve Rune": [
+    "Runes",
+    "Intelligence. Check the equipment slot for the exact effect."
+  ],
+  "Resolve Rune": [
+    "Runes",
+    "Intelligence. Check the equipment slot for the exact effect."
+  ],
+  "Greater Resolve Rune": [
+    "Runes",
+    "Intelligence. Check the equipment slot for the exact effect."
+  ],
+  "Perfect Resolve Rune": [
+    "Runes",
+    "Intelligence. Check the equipment slot for the exact effect."
+  ],
+  "Lesser Tempered Rune": [
+    "Runes",
+    "Physical damage or thorns. Check the equipment slot for the exact effect."
+  ],
+  "Tempered Rune": [
+    "Runes",
+    "Physical damage or thorns. Check the equipment slot for the exact effect."
+  ],
+  "Greater Tempered Rune": [
+    "Runes",
+    "Physical damage or thorns. Check the equipment slot for the exact effect."
+  ],
+  "Lesser Ward Rune": [
+    "Runes",
+    "Runic Ward. Check the equipment slot for the exact effect."
+  ],
+  "Ward Rune": [
+    "Runes",
+    "Runic Ward. Check the equipment slot for the exact effect."
+  ],
+  "Greater Ward Rune": [
+    "Runes",
+    "Runic Ward. Check the equipment slot for the exact effect."
+  ],
+  "Perfect Ward Rune": [
+    "Runes",
+    "Runic Ward. Check the equipment slot for the exact effect."
+  ],
+  "Lesser Charging Rune": [
+    "Runes",
+    "Runic Ward regeneration. Check the equipment slot for the exact effect."
+  ],
+  "Charging Rune": [
+    "Runes",
+    "Runic Ward regeneration. Check the equipment slot for the exact effect."
+  ],
+  "Greater Charging Rune": [
+    "Runes",
+    "Runic Ward regeneration. Check the equipment slot for the exact effect."
+  ],
+  "Perfect Charging Rune": [
+    "Runes",
+    "Runic Ward regeneration. Check the equipment slot for the exact effect."
+  ]
+}

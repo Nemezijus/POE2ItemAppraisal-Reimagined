@@ -1,0 +1,77 @@
+Item Class: Gloves
+Rarity: Rare
+Blood Claw
+Signet Cuffs
+--------
+Armour: 97 (augmented)
+Energy Shield: 28 (augmented)
+--------
+Requires: Level 61, 42 Str, 42 Int
+--------
+Sockets: S
+--------
+Item Level: 82
+--------
+{ Prefix Modifier "Auspex's" (Tier: 5) — Life, Armour, Energy Shield }
+15(14-20)% increased Armour and Energy Shield
++14(11-19) to maximum Life
+{ Prefix Modifier "Burnished" (Tier: 8) — Damage, Physical, Attack }
+Adds 2(2-3) to 6(4-6) Physical Damage to Attacks
+{ Prefix Modifier "Aqua" (Tier: 4) — Mana }
++71(65-79) to maximum Mana
+{ Suffix Modifier "of the Kiln" (Tier: 5) — Elemental, Fire, Resistance }
++22(21-25)% to Fire Resistance
+
+Item Class: Gloves
+Rarity: Rare
+Bramble Hand
+Destroyer Mitts
+--------
+Armour: 153
+--------
+Requires: Level 61, 76 (unmet) Str
+--------
+Item Level: 81
+--------
+{ Prefix Modifier "Razor-sharp" (Tier: 3) — Damage, Physical, Attack }
+Adds 10(7-11) to 19(14-20) Physical Damage to Attacks
+{ Prefix Modifier "Deliberate" (Tier: 6) — Attack }
++105(85-123) to Accuracy Rating
+{ Suffix Modifier "of Consumption" (Tier: 4) — Mana }
+Gain 18(15-20) Mana per enemy killed
+{ Suffix Modifier "of Furring" (Tier: 1) — Armour, Elemental }
++40(38-43)% of Armour also applies to Elemental Damage
+{ Suffix Modifier "of the Phantom" (Tier: 2) — Attribute }
++33(31-33) to Dexterity
+
+Item Class: Amulets
+Rarity: Rare
+Tempest Rosary
+Stellar Amulet
+--------
+Requires: Level 61
+--------
+Item Level: 80
+--------
+{ Corruption Enhancement }
+15(10-15)% increased Rarity of Items found
+--------
+{ Implicit Modifier — Attribute }
++7(5-7) to all Attributes
+--------
+{ Prefix Modifier "Blazing" (Tier: 4) — Energy Shield }
++60(52-61) to maximum Energy Shield
+{ Prefix Modifier "Mirage's" (Tier: 1) — Evasion }
+46(45-50)% increased Evasion Rating
+{ Prefix Modifier "Reinforced" (Tier: 7) — Armour }
+10(10-14)% increased Armour
+{ Suffix Modifier "of the Fletcher" (Tier: 2) }
++2 to Level of all Projectile Skills
+{ Suffix Modifier "of the Jaguar" (Tier: 2) — Attribute }
++28(28-30) to Dexterity
+{ Suffix Modifier "of Exile" (Tier: 2) — Chaos, Resistance }
++22(20-23)% to Chaos Resistance
+--------
+Corrupted
+--------
+Note: ~b/o 1 divine

@@ -1,0 +1,15 @@
+Item Class: Rings
+Rarity: Magic
+Deliberate Topaz Ring of Sortilege
+--------
+Requires: Level 40
+--------
+Item Level: 82
+--------
+{ Implicit Modifier — Elemental, Lightning, Resistance }
++20(20-30)% to Lightning Resistance
+--------
+{ Prefix Modifier "Deliberate" (Tier: 5) — Attack }
++104(85-123) to Accuracy Rating
+{ Suffix Modifier "of Sortilege" (Tier: 2) — Caster, Speed }
+18(17-18)% increased Cast Speed

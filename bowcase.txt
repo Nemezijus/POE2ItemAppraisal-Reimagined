@@ -1,0 +1,23 @@
+Item Class: Bows
+Rarity: Rare
+Golem Thirst
+Warmonger Bow
+--------
+Physical Damage: 82-123 (augmented)
+Lightning Damage: 6-88 (lightning)
+Critical Hit Chance: 5.00%
+Attacks per Second: 1.20
+--------
+Requires: Level 77, 163 (unmet) Dex
+--------
+Item Level: 79
+--------
+{ Prefix Modifier "Champion's" (Tier: 4) — Damage, Physical, Attack }
+46(45-54)% increased Physical Damage
++119(98-123) to Accuracy Rating
+{ Prefix Modifier "Shocking" (Tier: 4) — Damage, Elemental, Lightning, Attack }
+Adds 6(1-6) to 88(85-107) Lightning Damage
+{ Suffix Modifier "of Degeneration" (Tier: 1) — Ailment }
+39(31-45)% increased Magnitude of Damaging Ailments you inflict
+{ Suffix Modifier "of the Remora" (Tier: 3) — Life, Physical, Attack }
+Leeches 7.6(7-7.9)% of Physical Damage as Life

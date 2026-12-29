@@ -1,0 +1,21 @@
+Item Class: Rings
+Rarity: Magic
+Topaz Ring
+--------
+Item Level: 82
+--------
+{ Prefix Modifier "Razor-sharp" (Tier: 1) }
+Adds 18 to 29 Physical Damage to Attacks
+{ Suffix Modifier "of the Kiln" (Tier: 2) }
++40% to Fire Resistance
+
+Item Class: Amulets
+Rarity: Magic
+Amber Amulet
+--------
+Item Level: 82
+--------
+{ Prefix Modifier "Superior" (Tier: 1) }
++48 to Spirit
+{ Suffix Modifier "of the Sharpshooter" (Tier: 1) }
++3 to Level of all Projectile Skills
