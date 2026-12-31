@@ -20,6 +20,26 @@ ROLL_COLORS={'Prefix':'#b0c9ff','Suffix':'#c6b5fb','Unknown':DIM}
 RANK_COLORS={'A':'#80e1bd','B':'#9ec9ff','C':'#dec08d','D':'#e59687','E':'#cb7776'}
 TIER_MUTED='#78868e'
 
+# Only explicitly marked affixes receive a tint. Item-wide flags stay in the header.
+STATE_COLORS={'Desecrated':'#1c3829','Fractured':'#41371c','Sanctified':'#392c48','Crafted':'#1b3345'}
+
+def state_color(states):
+    return next((color for state,color in STATE_COLORS.items() if state in states),None)
+
+
+def tint_rows(text,start,states):
+    color=state_color(states)
+    if color:
+        name='affix'+color
+        text.tag_config(name,background=color)
+        text.tag_add(name,start,'end-1c')
+        text.tag_raise(name)
+        text.tag_raise('sel')
+
+
+def edge_color(rarity):
+    return {'Magic':'#7268ac','Rare':'#ad884b','Unique':'#a76842'}.get(rarity,'#617176')
+
 def tier_parts(m):
     return (('~' if m.source!='game' and m.tier else '')+'T '+str(m.tier or '?'),
             f' /{m.tier_count}' if m.tier_count and m.tier else '')
@@ -148,7 +168,7 @@ class Card(tk.Canvas):
 
     def highlight(self,hover=None):
         for i,(rect,edge) in enumerate(self.tiles):
-            active=i==hover or (hover is None and self.focus_get()==self and self.focused==i)
+            active=i==hover or (hover is None and self.tk.call('focus')==str(self) and self.focused==i)
             self.itemconfigure(rect,outline=TEXT if active else edge)
 
     def motion(self,event):
@@ -203,7 +223,7 @@ class Card(tk.Canvas):
         """Draw the same stack for an inspected item and each gallery preview."""
         mid=x+width//2
         tint=RARITY_COLORS.get(r.rarity,TEXT)
-        edge={'Magic':'#7268ac','Rare':'#ad884b','Unique':'#a76842'}.get(r.rarity,'#617176')
+        edge=edge_color(r.rarity)
         rect=self.create_rectangle(x,top,x+width,top+1,outline=edge,fill=INK)
         short=not compact and self.winfo_height()<420
         y=top+(8 if compact or short else 14)
@@ -262,7 +282,12 @@ class Card(tk.Canvas):
                 label=side if side!='Unknown' else 'Check'
                 color=self.palette.get(info[0],self.palette[side]) if info else DIM
                 if compact:
-                    if m:center(evidence.value(m),color,body)
+                    if m:
+                        center(evidence.value(m),color,body)
+                        if state_color(m.states):
+                            shade=self.create_rectangle(x+2,start,x+width-2,y,fill=state_color(m.states),outline='')
+                            self.tag_lower(shade)
+                            self.tag_lower(rect)
                     continue
                 margin=68 if width>=420 else 54
                 if i==0:
@@ -277,7 +302,8 @@ class Card(tk.Canvas):
                 else:
                     center('+   Open '+side.lower(),DIM,body-2)
                 y+=4 if short else 3
-                box=self.create_rectangle(x+2,start,x+width-2,y,fill=INK,outline='')
+                shade=state_color(m.states) if m else None
+                box=self.create_rectangle(x+2,start,x+width-2,y,fill=shade or INK,outline='')
                 self.tag_lower(box)
                 self.tag_lower(rect)
                 if side!='Unknown':self.hitboxes.append((box,side))

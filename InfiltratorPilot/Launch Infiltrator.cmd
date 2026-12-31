@@ -1,5 +1,5 @@
 @echo off
-cd /d "%~dp0InfiltratorPilot"
+cd /d "%~dp0"
 if not exist Pilot.exe (
   call build.cmd
   if errorlevel 1 (

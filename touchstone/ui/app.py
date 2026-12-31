@@ -1,5 +1,5 @@
 from touchstone.ui.typography import FONT, configure_fonts
-from touchstone.paths import DATA_DIR
+from touchstone.paths import DATA_DIR, PROJECT
 from touchstone.appraisal import equipped
 import tkinter as tk
 from tkinter import ttk, filedialog
@@ -7,7 +7,7 @@ import ctypes, threading, queue, time, sys, json
 from touchstone.appraisal.engine import appraise, RULES
 from touchstone.crafting.plans import routes, premium_combination
 from touchstone.appraisal import standouts
-from touchstone.ui import rollguide
+from touchstone.ui import rollguide, buying
 from touchstone.appraisal import evidence
 from touchstone.ui.popup import fleeting
 from touchstone.crafting.guide import Session
@@ -91,9 +91,9 @@ class App:
         sigil.create_polygon(75,29,87,32,75,51,fill='#6da99f')
         sigil.create_text(75,80,text='TOUCHSTONE',font=(FONT,12,'bold'),fill=GOLD)
         self.tabs={}
-        for key in ('Equipment','Craft plans','Roll guide','Crafting library','Rates'):
+        for key in ('Equipment','Craft plans','Roll guide','Crafting library','Rates','Base Buying'):
             b=tk.Button(rail,text=key,bg='#151d22',fg=FG,activebackground='#30363a',activeforeground=GOLD,
-                        anchor='w',font=(FONT,10,'bold'),relief='flat',bd=0,padx=12,pady=10,cursor='hand2',
+                        anchor='w',font=(FONT,10,'bold'),relief='flat',bd=0,padx=12,pady=8,cursor='hand2',
                         command=lambda k=key:self.select(k))
             b.pack(fill='x',pady=2)
             self.tabs[key]=b
@@ -148,6 +148,8 @@ class App:
         copy_menu=tk.Menu(bar,tearoff=False,bg=PANEL,fg=FG)
         for k in ['View','Verdict','Item']:
             copy_menu.add_command(label='Copy '+k.lower(),command=lambda name=k:self.copy(name))
+        self.copy_menu=copy_menu
+        copy_menu.add_command(label='Copy both',state='disabled',command=lambda:self.copy('Source and target',self.combined))
         copy_menu.add_command(label='Select text…',command=self.selectable)
         cb=utility('Copy   ›',lambda:copy_menu.tk_popup(cb.winfo_rootx()+cb.winfo_width(),cb.winfo_rooty()))
         self.card=tk.Frame(self.header,bg=BG)
@@ -160,10 +162,14 @@ class App:
         self.title.configure(font=(FONT,20,'bold'))
         self.brief=label(inner,'Copy an item in game, then paste here or enable Watch clipboard.',FG,10)
         self.brief.configure(anchor='nw')
-        self.more=tk.Button(inner,text='See why',command=self.explain,bg=BG,fg=GOLD,
+        actions=row(inner,BG)
+        self.more=tk.Button(actions,text='See why',command=self.explain,bg=BG,fg=GOLD,
                             font=(FONT,10,'underline'),activebackground=BG,activeforeground=MINT,
                             relief='flat',bd=0,highlightthickness=0,cursor='hand2',padx=0,pady=1)
-        self.more.pack(anchor='w')
+        self.more.pack(side='left')
+        self.quick_market=tk.Button(actions,text='Market Check',command=self.market_button.invoke,
+            bg=BG,fg=BLUE,font=(FONT,10,'underline'),activebackground=BG,activeforeground=MINT,
+            relief='flat',bd=0,highlightthickness=0,cursor='hand2',padx=0,pady=1)
         self.summary=[]
         inner.bind('<Configure>',lambda e:self.brief.configure(wraplength=max(280,e.width-10)))
         self.status=tk.Label(root,bg='#33464a',fg=FG,font=(FONT,10),padx=14,pady=8,wraplength=440)
@@ -198,12 +204,18 @@ class App:
         self.roll_entry=tk.Entry(self.tools,textvariable=self.roll_query,bg=PANEL,fg=FG,insertbackground=FG,relief='flat',font=(FONT,11),width=16)
         self.roll_pick=ttk.Combobox(self.tools,textvariable=self.roll_class,state='readonly',width=19,height=14,values=['Current item','All types',*standouts.TYPES])
         self.roll_pick.bind('<<ComboboxSelected>>',lambda _:self.populate())
+        self.buy_category=tk.StringVar(value=buying.CATEGORIES[0])
+        self.buy_picker=ttk.Combobox(self.tools,textvariable=self.buy_category,state='readonly',values=buying.CATEGORIES)
+        self.buy_type=tk.StringVar(value='All types')
+        self.type_picker=ttk.Combobox(self.tools,textvariable=self.buy_type,state='readonly',height=12)
+        self.type_picker.bind('<<ComboboxSelected>>',lambda _:self.populate())
+        self.buy_picker.bind('<<ComboboxSelected>>',lambda _:self.populate())
         self.roll_clear=tk.Button(self.tools,text='All types',command=self.clear_rolls,bg='#263336',fg=FG,bd=0,padx=10,pady=4)
         self.refresh=tk.Button(self.tools,text='Refresh rates',command=self.update,bg=GOLD,fg=BG,relief='flat',padx=12,pady=5)
         self.feedback=tk.Label(self.tools,text='',bg=BG,fg=DIM,wraplength=420,justify='left')
         style=ttk.Style(root)
         style.theme_use('clam')
-        rollguide.style_pickers(style,self.roll_pick,self.asc_pick,self.family,self.library_sort,self.rates_sort)
+        rollguide.style_pickers(style,self.roll_pick,self.asc_pick,self.family,self.library_sort,self.rates_sort,self.buy_picker,self.type_picker)
         self.roll_clear.config(text='Reset',cursor='hand2')
         self.roll_search=tk.Label(self.tools,text='Search',fg=DIM,bg=BG)
         style.configure('Slate.Vertical.TScrollbar',background='#62563f',troughcolor=BG,bordercolor=BG,
@@ -322,8 +334,8 @@ class App:
             return self.output('Verdict')+'\n\n'+self.raw
         return self.text.get('1.0','end-1c')
 
-    def copy(self,kind):
-        data=self.output(kind)
+    def copy(self,kind,data=None):
+        if data is None:data=self.output(kind)
         if not data:
             self.toast('No item to copy yet.')
             return
@@ -378,7 +390,11 @@ class App:
         if not self.item or route not in routes(self.item):
             return
         self.plans.open.clear()
+        from touchstone.appraisal.targets import targets
+        from touchstone.crafting.checkpoint import keys
+        options=targets(self.item)
         self.session=Session(self.item,self.raw,route,self.plans.choices)
+        if options:self.session.choices['goal']=keys(options[self.plans.reference%len(options)])
         self.session_view()
 
     def save_route(self):
@@ -403,6 +419,7 @@ class App:
 
     def session_view(self):
         self.plans.open.clear()
+        self.plans.reference=0
         s=self.session
         self.item,self.raw,index,change,note=s.history[-1]
         self.sync_roll_guide()
@@ -432,6 +449,8 @@ class App:
         else:
             return
         self.title.configure(text=label,fg=color)
+        if label=='Price-check':self.quick_market.pack(side='left',padx=18)
+        else:self.quick_market.pack_forget()
         self.stripe.configure(bg=color)
         self.badge.configure(fg=color)
         self.brief.configure(text=reason,fg=FG)
@@ -483,6 +502,7 @@ class App:
         color={'Keep — Chance base':MINT,'Craft':MINT,'Vendor':RED,'Price-check':BLUE}.get(r.action,GOLD)
         self.stripe.config(bg=color)
         self.title.config(text=r.action,fg=color)
+        if r.action=='Price-check':self.quick_market.pack(side='left',padx=18)
         self.badge.pack_forget()
         reason=r.reasons[0] if r.recipe in (pivots.STOP,pivots.CHECK,pivots.LAST) else evidence.headline(r)
         self.summary=[r.base+f'    /    iLvl {r.level or "?"}    /    '+r.recipe+'    /    '+r.confidence+' confidence',reason,*r.reasons[1:]]
@@ -502,6 +522,7 @@ class App:
         if not r.equipped:return rule
         return '\n'.join(filter(None,[r.equipped.details(r),rule if 'No exceptional' not in rule else '']))
     def sync_roll_guide(self):
+        self.quick_market.pack_forget()
         self.more.configure(state='normal')
         self.coe_button.configure(state='normal' if self.item.parsed and self.item.rarity in ('Magic','Normal','Rare') else 'disabled')
         self.market_button.configure(state='normal' if self.item.base and self.item.rarity in ('Magic','Normal','Rare') else 'disabled')
@@ -517,12 +538,13 @@ class App:
         self.roll_query.set('')
     def select(self,tab):
         self.plans.hide()
+        self.copy_menu.entryconfigure('Copy both',state='disabled')
         self.status.place_forget()
         self.tab=tab
         self.section.configure(text=tab)
         for k,b in self.tabs.items():
             b.configure(text=('◆  ' if k==tab else '    ')+k,bg='#343127' if k==tab else '#151d22',fg=GOLD if k==tab else DIM)
-        self.pastebtn.configure(text='Paste update' if self.session else 'Paste item')
+        self.pastebtn.configure(text='Paste result' if self.session else 'Paste item')
         self.card.pack_forget()
         self.empty.pack_forget()
         self.header.place_forget()
@@ -535,7 +557,7 @@ class App:
         self.tools.pack_forget()
         for w in self.tools.winfo_children():
             w.pack_forget()
-        if tab in ('Rates','Crafting library','Craft plans','Roll guide'):
+        if tab in ('Rates','Crafting library','Craft plans','Roll guide','Base Buying'):
             self.tools.pack(fill='x',before=self.area,pady=5)
             if tab=='Craft plans':
                 self.plan_tools()
@@ -545,6 +567,9 @@ class App:
                 self.asc_pick.pack(side='left',padx=3)
                 self.roll_search.pack(side='left',padx=(8,2))
                 self.roll_entry.pack(side='left',fill='x',expand=True,ipady=6,padx=4)
+            elif tab=='Base Buying':
+                self.buy_picker.pack(side='left',padx=4)
+                self.type_picker.pack(side='left',padx=4)
             elif tab=='Rates':
                 self.rates_sort.pack(side='left',padx=4)
                 self.refresh.pack(side='right')
@@ -566,6 +591,8 @@ class App:
             else:
                 self.sheet.gallery(self.examples,lambda raw:self.show(raw,True))
             return
+        # Repacking only the scrollbar leaves it below an already packed Text.
+        self.text.pack_forget()
         self.scroll.pack(side='right',fill='y')
         self.text.pack(fill='both',expand=True)
         self.scroll.configure(command=self.text.yview)
@@ -589,6 +616,8 @@ class App:
         t=self.text
         t.config(state='normal')
         self.plans.clear()
+        self.combined=''
+        self.copy_menu.entryconfigure('Copy both',state='disabled')
         self.links={}
         t.config(cursor='xterm')
         t.delete('1.0','end')
@@ -597,10 +626,16 @@ class App:
         r=self.item
         rates=self.snapshot.get('rates',{})
         stale=time.time()-self.snapshot.get('hour',0)>10800
+        if tab=='Craft plans' and not self.session and r and r.parsed:
+            rollguide.overview(self.plans,r)
+        if tab=='Craft plans' and not self.session and r and (routes(r) or eligible(r)):
+            line('Possible Crafting Paths','section')
         if stale and tab in ('Rates','Craft plans'):
             line('Old or unavailable rates. Verify prices before spending.','stop')
         if tab=='Rates':
             rollguide.exchange(self,line,prices.NAMES[1:],rates)
+        elif tab=='Base Buying':
+            buying.render(self,line)
         elif tab=='Roll guide':
             rollguide.render(self,line)
         elif tab=='Crafting library':
@@ -617,8 +652,20 @@ class App:
         t.config(state='disabled')
         t.yview_moveto(0)
 
-def main():
+def create_root():
+    if sys.platform=='win32':
+        # Set the process identity before Tk creates any native windows.
+        ctypes.windll.shell32.SetCurrentProcessExplicitAppUserModelID('Touchstone.Reimagined')
     root=tk.Tk()
+    if sys.platform=='win32':
+        icon=PROJECT/'assets'/'touchstone.ico'
+        if icon.is_file():
+            root.iconbitmap(default=str(icon))
+            root.iconbitmap(str(icon))
+    return root
+
+def main():
+    root=create_root()
     if '--smoke' in sys.argv:
         root.withdraw()
     app=App(root)

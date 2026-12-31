@@ -122,9 +122,23 @@ def estimate(steps,rates):
     if missing:
         return 'Missing prices • '+', '.join(sorted(missing))
     total=sum(unit_cost(k,rates) for k,_ in steps)
-    def fmt(v):
-        return f'{v:,.0f}' if v>=1000 else f'{v:.3g}'
-    return '   /   '.join(f'{fmt(total/rates[k])} {unit}' for k,unit in zip(NAMES,['ex','chaos','div']) if rates.get(k))
+    return display_cost(total,rates)
+
+
+def display_cost(total,rates):
+    if total is None:return 'Price unavailable'
+    choices=[(total,'ex')]
+    for name,unit in [('Chaos Orb','chaos'),('Divine Orb','div')]:
+        rate=rates.get(name)
+        if rate and rate>0:choices.append((total/rate,unit))
+    def score(pair):
+        amount=pair[0]
+        if 1<=amount<=100:return (0,round(abs(amount-round(amount)),10),amount)
+        return (1,1/amount if 0<amount<1 else amount/100)
+    value,unit=min(choices,key=score)
+    if 0<value<.001:return '<0.001 '+unit
+    return f'{value:,.3f}'.rstrip('0').rstrip('.')+' '+unit
+
 
 if __name__=='__main__':
     print(refresh())

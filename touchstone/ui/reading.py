@@ -40,7 +40,7 @@ def build_fit(pool,stat):
 
 def details(app,t):
     from tkinter import font
-    from touchstone.ui.card import ROLL_COLORS, tier_parts, TIER_MUTED
+    from touchstone.ui.card import ROLL_COLORS, tier_parts, TIER_MUTED, tint_rows
     from touchstone.ui.icons import Icons
     from touchstone.ui.rolls import restrictions
 
@@ -86,6 +86,7 @@ def details(app,t):
         if msg:t.insert('end',msg+'\n',style)
 
     def affix(m,role):
+        start=t.index('end-1c')
         style=m.side or 'Unknown'
         accent=()
         if role in ('Low tier','Mismatch','Off target'):
@@ -110,6 +111,7 @@ def details(app,t):
                     t.insert('end',maximum,('roll','max')+accent)
                 t.insert('end','\n',('roll',)+accent)
                 first=False
+        tint_rows(t,start,m.states)
 
     def draw():
         pos=t.index('@0,0')

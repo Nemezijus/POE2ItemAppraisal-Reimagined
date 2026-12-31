@@ -9,7 +9,8 @@ from touchstone.crafting.advanced import Advanced, eligible
 from touchstone.ui import advancedview
 from touchstone.crafting.plans import routes, bone_family
 from touchstone.services import prices
-from touchstone.crafting import pivots
+from touchstone.crafting import pivots, checkpoint
+from touchstone.ui import rollguide
 import time
 
 BG='#0e1417'
@@ -27,6 +28,7 @@ class PlanView:
         self.library=library
         self.open=set()
         self.choices={}
+        self.reference=0
         self.tip=self.timer=self.hover=None
         self.widgets=[]
         self.limit=None
@@ -47,6 +49,7 @@ class PlanView:
     def reset(self):
         self.open.clear()
         self.choices={}
+        self.reference=0
         self.limit=None
 
     def clear(self):
@@ -113,20 +116,30 @@ class PlanView:
             text=text[start:]
         self.t.insert('end',text+'\n',tag)
 
-    def buttons(self,actions):
+    def control(self,title,fn,arrow=False):
+        primary=title.startswith(('Start ','Track this','✓ ','• '))
+        b=tk.Button(self.t,text=title,bg=MINT if primary else '#293a3e',
+                    fg=BG if primary else RED if title.startswith('Bad roll') else BLUE,
+                    activebackground=GOLD,activeforeground=BG,disabledforeground='#536367',
+                    font=('Segoe UI',13,'bold') if arrow else (FONT,9,'bold'),
+                    state='normal' if fn else 'disabled',relief='flat',bd=0,padx=10,
+                    pady=2 if arrow else 5,cursor='hand2' if fn else 'arrow',command=fn)
+        if not fn:b.configure(bg='#162024')
+        b.bind('<MouseWheel>',lambda e:self.t.yview_scroll(-int(e.delta/120)*3,'units'))
+        self.widgets.append(b)
+        return b
+
+    def buttons(self,actions,align=None):
         t=self.t
         start=t.index('end-1c')
         for title,fn in actions:
-            primary=title.startswith(('Start ','Track this','✓ ','• '))
-            b=tk.Button(t,text=title,bg=MINT if primary else '#293a3e',
-                        fg=BG if primary else RED if title.startswith('Bad roll') else BLUE,
-                        activebackground=GOLD,activeforeground=BG,font=(FONT,9,'bold'),
-                        relief='flat',bd=0,padx=10,pady=5,cursor='hand2',command=fn)
-            b.bind('<MouseWheel>',lambda e:t.yview_scroll(-int(e.delta/120)*3,'units'))
-            self.widgets.append(b)
-            t.window_create('end',window=b,padx=4,pady=3)
+            t.window_create('end',window=self.control(title,fn),padx=4,pady=3)
         t.insert('end','\n')
-        t.tag_add('cvdetail',start,'end-1c')
+        style='cvdetail'
+        if align:
+            style='actions_'+align
+            t.tag_config(style,justify=align,spacing1=3,spacing3=12 if align=='right' else 3)
+        t.tag_add(style,start,'end-1c')
 
     def refresh(self):
         t=self.t
@@ -249,11 +262,8 @@ class PlanView:
                 self.line('No spend recommended' if r else 'Copy an item first','route')
                 self.line(self.app.brief['text'] if r and r.action=='Vendor' else r.reasons[-1] if r else 'Try the magic amulet or the endgame bow.','sub')
                 return
-            self.line(r.base+'    /    iLvl '+str(r.level),'route')
             if r.equipped and r.equipped.high:
                 self.line('Price-check first · preserve '+equipped.label(r.equipped.anchor)+'.','caution')
-            if r.recipe!=pivots.RECIPE:
-                equipped.plan_line(self,r)
             if r.recipe==pivots.RECIPE:
                 self.line('Elemental damage   /   Physical pivot','hero')
                 self.line('Copy after Haste and again after the first prefix. Strong physical damage can change the route. One weak prefix may qualify for a capped final try.','detail')
@@ -287,6 +297,7 @@ class PlanView:
         self.line('One attempt at exchange averages. Base, retries, repairs and finishing cost extra. Hover over currency for help.','sub')
 
     def follow(self,s,r):
+        app=self.app
         i,total=s.index,len(s.blocks)
         title=s.route
         full=('full',title)
@@ -295,6 +306,10 @@ class PlanView:
         warning=self.warning(remaining)
         paused=self.paused(s)
         self.line(f'{r.base}    /    {title}    ·    {i} of {total} complete','route')
+        result=checkpoint.assess(s,warning,paused)
+        if i and not s.alert:
+            caution=warning or paused or not remaining or result.message.startswith('Check value')
+            self.line(result.message,'caution' if caution else 'green')
         if not s.adaptive and not s.alert:
             next_block=s.blocks[i] if remaining else []
             side=side_for(next_block)
@@ -319,7 +334,7 @@ class PlanView:
             self.line(note,'caution' if paused else 'body')
             if remaining:
                 self.line('Remaining   '+prices.estimate(remaining,self.rates),'detail')
-            elif title=='Budget':
+            elif title=='Budget' and not result.options:
                 self.line('Compare selling as-is before switching to Premium.','detail')
         else:
             block=s.blocks[i]
@@ -380,6 +395,25 @@ class PlanView:
             label='Return to prefix' if s.reserve else 'Keep prefix open · roll suffix'
             self.buttons([(label+'    '+prices.estimate(alternate,self.rates).split('   /')[0],self.change_side)])
         self.buttons(controls)
+        if not s.alert:
+            if not i:self.line('Copy the item after each numbered step, then paste the result here.','detail')
+            if result.options:
+                label='View alternative' if result.pivot else 'View target'
+                controls=[('Paste result',app.paste),self.fold('goals',label,'Hide target')]
+                if 'goals' in self.open:
+                    option=result.options[min(max(self.reference,0),len(result.options)-1)]
+                    if not option[0] and checkpoint.keys(option)!=s.choices.get('goal'):
+                        def adopt():
+                            s.choices['goal']=checkpoint.keys(option)
+                            self.reference=0
+                            self.refresh()
+                        controls.append(('Use target',adopt))
+                controls.append(('Check current price',app.market_button.invoke))
+                self.buttons(controls,align='left')
+                if 'goals' in self.open:
+                    rollguide.target_view(self,s.current,result.options)
+            else:
+                self.buttons([('Paste result',app.paste),('Check current price',app.market_button.invoke)],align='left')
 
         if full in self.open:
             self.line('Route reference   ·   Do not repeat completed steps.','sub')
@@ -423,6 +457,7 @@ class PlanView:
             side='Suffix' if name.split()[-1] in ('Insulation','Thawing','Grounding','Haste') else 'Prefix'
         if not side and bone:
             side='Suffix' if 'open suffix' in block[-1][1] else 'Prefix'
+        if i==1:self.line(' ','gap')
         self.line(' ','divider')
         if not current or ('full',title) in self.open:
             self.line(f'{mark}{i:02}    {group_title(block)}    ·    '+prices.estimate(block,self.rates).split('   /')[0],'step')

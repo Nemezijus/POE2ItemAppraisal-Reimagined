@@ -1,6 +1,6 @@
 # Touchstone · Infiltrator pilot
 
-Run **Launch Infiltrator.cmd** in either project. Both versions use the same local sample. The pilot opens the Conquerors of Wraeclast Infiltrator leaderboard in an isolated WebView2 window. Stay signed out and keep the site in English. If a privacy prompt appears, use your preferred settings.
+Run **Launch Infiltrator.cmd** from this folder. Both versions use the same local sample. The pilot opens the Conquerors of Wraeclast Infiltrator leaderboard in an isolated WebView2 window. Stay signed out and keep the site in English. If a privacy prompt appears, use your preferred settings.
 
 - Click **Next** on the Touchstone bar. It opens the first unsaved link in the displayed list, one user click per profile. No automatic navigation or extra API requests. The site's own profile navigation also works if present.
 - Leave the pointer off the gear for a few seconds. Wait for **Saved** or **Updated**. The reader temporarily displays tooltips and waits for tiers. **Retry** reads the current page again. **List** returns to the filtered leaderboard. The list can change over time.

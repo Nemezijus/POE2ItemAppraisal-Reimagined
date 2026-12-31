@@ -1,5 +1,5 @@
 @echo off
-cd /d "%~dp0GearCollector"
+cd /d "%~dp0"
 if not exist Collector.exe (
   call build.cmd
   if errorlevel 1 (

@@ -19,7 +19,7 @@ class Reference(TestCase):
         a=self.a
         a.show(MERCILESS)
         a.select('Roll guide')
-        self.assertIn('% physical + flat physical',a.output('View'))
+        self.assertIn('Adds # to # Physical Damage',a.output('View'))
         self.assertTrue(a.text.tag_ranges('guidehit'))
         rollguide.activate(a,next(iter(a.links))+'.0')
         self.assertIn('Show less',a.output('View'))
@@ -48,6 +48,9 @@ class Reference(TestCase):
         for part in ('Amethyst Ring','Item Level: 82','Best combinations','Attack\n',
                      'Popular across all classes','Prefix\tSuffix\tWearers','Exceptional Tier 1 rolls'):
             self.assertIn(part,view)
+        self.assertIn('Best combinations for rings',view)
+        self.assertIn('Adds # to # Physical Damage to Attacks',view)
+        self.assertTrue(t.tag_ranges('itemFrame'))
         self.assertEqual(t['bg'],self.root['bg'])
         self.assertEqual(t.tag_cget('section','justify'),'center')
         self.assertTrue(t.tag_cget('guideRow','tabs'))

@@ -7,22 +7,55 @@ from tkinter import font, PhotoImage
 from collections import Counter
 from math import isfinite
 
+LIFE='+# to maximum Life'
+FIRE='+#% to Fire Resistance'
+SPEED='#% increased Attack Speed'
+CAST='#% increased Cast Speed'
+HIT='Adds # to # Physical Damage to Attacks'
+PHYS='Adds # to # Physical Damage'
+CRIT='#% increased Critical Hit Chance'
+LEVELS='+# to Level of all Spell Skills'
+PROJECTILE='+# to Level of all Projectile Skills'
 PAIRS={
- 'Bows':'% physical + flat physical    add speed or crit',
- 'Helmets':'Flat + increased energy shield    add resistances',
- 'Body Armours':'Flat + % defence    life or Spirit + resistances',
- 'Boots':'Movement speed + life or energy shield + resistances',
- 'Gloves':'Flat attack damage + attack speed or crit',
- 'Amulets':'Skill levels + Spirit    add chaos resistance, attributes or rarity',
- 'Rings':'Attack   /   flat damage + life or resistance\nCaster   /   cast speed + mana or life',
- 'Quivers':'Projectile levels + flat damage + speed or crit damage',
- 'Sceptres':'Minion levels + Spirit + ally damage or speed',
- 'Belts':'Charm slots + life + resistances    add flask utility',
- 'Caster':'Spell levels + cast speed or matching spell damage',
- 'Block':'Block + local defence + life or resistances',
- 'Martial':'Flat + % physical damage    add speed or crit',
- 'Passive':'Two effects scaling the same skill or defence',
- 'Recovery':'Recovery or effect + duration + charge efficiency'}
+ 'Bows':[('Projectile attacks',PHYS,PROJECTILE),('Physical damage','#% increased Physical Damage',
+         'Bow Attacks have +#% Surpassing chance to fire an additional Projectile')],
+ 'Body Armours':[('Life',LIFE,FIRE),('Spirit','+# to Spirit','+#% to Chaos Resistance')],
+ 'Boots':[('Movement','#% increased Movement Speed',FIRE)],
+ 'Gloves':[('Weapon attacks',HIT,SPEED),('Melee',LIFE,'+# to Level of all Melee Skills')],
+ 'Amulets':[('Spellcaster','+# to Spirit',LEVELS),('Projectiles','+# to Spirit',PROJECTILE),
+            ('Minions','+# to Spirit','+# to Level of all Minion Skills')],
+ 'Rings':[('Attack',HIT,'+#% to all Elemental Resistances'),('Caster','+# to maximum Mana',CAST),
+          ('Survivability',LIFE,'+#% to all Elemental Resistances')],
+ 'Quivers':[('Bow attacks',HIT,SPEED),('Projectiles','#% increased Damage with Bow Skills',PROJECTILE)],
+ 'Sceptres':[('Minions','+# to Level of all Minion Skills','Allies in your Presence have #% increased Attack Speed'),
+             ('Support','#% increased Spirit','Allies in your Presence have #% increased Cast Speed')],
+ 'Belts':[('Survivability',LIFE,FIRE)],
+ 'Caster':[('Spellcaster',LEVELS,CAST),('Critical spells','#% more Spell Damage','#% increased Critical Hit Chance for Spells')],
+ 'Foci':[('Spellcaster',LEVELS,CAST),('Energy shield','+# to maximum Energy Shield',FIRE)],
+ 'Block':[('Blocking','#% increased Block chance',FIRE)],
+ 'Bucklers':[('Evasion','+# to Evasion Rating','+#% to Cold Resistance')],
+ 'Martial':[('Physical attacks','#% increased Physical Damage',SPEED),('Critical hits',PHYS,CRIT)],
+ 'Traps':[('Critical hits',PHYS,CRIT)],
+ 'Charms':[('Sustain','Recover # Life when Used','#% Chance to gain a charge when you kill an enemy')],
+ 'Passive':[('Elemental critical hits','#% increased Elemental Damage','#% increased Critical Damage Bonus')],
+ 'Time-Lost Jewels':[('Passive skills','Upgrades Radius to Medium','#% increased Effect of Small Passive Skills in Radius')]}
+
+def combinations(cls,key):
+    if cls=='Helmets':
+        rows=[]
+        if not key or '_int' in key:rows.append(('Energy shield','+# to maximum Energy Shield',FIRE))
+        if not key or '_dex' in key:rows.append(('Evasion','+# to Evasion Rating','Gain Deflection Rating equal to #% of Evasion Rating'))
+        if not key or '_str' in key:rows.append(('Armour','+# to Armour','+#% of Armour also applies to Elemental Damage'))
+        if len(rows)>1 and key:
+            hybrid=' / '.join(r[1] for r in reversed(rows))
+            return [(title,hybrid,suffix) for title,_,suffix in rows]
+        return rows or [('Life',LIFE,FIRE)]
+    if CLASSES[cls]=='Recovery' and cls!='Charms':
+        resource='Mana' if cls=='Mana Flasks' else 'Life'
+        return [(resource+' recovery','#% increased Amount Recovered','#% increased Charges gained')]
+    return PAIRS[cls if cls in PAIRS else CLASSES[cls]]
+
+
 FAMILIES={
  'Orbs':'Change rarity, add or remove rolls',
  'Omens':'Control the next craft',
@@ -130,6 +163,7 @@ def guide_styles(app):
     tag('guideTitle',16,reading.GOLD,True,12,4,justify='center')
     tag('guideSub',11,reading.INK,True,7,2)
     tag('guideBody',11,top=1,bottom=5)
+    tag('guideScope',10,reading.MUTED,justify='center')
     tag('guideNote',10,reading.MUTED,top=3,bottom=6)
     tag('footlink',10,reading.GOLD,True,9,4)
     tag('rateTitle',reading.SECTION_SIZE,reading.GOLD,True,9,7,justify='center')
@@ -150,10 +184,49 @@ def guide_styles(app):
     for side,color in card.ROLL_COLORS.items():
         t.tag_config('guide'+side,foreground=color)
     t.tag_config('guidehit',font=(FONT,11,'bold'),underline=True)
+    tag('buyName',14,card.RARITY_COLORS['Magic'],True,6,2,justify='center')
+    tag('buyGap',9,top=6,bottom=6)
+    tag('rowSide',9,reading.MUTED)
+    tag('rowTier',10,reading.INK,True)
+    tag('rowMax',9,card.TIER_MUTED)
+    tag('rowText',11,top=1,bottom=3,tabstyle='wordprocessor')
+    tag('targetTitle',12,reading.GOLD,True,12,4,justify='center')
+    import tkinter as tk
+    for style in ('guidePrefix','guideSuffix','guideUnknown','rowSide','rowTier','rowMax'):
+        t.tag_raise(style,'rowText')
+    # Draw only visible frames in the margins, keeping the underlying text selectable.
+    frames=[]
+    def track(first,last):
+        app.scroll.set(first,last)
+        visible=0
+        if app.tab in ('Roll guide','Craft plans','Base Buying'):
+            for tagname,rarity in [('itemFrame',None),('buyFrame','Magic'),('targetFrame','Rare')]:
+                spans=t.tag_ranges(tagname)
+                for a,b in zip(spans[::2],spans[1::2]):
+                    start=t.dlineinfo(a)
+                    end=t.dlineinfo(str(b)+' -1c')
+                    if not end and t.compare('@0,0','>=',b):continue
+                    if not start and t.compare('@0,0','<',a):continue
+                    y=max(2,start[1]-7) if start else 2
+                    bottom=end[1]+end[3]+7 if end else t.winfo_height()-2
+                    if visible==len(frames):frames.append([tk.Frame(t,bd=0) for _ in range(4)])
+                    edges=frames[visible]
+                    visible+=1
+                    for edge in edges:edge.configure(bg=card.edge_color(rarity) if rarity else app.guide_edge)
+                    for edge,pos,shown in [(edges[0],y,start),(edges[1],bottom,end)]:
+                        if shown:edge.place(bordermode='ignore',x=6,y=pos,relwidth=1,width=-12,height=1)
+                        else:edge.place_forget()
+                    for edge,x in zip(edges[2:],(6,t.winfo_width()-7)):
+                        edge.place(bordermode='ignore',x=x,y=y,width=1,height=max(1,bottom-y))
+        for edges in frames[visible:]:
+            for edge in edges:edge.place_forget()
+
+    t.configure(yscrollcommand=track)
     app.guide_width=590
     def resize(event):
         width=max(380,event.width-48)
-        if app.tab in ('Roll guide','Crafting library','Rates') and app.guide_width!=width:
+        if (app.tab in ('Roll guide','Crafting library','Rates','Base Buying') or
+            (app.tab=='Craft plans' and not app.session)) and app.guide_width!=width:
             app.guide_width=width
             pos=t.index('@0,0')
             app.populate()
@@ -170,8 +243,9 @@ def wrap(value,measure,width):
 
 def item_heading(app,line,item,width):
     t=app.text
+    start=t.index('end-1c')
     tint=card.RARITY_COLORS.get(item.rarity,reading.INK)
-    t.tag_config('guideName',foreground=tint,tabs=(width//2,'center',width-18,'left'))
+    t.tag_config('guideName',foreground=tint,tabs=(width//2,'center',width-23,'left'))
     t.tag_config('guideBase',foreground=tint)
     t.tag_config('guideRank',foreground=card.RANK_COLORS.get(item.rank,reading.MUTED))
     if item.rarity in ('Magic','Normal','Rare'):
@@ -185,6 +259,8 @@ def item_heading(app,line,item,width):
     for kind,value in card.header_lines(item):
         if kind=='divider':line('─'*24,'guideDivider')
         else:line(value,'head'+kind)
+    app.guide_edge=card.edge_color(item.rarity)
+    t.tag_add('itemFrame',start,'end-1c')
 
 def pair_table(app,line,key,entries,asc,extra,metric,width):
     from itertools import zip_longest
@@ -241,11 +317,10 @@ def render(app,line):
         if cls not in GUIDE:continue
         item=r if current==cls else None
         opened=cls in app.expanded
-        pair=PAIRS[cls if cls in PAIRS else CLASSES[cls]]
+        combos=combinations(cls,equipped.pool_key(item))
         rules=GUIDE[cls]
         key=equipped.pool_key(item)
-        if cls=='Helmets' and key.startswith('Helmets_') and '_int' not in key:
-            pair='Flat and increased local defence with resistances'
+        pair=' '.join(word for combo in combos for word in combo)
         search=' '.join((cls,pair,item.base if item else '',*[f'{x.name} {x.effect} {x.side}' for x in rules])).casefold()
         missing=[q for q in terms if q not in search]
         data=list(usage(cls,item,asc,missing,opened or bool(terms)))
@@ -257,13 +332,15 @@ def render(app,line):
             line(item.action,'section')
             line(item.reasons[0],'guideBody')
             continue
-        line('Best combinations','section')
-        for row in pair.splitlines():
-            sub,sep,body=row.partition('   /   ')
-            if sep:line(sub,'guideSub')
-            line(body[0].upper()+body[1:] if sep else row,'guideBody')
+        line('Best combinations for '+cls.lower(),'section')
+        line('General targets for this gear type, independent of the rolls on your item.','guideScope')
+        for subtitle,prefix,suffix in combos:
+            line(subtitle,'guideSub')
+            line(prefix,('guideEffect','guidePrefix'))
+            line(suffix,('guideEffect','guideSuffix'))
         if data:
             line('Popular across all classes' if asc==equipped.ALL else 'Popular with '+asc,'section')
+            action(app,'−   Show less' if opened else '+   More pairs',lambda c=cls:toggle(c),'footlink')
             if opened:
                 line('Wearers with both rolls on one item / all wearers of this rare gear type','guideNote')
             for table,rows in data:
@@ -273,7 +350,7 @@ def render(app,line):
                 if opened and asc==equipped.ALL and pool['bases']:
                     top=next(iter(pool['bases']))
                     line(f"Rare items   {pool['items']}/{pool['total']}        Top base   {top} ×{pool['bases'][top]}",'guideNote')
-            action(app,'−   Show less' if opened else '+   More pairs',lambda c=cls:toggle(c),'footlink')
+            if opened:action(app,'−   Show less',lambda c=cls:toggle(c),'footlink')
         elif asc!=equipped.ALL:line('No matching pairs in this sample.','guideNote')
         if rules:line('Exceptional Tier 1 rolls','section')
         for rule in sorted(rules,key=lambda x:not (item and found.get(x))):
@@ -368,3 +445,96 @@ def library(app,line,lib,rates):
         line(d,'refhint')
         line(' ','refdivide')
 
+
+def affix_line(t,width,side,description,tier='',maximum='',states=()):
+    start=t.index('end-1c')
+    metric=font.Font(t,font=(FONT,11))
+    t.tag_config('rowText',tabs=(width//2,'center',width-59,'left'))
+    first=True
+    for part in description.split(' / '):
+        for text in wrap(part,metric.measure,width-158):
+            if first:t.insert('end',side,('rowText','rowSide'))
+            t.insert('end','\t'+text,('rowText','guide'+side if tier else 'rowSide'))
+            if first and tier:
+                t.insert('end','\t'+tier,('rowText','rowTier'))
+                t.insert('end',maximum,('rowText','rowMax'))
+            t.insert('end','\n','rowText')
+            first=False
+    card.tint_rows(t,start,states)
+
+
+def overview(view,r):
+    from touchstone.appraisal import evidence, targets
+    t=view.t
+    app=view.app
+    width=app.guide_width=max(380,t.winfo_width()-48) if t.winfo_width()>1 else app.guide_width
+    def line(text,style):t.insert('end',text+'\n',style)
+    market=app.market_button.invoke if app.market_button['state']=='normal' else None
+    view.buttons([('Market Check',market),('Copy Source',lambda:app.copy('Item'))],align='right')
+    start=t.index('end-1c')
+    item_heading(app,line,r,width)
+    line('─'*24,'guideDivider')
+    for side in ('Prefix','Suffix','Unknown'):
+        mods=[m for m in r.mods if (m.side or 'Unknown')==side]
+        for m in mods:affix_line(t,width,side,evidence.value(m).replace('\n',' / '),*card.tier_parts(m),states=m.states)
+        if side!='Unknown' and r.parsed and all(m.side in ('Prefix','Suffix') for m in r.mods):
+            slots=3 if r.limit<=3 and r.profile not in ('Passive','Recovery') else r.limit
+            for pos in range(len(mods),slots):
+                after=pos>=r.limit and r.rarity!='Rare'
+                affix_line(t,width,side,'Open '+side.lower()+(' after upgrade' if after else ''))
+    t.tag_add('itemFrame',start,'end-1c')
+    line(' ','buyGap')
+    options=[] if r.restricted or r.profile in ('Passive','Recovery') or r.action in ('Vendor','Keep — Chance base','Excluded','Identify first') else targets.targets(r)
+    if not options:return
+    target_view(view,r,options)
+
+
+def target_view(view,r,options):
+    from touchstone.appraisal import evidence
+    from touchstone.crafting import checkpoint
+    from touchstone.ui import marketview
+    t=view.t
+    app=view.app
+    width=max(380,t.winfo_width()-48) if t.winfo_width()>1 else app.guide_width
+    def line(text,style):t.insert('end',text+'\n',style)
+    if not options:
+        line('No matching six-affix reference in the sample.','guideScope')
+        return
+    idx=min(max(view.reference,0),len(options)-1)
+    option=options[idx]
+    missing,rolls=option
+    def cycle(delta):
+        view.reference=idx+delta
+        view.refresh()
+    def market():
+        preview,preset=checkpoint.market_target(r,option)
+        marketview.show(app,preview,preset,auto=False)
+    data=checkpoint.target_text(r,option)
+    app.combined='Source item\n'+app.raw.strip()+'\n\n'+data
+    app.copy_menu.entryconfigure('Copy both',state='normal')
+    actions=[('Market Check',market),('Copy Target',lambda:app.copy('Target',data))]
+    view.buttons(actions,align='right')
+    start=t.index('end-1c')
+    t.tag_config('targetTitle',justify='left',tabs=(width//2,'center',width-4,'right'),
+                 tabstyle='wordprocessor',spacing1=4,spacing3=6)
+    prev=view.control('←',lambda:cycle(-1),True) if idx else view.control('←',None,True)
+    nxt=view.control('→',lambda:cycle(1),True) if idx+1<len(options) else view.control('→',None,True)
+    t.window_create('end',window=prev,align='center')
+    t.insert('end','\t')
+    app.icons.inline(t,r.base,38,'targetTitle')
+    t.insert('end',f'Six-affix target   {idx+1} / {len(options)}\t')
+    t.window_create('end',window=nxt,align='center')
+    t.insert('end','\n')
+    t.tag_add('targetTitle',start,'end-1c')
+    line('Observed combination. New rolls show the best natural tier at this item level.','guideScope')
+    if missing:line(f'Reference only. Requires replacing {missing} existing '+('roll.' if missing==1 else 'rolls.'),'guideScope')
+    held={equipped.effect(m):m for m in r.mods}
+    for key,(tier,_,_,desc) in rolls:
+        side='Prefix' if key.startswith('P') else 'Suffix'
+        if key in held:
+            m=held[key]
+            affix_line(t,width,side,evidence.value(m).replace('\n',' / '),*card.tier_parts(m),states=m.states)
+        else:
+            affix_line(t,width,side,desc,f'T {tier}')
+    t.tag_add('targetFrame',start,'end-1c')
+    line(' ','gap')

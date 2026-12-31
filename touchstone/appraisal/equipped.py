@@ -258,7 +258,7 @@ def plan_line(view,r,prior=None,side='',allow=True,floor=0):
     sig=getattr(r,'equipped',None)
     if not sig or not sig.match:return
     change=pivot(prior,r) if prior else ''
-    view.line(change or 'Equipped  ·  '+sig.brief(),'green' if change else 'detail')
+    if change:view.line(change.split('  ·  ')[0],'green')
     if allow and (not r.restricted or set(r.states)=={'Crafted'}):
         goal=guidance(r,side,r.rarity=='Magic' and len(r.mods)==2,floor)
         if goal:view.line('Build target  ·  '+goal,'material')

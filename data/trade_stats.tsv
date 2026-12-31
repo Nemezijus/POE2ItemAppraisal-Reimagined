@@ -1964,3 +1964,4 @@ WEAPON	#% increased critical hit chance	explicit.stat_2375316951,fractured.stat_
 Wand	#% more spell damage	explicit.stat_586295982,fractured.stat_586295982,desecrated.stat_586295982,crafted.stat_586295982
 Wand	#% more spell fire damage	explicit.stat_1727490735
 *	# to spirit	explicit.stat_2704225257,fractured.stat_2704225257,desecrated.stat_2704225257,explicit.stat_3981240776,fractured.stat_3981240776,desecrated.stat_3981240776,crafted.stat_3981240776
+Amulet	# to spirit	explicit.stat_3981240776,fractured.stat_3981240776,desecrated.stat_3981240776,crafted.stat_3981240776

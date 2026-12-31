@@ -7,6 +7,7 @@ import os
 import re
 import sqlite3
 import time
+from http.client import HTTPException
 from contextlib import closing
 from email.utils import parsedate_to_datetime
 from functools import lru_cache
@@ -20,7 +21,59 @@ TTL = 180
 
 
 class TradeError(Exception):
-    pass
+    def __init__(self, message, hint='', *, heading='', url=None):
+        super().__init__(message)
+        self.heading = heading or message
+        self.hint = hint
+        self.url = url
+
+
+def rejection_reason(raw):
+    """Only show a short JSON message, never arbitrary HTML or response metadata."""
+    try:
+        payload = json.loads(raw)
+    except (ValueError,TypeError,RecursionError):
+        return ''
+    value = payload.get('error',payload) if isinstance(payload,dict) else None
+    if isinstance(value,dict):
+        value = value.get('message')
+    if not isinstance(value,str) or '<' in value or '>' in value:
+        return ''
+    return ' '.join(''.join(c if c.isprintable() else ' ' for c in value).split())[:180]
+
+
+def http_failure(code, raw, fetching, filtered):
+    stage = 'Listing fetch' if fetching else 'Search'
+    reason = rejection_reason(raw)
+    if code == 400 and not fetching:
+        title = 'Search rejected'
+        if 'too complex' in reason.lower():
+            hint = 'Each affix can use several trade filters. Uncheck one affix and search again.'
+        elif 'league' in reason.lower():
+            hint = 'Check that the selected league is still active on the trade site.'
+        elif filtered:
+            hint = 'Uncheck the affixes and search again. If that works, add them back one at a time.'
+        else:
+            hint = 'Check the base spelling and league against the trade site.'
+    elif code == 429:
+        title, hint = 'Trade request limit reached', 'Wait for the Search countdown to finish.'
+    elif code in (401,403):
+        title, hint = 'Trade access denied', 'Open the trade site in your browser and check whether it requires sign-in.'
+    elif code in (408,504):
+        title, hint = 'Trade request timed out', 'Try again after the countdown.'
+    elif code >= 500:
+        title, hint = 'Trade service error', 'Try again later. Your filters may be fine.'
+    elif fetching:
+        title, hint = 'Listing details unavailable', 'Open the search on trade. Some listings may have expired.'
+    elif code == 404:
+        title, hint = 'Trade search address unavailable', 'Check that the league is still available on the trade site.'
+    else:
+        title, hint = 'Search failed', 'Check the trade site in your browser before trying again.'
+    if reason:
+        hint = 'Trade site reported “'+reason+'”\n'+hint
+    elif code == 400 and not fetching:
+        hint = 'The trade site did not specify why. The match count is unknown.\n'+hint
+    return TradeError(f'{stage}   HTTP {code}   {title}',hint,heading=f'{title}  (HTTP {code})')
 
 
 @lru_cache(maxsize=1)
@@ -32,7 +85,7 @@ def mapping():
     return table
 
 
-def options(item):
+def stat_ids(item,pattern):
     cls = item.cls
     focus = cls in ('Focuses', 'Foci')
     kind = {'Foci':'Focus', 'Focuses':'Focus', 'Staves':'Staff', 'Scepters':'Sceptre'}.get(cls, cls.removesuffix('s'))
@@ -44,6 +97,10 @@ def options(item):
     if item.profile == 'Block':
         scopes.append('Shield')
     scopes.append('*')
+    return next((mapping()[s,pattern] for s in scopes if (s,pattern) in mapping()), [])
+
+
+def options(item):
     rows = []
     for mod, (role, _) in zip(item.mods, evidence.roles(item)):
         for text in evidence.value(mod).splitlines():
@@ -51,7 +108,7 @@ def options(item):
                 continue
             numbers = re.findall(r'\d+(?:\.\d+)?', text)
             pattern = re.sub(r'\+?\d+(?:\.\d+)?', '#', text.lower().strip())
-            ids = next((mapping()[s,pattern] for s in scopes if (s,pattern) in mapping()), [])
+            ids = stat_ids(item,pattern)
             minimum = ''
             if len(numbers) == 1:
                 val = float(numbers[0])
@@ -69,10 +126,16 @@ def query(base, rarity, level, selected):
             raise TradeError('Use an item level from 1 to 100 or leave it blank.')
         types['ilvl'] = {'min':int(level)}
     groups = []
-    for ids, minimum in selected:
+    for ids, minimum, *upper in selected:
+        maximum=upper[0] if upper else ''
         if minimum and not re.fullmatch(r'\d{1,6}(?:\.\d{1,3})?', minimum):
             raise TradeError('Enter a positive minimum or clear the field for any roll.')
-        filters = [{'id':key, 'value':{'min':float(minimum)} if minimum else {}} for key in ids]
+        if maximum and not re.fullmatch(r'\d{1,6}(?:\.\d{1,3})?',maximum):
+            raise TradeError('Enter a numeric maximum or leave it blank.')
+        bounds={k:float(v) for k,v in [('min',minimum),('max',maximum)] if v}
+        if len(bounds)==2 and bounds['min']>bounds['max']:
+            raise TradeError('A minimum is higher than its maximum.')
+        filters = [{'id':key, 'value':bounds} for key in ids]
         groups.append({'type':'count','value':{'min':1},'filters':filters})
     return {'query':{'status':{'option':'available'}, 'type':base.strip(), 'stats':groups,
                      'filters':{'type_filters':{'filters':types}}}, 'sort':{'price':'asc'}}
@@ -124,7 +187,44 @@ def send(url, data):
     except error.HTTPError as exc:
         response = exc
     with response:
-        return response.status, response.headers, response.read(2_000_000) if response.status == 200 else b''
+        if response.status == 200:
+            return response.status, response.headers, response.read(2_000_000)
+        try:
+            reason = response.read(8192)
+        except (OSError,HTTPException):
+            reason = b''
+        return response.status, response.headers, reason
+
+
+def remaining(path=STORE,clock=time.time):
+    """Read both shared deadlines without making a trade request or creating a cache."""
+    if not path.is_file():return 0
+    try:
+        with closing(sqlite3.connect(path.resolve().as_uri()+'?mode=ro',uri=True,timeout=0)) as db:
+            until=db.execute("SELECT MAX(expires) FROM cache WHERE key IN ('server','local')").fetchone()[0]
+            return max(0,math.ceil((until or 0)-clock()))
+    except sqlite3.Error:
+        return 0  # check() still enforces the transaction lock and deadlines.
+
+
+def clean(text):
+    return re.sub(r'\[([^\[\]]+)\]',lambda m:m[1].split('|')[-1],text).strip()
+
+
+def stat(text):
+    text=clean(text).casefold()
+    number=r'[+-]?\d+(?:\.\d+)?'
+    return ' '.join(re.sub(number,'#',text).split()),tuple(map(float,re.findall(number,text)))
+
+
+def compare(text,original):
+    key,values=stat(text)
+    prior=original.get(key)
+    if not values or not prior or len(prior)!=len(values):return '—'
+    if values==prior:return '='
+    # Compare added damage by its average. Don't order unrelated multi-stat effects.
+    if len(values)>1 and not (len(values)==2 and '# to #' in key):return '—'
+    return '↑' if sum(values)>sum(prior) else '↓' if sum(values)<sum(prior) else '='
 
 
 def listings(records):
@@ -137,13 +237,25 @@ def listings(records):
         if not price or not price.get('currency') or not isinstance(price.get('amount'),(int,float)):
             continue
         mods = []
+        states = []
         for key in ('explicitMods','craftedMods','fracturedMods','desecratedMods'):
             for line in item.get(key) or []:
                 if isinstance(line, dict):
                     line = line.get('description')
                 if isinstance(line, str):
-                    mods.append(line)
-        rows.append(dict(name=item.get('name') or item.get('typeLine',''), level=item.get('ilvl','?'),
+                    for part in line.splitlines():
+                        if part.strip():
+                            mods.append(clean(part))
+                            states.append(key.removesuffix('Mods').title() if key!='explicitMods' else '')
+        extended=item.get('extended')
+        groups=extended.get('mods',{}) if isinstance(extended,dict) else {}
+        metadata=[(str(m.get('name') or ''),str(m.get('tier') or ''))
+                  for group in ('explicit','crafted','fractured','desecrated')
+                  for m in (groups.get(group) or []) if isinstance(m,dict)] if isinstance(groups,dict) else []
+        rows.append(dict(metadata=metadata,states=states,scaled=bool(item.get('sanctified') or item.get('quality') or
+                         any('Quality (' in p.get('name','') for p in (item.get('properties') or []) if isinstance(p,dict))),
+                         name=clean(item.get('name') or item.get('typeLine','')),
+                         base=clean(item.get('baseType') or item.get('typeLine','')), level=item.get('ilvl','?'),
                          price=f"{price['amount']:g} {price['currency']}", mods=mods,
                          date=listing.get('indexed','')[:10], corrupted=bool(item.get('corrupted'))))
     return rows
@@ -166,22 +278,25 @@ def check(league, body, path=STORE, transport=send, clock=time.time):
             def guard(k):
                 row = db.execute('SELECT expires FROM cache WHERE key=?',(k,)).fetchone()
                 if row:
-                    raise TradeError(f'Cooldown • wait {max(1,math.ceil(row[0]-clock()))}s before another request.')
+                    raise TradeError(f'Cooldown   wait {max(1,math.ceil(row[0]-clock()))}s before another request.')
             def call(route, payload=None):
                 guard('server')
                 try:
                     code, headers, raw = transport(API+route,payload)
-                except Exception as exc:
+                except (OSError,HTTPException) as exc:
                     put('server',60)
-                    raise TradeError('Connection failed. No retry scheduled. Wait a minute.') from exc
+                    timed_out = isinstance(getattr(exc,'reason',exc),TimeoutError)
+                    raise TradeError('Connection timed out' if timed_out else 'Connection failed',
+                                     'No complete response from the trade site. Check your connection and try again after the countdown.') from exc
                 wait = cooldown(code,headers,clock())
                 if wait:
                     put('server',wait)
                 if code != 200:
-                    msg = {400:'Check league, base and selected stats.',401:'Sign-in required.',403:'Access denied.',
-                           429:'Rate limited.'}.get(code,'Trade service unavailable.')
-                    raise TradeError(f'HTTP {code} • {msg}' + (f' Wait {wait}s.' if wait else ''))
-                return json.loads(raw)
+                    raise http_failure(code,raw,payload is None,bool(body.get('query',{}).get('stats')))
+                parsed = json.loads(raw)
+                if not isinstance(parsed,dict) or 'error' in parsed or not isinstance(parsed.get('result'),list):
+                    raise ValueError()
+                return parsed
             try:
                 hit = db.execute('SELECT value FROM cache WHERE key=?',(key,)).fetchone()
                 if hit:
@@ -197,7 +312,12 @@ def check(league, body, path=STORE, transport=send, clock=time.time):
                 result = dict(total=int(search.get('total',len(ids))),rows=[],at=clock(),
                               url=f'https://pathofexile2.com/trade/search/poe2/{slug}/{ident}')
                 if ids:
-                    batch = call('fetch/'+','.join(ids)+'?query='+ident)
+                    try:
+                        batch = call('fetch/'+','.join(ids)+'?query='+ident)
+                    except TradeError as exc:
+                        exc.url = result['url']
+                        exc.hint = f"{result['total']:,} matched, but listing details could not load.\n"+exc.hint
+                        raise
                     result['rows'] = listings(batch['result'])
                 put(key,TTL,result)
                 return result, False

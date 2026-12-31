@@ -2,13 +2,13 @@
 
 ## Item icons
 
-Equipment, the current Roll Guide item, crafting materials, plan costs and rates use a local URL index in **data/icons.tsv**. Only visible icons are fetched. Requests go to web.poecdn.com or, for missing artwork, cdn.poe2db.tw. The requested URL identifies the artwork. Touchstone sends no clipboard text or trade query with an icon request. Thumbnail files in **cache/icons** are excluded from Git. Set **TOUCHSTONE_OFFLINE_ICONS=1** to use cached images only. The offline smoke test skips icons entirely.
+Equipment, the current Roll Guide item, crafting materials, plan costs and rates use a local URL index in **data/icons.tsv**. Only visible icons are fetched. Requests go to web.poecdn.com or, for missing artwork, cdn.poe2db.tw. The requested URL identifies the artwork. Touchstone sends no clipboard text or trade query with an icon request. PNG thumbnails in **cache/icons** can be committed to this private repository. Currency snapshots stay local. Set **TOUCHSTONE_OFFLINE_ICONS=1** to use cached images only. The offline smoke test skips icons entirely.
 
 For smooth resizing and WebP support on a fresh checkout, run **python -m pip install --target .deps -r requirements.txt**. Tk can display PNGs without Pillow. See [artwork sources](docs/TRADE_NOTICE.txt).
 
 ## Project layout
 
-Run **Launch Reimagined.cmd** or use **python app.py** from this folder. Run **python -m unittest discover** and **python app.py --smoke** for offline checks.
+Run **Launch Reimagined.cmd** or use **python app.py** from this folder. The secondary launchers are in **GearCollector** and **InfiltratorPilot**. Run **python -m unittest discover** and **python app.py --smoke** for offline checks.
 
 - **touchstone/ui** contains the desktop interface, interactive examples and typography.
 - **touchstone/appraisal** parses gear, evaluates rolls and matches equipped gear.
@@ -23,7 +23,7 @@ Run **Launch Reimagined.cmd** or use **python app.py** from this folder. Run **p
 
 Use advanced item text. **High value base** on magic gear and **High value** on rares flag preservation priorities. Open **Details** and expand **Why these rolls matter** for the pair, tier counts, base frequency and build fit. A badge suggests checking comparable listings before committing currency. Prices, profitability and the probability of rolling a modifier are unknown.
 
-The Roll guide has an ascendancy picker. Expand **More pairs and crafting advice** for defence variants and weapon set II. Mint text marks supported pairs with a hard-to-replace roll. Ascendancy selection only filters the guide. Appraisal uses shared equipment and set I across all ascendancies.
+The Roll guide has an ascendancy picker. Expand **More pairs** for defence variants and weapon set II. Ascendancy selection only filters the guide. Appraisal uses shared equipment and set I across all ascendancies.
 
 The 30 December 2026 Conquerors of Wraeclast snapshot has 100 characters per ascendancy. A pair needs both natural families on one item. Each character counts once per pair and equipment pool. Support requires 20 rare wearers, 10 matching wearers excluding mirrored and extra-pool gear, and 5 with both T1–T2 under the same exclusions. Equipped totals can include finished crafts. Unlabelled weapon sets, untiered Fists of Stone and unresolved modifiers are excluded from natural pairs. Skill labels describe the most frequent first reported skill among matches.
 
@@ -52,7 +52,7 @@ An attack ring that gains a second strong attack damage type or a Spirit and ski
 
 ## Reference tabs
 
-Roll guide starts with the desired combination. Check the T1 ranges and whether a single roll merits attention on magic items, rares, or fractured rares. Expand More pairs and crafting advice for the tradeoffs. These are build preferences, not sales data.
+Roll guide starts with example prefix and suffix pairs for the gear type. The current defence type can narrow the options. Existing rolls do not determine these examples. Equipped pairs show usage across the collected builds.
 
 Search Crafting library across all families or click a family to browse it. Right-click a slot and filter the natural pool, then click a family to expand its levels. Roll details, possible rolls and Why? close on focus loss. Copy and save confirmations are temporary. Rates shows the market timestamp.
 
@@ -177,11 +177,31 @@ For ordinary amulets, +3 to all melee, minion, spell, projectile or trap skills 
 
 ## Market Check
 
-Load an item and choose Market Check. Verify the league, base, rarity and minimum item level. Select the rolls you want to compare. Single values start near 90% or at the exact value for small rolls. Blank means any value. Unmapped lines are disabled. The preview stays on the original item until you reopen it for another item.
+Choose Market Check in the sidebar or under a Price-check verdict. The league comes from data/rules.json. Adjust the base, rarity and minimum item level. Only checked affixes use the optional Min and Max fields. Minimums start near 90% for single values or at the exact value for small rolls. Blank fields leave that bound open. Unmapped lines are disabled. The preview keeps the original item until you reopen it for another item.
+
+Arrows compare numerical rolls on each listing with the original item. Added damage uses the average of its endpoints. An equals sign means equal values and a dash means there is no direct comparison. The countdown on Search uses the shared cooldown. HTTP errors identify whether the search or the listing fetch failed.
 
 Only Search sends the selected filters. One click makes one anonymous search and at most one fetch of ten price-sorted matches. The browser link opens that result separately. No background trade polling, credentials, whispers or automatic retries. Asking prices can be stale and do not establish sale value. The website interface is undocumented and may reject requests or change. See https://www.pathofexile.com/developer/docs before distribution.
 
 Both editions share a 15-second search cooldown and three-minute result cache under %LOCALAPPDATA%/Touchstone/trade.sqlite. Server limits and Retry-After can extend the wait. Other tools and browser traffic may also use your IP quota. Results include item data and prices, excluding seller identities and contact tokens.
+
+### Comparing market rolls
+
+The listing cards use the copied item's natural modifier pool. A tilde marks an estimate from the affix name or value range. A question mark means the source, side or tier could not be resolved. Trade listings can combine multiple modifiers into a single stat. Treat inferred tiers as estimates. The trade preview uses the copied item's own tiers when available.
+
+## Base Buying
+
+Select Weapons, Armour or Jewellery, then choose Search trade on a card to run that one preset. The search uses the same manual request, cooldown, result cache and Open on trade link as Market Check. Opening a category makes no trade requests. The presets use A/B bases, an item level of at least 80 and two natural modifiers. Skill levels target T1, other rolls generally target T2 or higher. Added damage uses the average of the displayed lower endpoints. Numerical thresholds cannot guarantee the listing tier. Usage counts refer to the modifier pair across that rare equipment pool, regardless of base or tier.
+
+## Six-affix references
+
+The craft overview uses complete natural three-prefix, three-suffix combinations from the local gear archive. Run python GearCollector/build_targets.py to rebuild data/targets.json.gz after updating the local samples. It excludes mirrored gear, extra modifier pools and secondary weapon sets. The exported data contains only family identifiers and counts. References prioritise preserving strong existing rolls, then other rolls, then sample frequency. Shown values for new affixes are aspirational brackets at the copied item level. A reference does not guarantee a legal sequence of crafting steps or a profit.
+
+### Working with a target
+
+Use the left and right arrows to browse targets before starting a plan. Copy source preserves the clipboard item text. Copy target exports the intended rare with kept rolls and new ranges labelled. Choose Copy > Copy both in the sidebar for a single comparison to share. Market Check above either card opens an editable search for that item. Repeated stats such as two sources of increased Energy Shield use a combined minimum. Review the filters and press Search manually.
+
+Starting Budget or Premium remembers the displayed target. After a complete numbered group, copy the changed item in game and choose Paste result. Clipboard watching and Ctrl+V also work. Touchstone checks the item identity and expected change, then compares the accepted rolls with the selected goal and other observed combinations. View alternative lets you inspect another compatible target. Use target updates the comparison goal and does not change the crafting steps. Follow the route and budget warnings before spending. A matching sample does not predict resale value. Save the plan to retain your goal and checkpoints between sessions.
 
 ## Relative modifier tiers
 

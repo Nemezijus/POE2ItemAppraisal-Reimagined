@@ -6,11 +6,7 @@ from touchstone.crafting.plans import bone_family
 from touchstone.services import prices
 
 def money(amount,rates):
-    if amount is None:
-        return 'Price unavailable'
-    div=rates.get('Divine Orb')
-    chaos=rates.get('Chaos Orb')
-    return f'{amount:,.2f} ex'+(f'  /  {amount/chaos:.2f} chaos' if chaos else '')+(f'  /  {amount/div:.2f} div' if div else '')
+    return prices.display_cost(amount,rates)
 
 def draw(v,s):
     r=s.current

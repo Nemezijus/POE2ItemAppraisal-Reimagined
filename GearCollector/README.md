@@ -1,6 +1,6 @@
 ﻿# Touchstone · Gear Collector
 
-Run **Launch Gear Collector.cmd** in either project. Both editions share one sample. Use one collector window at a time. Stay signed out and keep poe.ninja in English. The app uses your installed Office WebView2 components, .NET Framework and Python.
+Run **Launch Gear Collector.cmd** from this folder. Both editions share one sample. Use one collector window at a time. Stay signed out and keep poe.ninja in English. The app uses your installed Office WebView2 components, .NET Framework and Python.
 
 Choose an ascendancy for Conquerors of Wraeclast. **Next** opens one unsaved character from the displayed leaderboard per click. Keep the pointer off equipment until **Saved** or **Updated**. **Retry** rereads the current page. **List** resets the queue. No background profile navigation or direct API requests.
 
