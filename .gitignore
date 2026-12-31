@@ -15,11 +15,11 @@ dist/
 
 # Local rate caches and saved crafts (may include copied trade notes)
 *.json
-!/bases.json
-!/equipment.json
-!/library.json
-!/pools.json
-!/rules.json
+!/data/bases.json
+!/data/equipment.json
+!/data/library.json
+!/data/pools.json
+!/data/rules.json
 *.tmp
 *.log
 *.filter
@@ -35,3 +35,7 @@ dist/
 Thumbs.db
 Desktop.ini
 .DS_Store
+
+# Local thumbnails and currency snapshots
+#/cache/
+#/.deps/

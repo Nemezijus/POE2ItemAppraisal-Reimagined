@@ -1,0 +1,28 @@
+Item Class: One Hand Swords
+Rarity: Rare
+Loath Scalpel
+Molten Shortsword
+--------
+Physical Damage: 58-107 (augmented)
+Elemental Damage: 18-34 (fire), 4-107 (lightning)
+Critical Hit Chance: 8.10% (augmented)
+Attacks per Second: 1.79 (augmented)
+--------
+Requires: Level 79, 82 (unmet) Str, 102 Dex
+--------
+Item Level: 79
+--------
+{ Implicit Modifier }
+Ignites you inflict deal Damage 18(15-25)% faster
+--------
+{ Prefix Modifier "Overpowering" (Tier: 2) — Damage, Elemental, Fire, Cold, Lightning }
+86(73-86)% increased Elemental Damage with Attacks
+{ Prefix Modifier "Mercenary's" (Tier: 5) — Damage, Physical, Attack }
+36(35-44)% increased Physical Damage
++94(73-97) to Accuracy Rating
+{ Prefix Modifier "Shocking" (Tier: 4) — Damage, Elemental, Lightning, Attack }
+Adds 4(1-6) to 107(85-107) Lightning Damage
+{ Suffix Modifier "of Unmaking" (Tier: 1) — Attack, Critical }
+62(57-66)% increased Critical Hit Chance
+{ Crafted Suffix Modifier "of Infamy" (Tier: 2) — Attack, Speed }
+23(23-25)% increased Attack Speed

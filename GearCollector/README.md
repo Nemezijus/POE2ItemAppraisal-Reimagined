@@ -1,0 +1,11 @@
+﻿# Touchstone · Gear Collector
+
+Run **Launch Gear Collector.cmd** in either project. Both editions share one sample. Use one collector window at a time. Stay signed out and keep poe.ninja in English. The app uses your installed Office WebView2 components, .NET Framework and Python.
+
+Choose an ascendancy for Conquerors of Wraeclast. **Next** opens one unsaved character from the displayed leaderboard per click. Keep the pointer off equipment until **Saved** or **Updated**. **Retry** rereads the current page. **List** resets the queue. No background profile navigation or direct API requests.
+
+**Repair** (formerly Fill II) opens one saved profile missing tiers or weapon set verification per click. Use List first to clear skipped entries. Partial profiles count towards 100. Their unlabelled rares are kept for inspection and excluded from pair statistics. Use Retry to reread the current character. A successful read replaces its entire snapshot, backing up the pilot record as .json.original. Gear may have changed. The previous pilot cannot capture both sets and can overwrite an updated record if used again.
+
+**Report** builds a local snapshot for the selected ascendancy. The collector reads visible equipment tooltips, switching between I and II and restoring the initial set. II × 2 means two items were visible on II. Fists of Stone have separate ascendancy modifiers. Their full text is stored without requiring numbered tiers and excluded from ordinary glove statistics. The set labels follow the website. Do not infer simultaneous use. Shared gear counts once. Jewels, charms and flasks are outside this grid. If controls or tooltips cannot be verified, try Retry or skip that character.
+
+Up to 100 hashed character paths per ascendancy. Local storage under %LOCALAPPDATA%\Touchstone\Gear, with Infiltrator records in the existing %LOCALAPPDATA%\Touchstone\Infiltrator folder. The browser has separate local cache and cookies. Characters may share an owner. First listed skill is a rough indicator only. Pair counts use rare items with identifiable tier labels and local modifier pools. Ambiguous or merged effects can be missed. Equipped combinations do not establish magic base availability, price or demand. Appraisal rules remain unchanged.

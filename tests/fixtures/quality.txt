@@ -1,0 +1,55 @@
+Item Class: Body Armours
+Rarity: Normal
+Superior Zenith Vestments
+--------
+Quality: +7% (augmented)
+Armour: 335 (augmented)
+Energy Shield: 93 (augmented)
+--------
+Requires: Level 73, 67 Str, 67 Int
+--------
+Item Level: 79
+
+Item Class: Helmets
+Rarity: Magic
+Sanctified Lavish Crown
+--------
+Quality: +5% (augmented)
+Armour: 223 (augmented)
+Energy Shield: 62 (augmented)
+--------
+Requires: Level 54, 42 Str, 42 Int
+--------
+Item Level: 80
+--------
+{ Prefix Modifier "Sanctified" (Tier: 3) — Armour, Energy Shield }
++61(47-71) to Armour
++16(16-21) to maximum Energy Shield
+
+Item Class: Body Armours
+Rarity: Rare
+Skull Guardian
+Overclad Armour
+--------
+Armour: 417 (augmented)
+Evasion Rating: 379 (augmented)
+--------
+Requires: Level 73, 46 (augmented) Str, 46 (augmented) Dex
+--------
+Item Level: 80
+--------
+{ Implicit Modifier — Armour, Evasion }
+Gain 5(5-8)% of Evasion Rating as extra Armour
+--------
+{ Prefix Modifier "Knight's" (Tier: 2) — Armour, Evasion }
++36(33-41) to Armour
++33(30-39) to Evasion Rating
+35(33-38)% increased Armour and Evasion
+{ Prefix Modifier "Prime" (Tier: 1) — Life }
++244(225-250) to maximum Life
+{ Suffix Modifier "of the Skilled" (Tier: 2) }
+30% reduced Attribute Requirements
+{ Suffix Modifier "of Resurgence" (Tier: 3) — Life }
+27(23.1-29) Life Regeneration per second
+{ Suffix Modifier "of the Remedy" (Tier: 4) — Chaos, Ailment }
+45(45-41)% reduced Poison Duration on you

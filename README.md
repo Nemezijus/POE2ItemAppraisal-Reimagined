@@ -1,6 +1,46 @@
 # Touchstone Reimagined · PoE 2 appraisal
 
+## Item icons
+
+Equipment, the current Roll Guide item, crafting materials, plan costs and rates use a local URL index in **data/icons.tsv**. Only visible icons are fetched. Requests go to web.poecdn.com or, for missing artwork, cdn.poe2db.tw. The requested URL identifies the artwork. Touchstone sends no clipboard text or trade query with an icon request. Thumbnail files in **cache/icons** are excluded from Git. Set **TOUCHSTONE_OFFLINE_ICONS=1** to use cached images only. The offline smoke test skips icons entirely.
+
+For smooth resizing and WebP support on a fresh checkout, run **python -m pip install --target .deps -r requirements.txt**. Tk can display PNGs without Pillow. See [artwork sources](docs/TRADE_NOTICE.txt).
+
+## Project layout
+
+Run **Launch Reimagined.cmd** or use **python app.py** from this folder. Run **python -m unittest discover** and **python app.py --smoke** for offline checks.
+
+- **touchstone/ui** contains the desktop interface, interactive examples and typography.
+- **touchstone/appraisal** parses gear, evaluates rolls and matches equipped gear.
+- **touchstone/crafting** contains plans, pivots, recovery and saved sessions.
+- **touchstone/services** handles rates, trade checks and Craft of Exile links.
+- **data** holds reference tables and the anonymous equipped snapshot. **cache** stores local market rates.
+- **assets/fonts/Jost** bundles [Jost Book and Bold](https://github.com/indestructible-type/Jost) under the [SIL Open Font License](assets/fonts/Jost/OFL.txt). Windows loads them privately. Rates use Consolas for column alignment.
+- **tests** contains the regression suite and clipboard fixtures. **docs** holds attribution.
+- **GearCollector** and **InfiltratorPilot** are standalone companion tools with their own launchers.
+
+## Equipped gear evidence
+
+Use advanced item text. **High value base** on magic gear and **High value** on rares flag preservation priorities. Open **Details** and expand **Why these rolls matter** for the pair, tier counts, base frequency and build fit. A badge suggests checking comparable listings before committing currency. Prices, profitability and the probability of rolling a modifier are unknown.
+
+The Roll guide has an ascendancy picker. Expand **More pairs and crafting advice** for defence variants and weapon set II. Mint text marks supported pairs with a hard-to-replace roll. Ascendancy selection only filters the guide. Appraisal uses shared equipment and set I across all ascendancies.
+
+The 30 December 2026 Conquerors of Wraeclast snapshot has 100 characters per ascendancy. A pair needs both natural families on one item. Each character counts once per pair and equipment pool. Support requires 20 rare wearers, 10 matching wearers excluding mirrored and extra-pool gear, and 5 with both T1–T2 under the same exclusions. Equipped totals can include finished crafts. Unlabelled weapon sets, untiered Fists of Stone and unresolved modifiers are excluded from natural pairs. Skill labels describe the most frequent first reported skill among matches.
+
+High-value magic bases require an A/B endgame base, explicit tiers and a hard-to-replace roll such as Spirit, movement speed or skill levels. A standalone T1 of those kinds can qualify. Rare equipment needs corroboration from other rolls. Family depth matters. Easier additions such as resistances alone cannot earn the badge. These are conservative heuristics and do not assume any modifier is impossible to craft.
+
+In Craft plans, build targets use other effects observed on matching items without mirror or extra-pool markers. Counts here are item counts. Recopy after each completed group. A newly supported pair can change the target and offer a shorter Premium finish. Prices, slot checks, stop conditions and the existing weapon checkpoints still apply. Reveal choices depend on what the game offers.
+
+The bundled aggregate in `data/equipped.json.gz` contains no character identifiers. Rebuild from local Gear Collector profiles with `python GearCollector/build_equipped.py` from each project, then restart the app. Rebuilding replaces the snapshot with the currently saved sample. Keep the bundled snapshot if you have no collector records.
+
+
 Launch with Launch Reimagined.cmd. This directory has its own code, reference data and rate cache. Run one clipboard watcher at a time to avoid duplicate updates.
+
+## Last prefix or stop
+
+Try Examples → Loath Scalpel at either checkpoint or copy a matching rare directly. On preferred endgame weapons with verified high elemental damage with attacks, attack speed and local crit chance (all T1–T2, at least one T1), a T4–T5 damage prefix can leave one last chance. The app prices one Omen of Sinistral Exaltation and one Greater Exalted Orb. The suggested ceiling is the lowest of 30 ex, 0.1 div and your remaining limit. Missing or stale rates pause the recommendation. This is a spending heuristic, not a profit forecast.
+
+Two weak damage prefixes alongside the elemental scaling fill all three prefixes. Vendor and leave the suffix alone. A stronger hit calls for comparing DPS instead. After a final attempt the guided plan ends. Undo only rewinds local history.
 
 ## Adaptive weapon plans
 
@@ -12,7 +52,7 @@ An attack ring that gains a second strong attack damage type or a Spirit and ski
 
 ## Reference tabs
 
-Roll guide starts with the desired combination. Check the T1 ranges and whether a single roll merits attention on magic items, rares, or fractured rares. Open Base choice & when to stop for the tradeoffs. These are build preferences, not sales data.
+Roll guide starts with the desired combination. Check the T1 ranges and whether a single roll merits attention on magic items, rares, or fractured rares. Expand More pairs and crafting advice for the tradeoffs. These are build preferences, not sales data.
 
 Search Crafting library across all families or click a family to browse it. Right-click a slot and filter the natural pool, then click a family to expand its levels. Roll details, possible rolls and Why? close on focus loss. Copy and save confirmations are temporary. Rates shows the market timestamp.
 
@@ -87,7 +127,7 @@ Corruption enhancements and implicits are displayed outside the six explicit slo
 
 References include https://poe2db.tw/us/Corrupted_Items , https://poe2db.tw/us/Fractured_Modifiers , https://poe2db.tw/us/Desecrated_Modifiers , https://poe2db.tw/us/Mirrored_Items and https://poe2db.tw/us/Sanctified_Items .
 
-Close any running copy and double-click Launch Appraisal.cmd. Python 3.10+ and Tk are required. No pip dependencies. Start with python app.py for diagnostics. Run python -m unittest -v for engine and route tests, or python app.py --smoke for a hidden interface check.
+Close any running copy and double-click Launch Reimagined.cmd. Python 3.10+ and Tk are required. Pillow is optional for icon rendering. Start with python app.py for diagnostics. Run python -m unittest -v for engine and route tests, or python app.py --smoke for a hidden interface check.
 
 ## Mapping
 
@@ -97,7 +137,7 @@ Equipment shows core stats, implicits, blue prefixes and violet suffixes. T? mea
 
 ## Verdicts
 
-The app reads Documents/My Games/Path of Exile 2/Shadow 1.0 starter.filter on startup without modifying it. Explicit rare equipment and jewellery lists become A through D in order of endgame base tier. Economy lists can promote plain or magic items by item level. The tool does not emulate every filter condition. Class-wide fallback entries remain unranked. bases.json is a fallback snapshot of 423 named bases. Run python ranking.py to regenerate it when the filter has the same format.
+The app reads Documents/My Games/Path of Exile 2/Shadow 1.0 starter.filter on startup without modifying it. Explicit rare equipment and jewellery lists become A through D in order of endgame base tier. Economy lists can promote plain or magic items by item level. The tool does not emulate every filter condition. Class-wide fallback entries remain unranked. bases.json is a fallback snapshot of 423 named bases. Run python -m touchstone.appraisal.ranking to regenerate it when the filter has the same format.
 
 * A/B bases get priority. C/D generally skip new investment. Finished equipment can still merit a price check.
 * Vendor means skip for these crafting targets. On understood, ranked magic equipment a T5 or weaker affix normally disqualifies the item. Standout T1 movement, levels, projectile or spirit combinations may deserve a resale check. An attack roll plus cast speed on a ring fails the strict compatibility test. Check sockets, salvage and niche uses before selling. Nothing is sold automatically.
@@ -113,7 +153,7 @@ Plans cover supported ordinary weapons, armour, off-hands and jewellery, selecte
 
 ## Rates and privacy
 
-Touchstone checks the official GGG PoE 2 hourly digest at launch and every hour. Rates has a single refresh button. A completed hour is reused until the next digest. Times are local. Failed requests retain market.json. Old snapshots are flagged in the pricing tabs. Older manual.json and exchange.json files are ignored. No submission of item data, trade queries, account access or game automation.
+Touchstone checks the official GGG PoE 2 hourly digest at launch and every hour. Rates has a single refresh button. A completed hour is reused until the next digest. Times are local. Failed requests retain cache/market.json. Old snapshots are flagged in the pricing tabs. Older manual.json and exchange.json files are ignored. The hourly currency refresh never sends equipment or searches for listings.
 
 The market uses the exact league in rules.json, independent of Amsterdam or other gateways. Each number is the traded Exalted volume divided by the traded volume of the other currency. Only direct pairs from that hour are shown. Missing values are flagged. The 83 tracked materials are a subset of the reference. The displayed averages are not executable quotes.
 
@@ -124,7 +164,7 @@ Clipboard watching starts paused. While enabled it checks the Windows sequence n
 Edit equipment.json for general priorities, rules.json for specialist recipes, profiles.py for combinations, plans.py for stricter verdicts and recipes, and library.json for material descriptions. Restart after edits. English-only matching and selected tier ranges cannot cover every variant. The target is 1.0.1 with some tables from 1.0.0b.
 
 * https://www.pathofexile.com/developer/docs/reference#currencyexchange and https://web.poecdn.com/api/currency-exchange/poe2/ for hourly data.
-* https://kvan7.github.io/Exiled-Exchange-2/quick-start explains interactive trade filters. The app does not import trade listings.
+* https://kvan7.github.io/Exiled-Exchange-2/quick-start explains interactive trade filters. See docs/TRADE_NOTICE.txt for attribution of the English stat mapping.
 * Build targets and crafting examples from https://brandon-van-zyl.github.io/poe2-crafting-guide/recipes/weapon-caster/ , https://brandon-van-zyl.github.io/poe2-crafting-guide/recipes/jewellery/ , https://brandon-van-zyl.github.io/poe2-crafting-guide/recipes/jewels/ and https://mobalytics.gg/poe-2/builds/resurrect-chayula-ice-shot .
 * Equipment data from https://metabot.gg/en/path-of-exile-2/mods/ including sceptres, boots, helmets, rings, amulets and chest armour. The initial brief provides additional preferences. These are heuristics, not measurements of completed sales.
 * Currency and material checks from https://poe2db.tw/us/Stackable_Currency , https://poe2db.tw/us/Essence , https://poe2db.tw/us/Omen , https://poe2db.tw/us/Rune and https://poe2db.tw/us/Soul_Core .
@@ -134,3 +174,23 @@ Edit equipment.json for general priorities, rules.json for specialist recipes, p
 Properties, requirements, sockets, enhancements and implicits appear in separate groups. Magic equipment still has only one prefix and one suffix. Rare only indicates future capacity. Open indicates a current vacancy. The app recognises Fractured, Desecrated and Sanctified markers in English modifier headers and item states. A global state does not identify a particular affected affix. Special gear receives no automatic spending plan. Sanctified cases were tested with synthetic copies only.
 
 For ordinary amulets, +3 to all melee, minion, spell, projectile or trap skills is a top natural roll at ilvl 75+. Sceptres can naturally reach +4 to minion skills at ilvl 78+. Compare the blue base before adding a roll. References include https://metabot.gg/en/path-of-exile-2/mods/amulets and https://metabot.gg/en/path-of-exile-2/mods/sceptres .
+
+## Market Check
+
+Load an item and choose Market Check. Verify the league, base, rarity and minimum item level. Select the rolls you want to compare. Single values start near 90% or at the exact value for small rolls. Blank means any value. Unmapped lines are disabled. The preview stays on the original item until you reopen it for another item.
+
+Only Search sends the selected filters. One click makes one anonymous search and at most one fetch of ten price-sorted matches. The browser link opens that result separately. No background trade polling, credentials, whispers or automatic retries. Asking prices can be stale and do not establish sale value. The website interface is undocumented and may reject requests or change. See https://www.pathofexile.com/developer/docs before distribution.
+
+Both editions share a 15-second search cooldown and three-minute result cache under %LOCALAPPDATA%/Touchstone/trade.sqlite. Server limits and Retry-After can extend the wait. Other tools and browser traffic may also use your IP quota. Results include item data and prices, excluding seller identities and contact tokens.
+
+## Relative modifier tiers
+
+Equipment and Possible rolls use the same local pools.json snapshot. T2/8 means second best out of eight natural tiers, including tiers above the item's level. Shared exclusion groups can contain several distinct effects. The roll you have is Occupied and incompatible alternatives are Blocked.
+
+For general appraisal, T1 is strong on a multi-tier family. T2 counts as strong with four or more tiers, useful with three and low with two. T3 can support a combination if a weaker tier exists. A single tier gives no automatic strength bonus. Build priorities, exceptional modifiers and specific combinations still apply. These are crafting heuristics, not probabilities or sale prices.
+
+The game tier is preserved. Unmatched or ambiguous effects have no denominator. Existing appraisal rules still apply to recognised special rolls. Unknown high-tier effects and missing information can still require Review. The database does not guarantee coverage of new patches, crafted effects or every special source.
+
+## Craft of Exile
+
+Click Craft of Exile to open the displayed item or current crafting checkpoint in your browser. This sends the item text in the URL to beta.craftofexile.com and can leave it in browser history. The trade Note and subsequent lines are omitted. No background requests or changes to the clipboard. Check the imported modifiers before simulating. [Import documentation](https://beta.craftofexile.com/developers)
