@@ -115,6 +115,39 @@ Item Level: 82
                                                for kind in sources])
         self.assertIn('explicit.stat_2704225257',market.mapping()['*','# to spirit'])
 
+    def test_gold_ring_target(self):
+        names=['# to maximum life','# to maximum mana','adds # to # physical damage to attacks',
+               '# to dexterity','#% to cold resistance','#% to lightning resistance']
+        values=[131,165,23,33,20,41]
+        rows=[(market.mapping()['*',s],str(low)) for s,low in zip(names,values)]
+        groups=market.query('Gold Ring','Rare','',rows)['query']['stats']
+        broad=market.query('Gold Ring','Rare','',rows,any_ring=True)['query']
+        self.assertNotIn('type',broad)
+        self.assertEqual(broad['filters']['type_filters']['filters']['category']['option'],'accessory.ring')
+        self.assertEqual(broad['stats'],groups)
+        self.assertEqual(len(groups),1)
+        self.assertEqual(groups[0]['type'],'and')
+        self.assertEqual([f['value']['min'] for f in groups[0]['filters']],values)
+        self.assertTrue(all(f['id'].startswith('explicit.') for f in groups[0]['filters']))
+
+    def test_compact_special_sources_and_maximum(self):
+        item=app.appraise(SPECIAL[0])
+        rows=[(ids,'1','50') for _,ids,_,_ in market.options(item) if ids]
+        groups=market.query(item.base,'Rare','',rows)['query']['stats']
+        filters=[f for g in groups for f in g['filters']]
+        self.assertIn('desecrated.stat_3981240776',[f['id'] for f in filters])
+        self.assertTrue(any(f['id'].startswith('fractured.') for f in filters))
+        self.assertTrue(all(f['value']['max']==50 for f in filters))
+
+    def test_five_second_wait(self):
+        self.check()
+        self.now+=4
+        with self.assertRaisesRegex(market.TradeError,'Cooldown'):
+            self.check('Other')
+        self.now+=1
+        self.answers=[(200,{},'{"id":"abc","total":0,"result":[]}')]
+        self.assertFalse(self.check('Other')[1])
+
     def test_bounds(self):
         for lo,hi,bounds in [('10','41.5',{'min':10,'max':41.5}),('','39',{'max':39}),('','',{})]:
             body=market.query('Ruby Ring','Rare','', [(['a','b'],lo,hi)])
@@ -149,7 +182,7 @@ Item Level: 82
         self.assertIn('Invalid stat filter',caught.exception.hint)
         self.assertIn('one at a time',caught.exception.hint)
         self.assertEqual(len(self.calls),1)
-        self.assertEqual(market.remaining(self.db,lambda:self.now),15)
+        self.assertEqual(market.remaining(self.db,lambda:self.now),5)
 
     def test_unexplained_rejection(self):
         self.answers=[(400,{},b'<html>internal data</html>')]
@@ -177,8 +210,8 @@ Item Level: 82
             self.check()
         self.assertIn('14 matched',caught.exception.hint)
         self.assertTrue(caught.exception.url.endswith('/code'))
-        self.assertEqual(market.remaining(self.db,clock),15)
-        self.now+=15
+        self.assertEqual(market.remaining(self.db,clock),5)
+        self.now+=5
         self.answers=[(440,{'Retry-After':'22'},'')]
         with self.assertRaisesRegex(market.TradeError,'Search   HTTP 440'):
             self.check()
@@ -231,6 +264,14 @@ Item Level: 82
             panel.reply.put((dict(rows=[],total=0,url='https://example.com',at=100),False))
             panel.finish()
             self.assertEqual(panel.status['text'],'No matches')
+            self.assertFalse(panel.any_ring.get())
+            toggle=next(w for w in panel.base.master.winfo_children()
+                        if isinstance(w,app.tk.Checkbutton) and w['text']=='Any ring')
+            toggle.invoke()
+            self.assertTrue(panel.any_ring.get())
+            self.assertEqual(panel.base['state'],'disabled')
+            toggle.invoke()
+            self.assertEqual(panel.base['state'],'normal')
             self.assertIn('succeeded',panel.results.winfo_children()[0]['text'])
             a.show(app.EXAMPLES[3],True)
             self.assertFalse(a.quick_market.winfo_manager())

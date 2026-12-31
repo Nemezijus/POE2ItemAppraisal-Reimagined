@@ -18,6 +18,9 @@ from touchstone.appraisal import evidence
 API = 'https://www.pathofexile.com/api/trade2/'
 STORE = Path(os.getenv('LOCALAPPDATA') or Path.home()) / 'Touchstone' / 'trade.sqlite'
 TTL = 180
+LOCAL_WAIT = 5
+# Conservative cutoff for expanding anonymous searches, not a published API limit.
+EXPANDED_FILTER_BUDGET = 7
 
 
 class TradeError(Exception):
@@ -85,7 +88,7 @@ def mapping():
     return table
 
 
-def stat_ids(item,pattern):
+def stat_ids(item,pattern,states=()):
     cls = item.cls
     focus = cls in ('Focuses', 'Foci')
     kind = {'Foci':'Focus', 'Focuses':'Focus', 'Staves':'Staff', 'Scepters':'Sceptre'}.get(cls, cls.removesuffix('s'))
@@ -97,7 +100,22 @@ def stat_ids(item,pattern):
     if item.profile == 'Block':
         scopes.append('Shield')
     scopes.append('*')
-    return next((mapping()[s,pattern] for s in scopes if (s,pattern) in mapping()), [])
+    ids = next((mapping()[s,pattern] for s in scopes if (s,pattern) in mapping()), [])
+    for state in (*states,'Explicit'):
+        prefix = state.lower()+'.'
+        if any(key.startswith(prefix) for key in ids):
+            return sorted(ids,key=lambda key:not key.startswith(prefix))
+    return ids
+
+
+def compact_search(selections):
+    return sum(len(ids) for ids in selections) > EXPANDED_FILTER_BUDGET
+
+
+def preferred_ids(ids):
+    # Keep alternative IDs for the same source together, e.g. two explicit stats.
+    source = ids[0].partition('.')[0]
+    return [key for key in ids if key.partition('.')[0] == source]
 
 
 def options(item):
@@ -108,7 +126,7 @@ def options(item):
                 continue
             numbers = re.findall(r'\d+(?:\.\d+)?', text)
             pattern = re.sub(r'\+?\d+(?:\.\d+)?', '#', text.lower().strip())
-            ids = stat_ids(item,pattern)
+            ids = stat_ids(item,pattern,mod.states)
             minimum = ''
             if len(numbers) == 1:
                 val = float(numbers[0])
@@ -117,7 +135,7 @@ def options(item):
     return rows
 
 
-def query(base, rarity, level, selected):
+def query(base, rarity, level, selected, *, any_ring=False):
     if not base.strip() or len(base)>120 or rarity not in ('Normal','Magic','Rare'):
         raise TradeError('Check the base name and rarity.')
     types = {'rarity': {'option': rarity.lower()}}
@@ -125,8 +143,15 @@ def query(base, rarity, level, selected):
         if not re.fullmatch(r'[1-9]\d?|100', str(level)):
             raise TradeError('Use an item level from 1 to 100 or leave it blank.')
         types['ilvl'] = {'min':int(level)}
+    selected = list(selected)
+    compact = compact_search(row[0] for row in selected)
     groups = []
+    required = []
     for ids, minimum, *upper in selected:
+        if not ids:
+            raise TradeError('A selected affix has no trade filter.')
+        if compact:
+            ids = preferred_ids(ids)
         maximum=upper[0] if upper else ''
         if minimum and not re.fullmatch(r'\d{1,6}(?:\.\d{1,3})?', minimum):
             raise TradeError('Enter a positive minimum or clear the field for any roll.')
@@ -136,8 +161,16 @@ def query(base, rarity, level, selected):
         if len(bounds)==2 and bounds['min']>bounds['max']:
             raise TradeError('A minimum is higher than its maximum.')
         filters = [{'id':key, 'value':bounds} for key in ids]
-        groups.append({'type':'count','value':{'min':1},'filters':filters})
-    return {'query':{'status':{'option':'available'}, 'type':base.strip(), 'stats':groups,
+        if compact and len(filters)==1:
+            required.extend(filters)
+        else:
+            groups.append({'type':'count','value':{'min':1},'filters':filters})
+    if required:
+        groups.insert(0,{'type':'and','filters':required})
+    if any_ring:
+        types['category']={'option':'accessory.ring'}
+    base_filter={} if any_ring else {'type':base.strip()}
+    return {'query':{'status':{'option':'available'}, **base_filter, 'stats':groups,
                      'filters':{'type_filters':{'filters':types}}}, 'sort':{'price':'asc'}}
 
 
@@ -303,7 +336,7 @@ def check(league, body, path=STORE, transport=send, clock=time.time):
                     return json.loads(hit[0]), True
                 guard('server')
                 guard('local')
-                put('local',15)
+                put('local',LOCAL_WAIT)
                 search = call('search/'+slug,data)
                 ident = search['id']
                 ids = search.get('result', [])[:10]

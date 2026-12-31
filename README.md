@@ -1,5 +1,7 @@
 # Touchstone Reimagined · PoE 2 appraisal
 
+To pin Touchstone on Windows, launch it with Launch Reimagined.cmd and pin the running window. Unpin any old Python shortcut first. Re-pin after moving the project or changing Python installations.
+
 ## Item icons
 
 Equipment, the current Roll Guide item, crafting materials, plan costs and rates use a local URL index in **data/icons.tsv**. Only visible icons are fetched. Requests go to web.poecdn.com or, for missing artwork, cdn.poe2db.tw. The requested URL identifies the artwork. Touchstone sends no clipboard text or trade query with an icon request. PNG thumbnails in **cache/icons** can be committed to this private repository. Currency snapshots stay local. Set **TOUCHSTONE_OFFLINE_ICONS=1** to use cached images only. The offline smoke test skips icons entirely.
@@ -181,9 +183,13 @@ Choose Market Check in the sidebar or under a Price-check verdict. The league co
 
 Arrows compare numerical rolls on each listing with the original item. Added damage uses the average of its endpoints. An equals sign means equal values and a dash means there is no direct comparison. The countdown on Search uses the shared cooldown. HTTP errors identify whether the search or the listing fetch failed.
 
+For rings, Any ring searches across bases with different implicit modifiers. Leave it off to match the named base.
+
+When selected rolls expand to more than seven trade filters, Touchstone matches one source per roll. It prefers the copied source when mapped and otherwise uses ordinary explicit rolls where available. This keeps all selected minimums and maximums but may omit items with equivalent rolls from other sources. Reduce the selection to include more variants. Seven is a local threshold, not a guaranteed server limit.
+
 Only Search sends the selected filters. One click makes one anonymous search and at most one fetch of ten price-sorted matches. The browser link opens that result separately. No background trade polling, credentials, whispers or automatic retries. Asking prices can be stale and do not establish sale value. The website interface is undocumented and may reject requests or change. See https://www.pathofexile.com/developer/docs before distribution.
 
-Both editions share a 15-second search cooldown and three-minute result cache under %LOCALAPPDATA%/Touchstone/trade.sqlite. Server limits and Retry-After can extend the wait. Other tools and browser traffic may also use your IP quota. Results include item data and prices, excluding seller identities and contact tokens.
+Reimagined sets a 5-second local search cooldown. Both editions share deadlines and a three-minute result cache under %LOCALAPPDATA%/Touchstone/trade.sqlite. Server limits and Retry-After can extend the wait. Other tools and browser traffic may also use your IP quota. Results include item data and prices, excluding seller identities and contact tokens.
 
 ### Comparing market rolls
 

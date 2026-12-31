@@ -32,10 +32,11 @@ def target_text(item,option):
 def market_target(item,option):
     """Trade indexes hybrid lines separately and can combine repeated stats."""
     filters={}
-    for side,text,tier,_ in lines(item,option):
+    states={equipped.effect(m):m.states for m in item.mods}
+    for (key,_),(side,text,tier,_) in zip(option[1],lines(item,option)):
         for part in text.split(' / '):
             shape=natural.effect(part)
-            ids=marketcheck.stat_ids(item,shape)
+            ids=marketcheck.stat_ids(item,shape,states.get(key,()))
             lows=[lo for lo,_ in bounds(part)]
             amount=sum(lows)/len(lows) if lows else None
             if shape in filters:

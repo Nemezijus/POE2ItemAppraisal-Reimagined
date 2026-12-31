@@ -655,13 +655,15 @@ class App:
 def create_root():
     if sys.platform=='win32':
         # Set the process identity before Tk creates any native windows.
-        ctypes.windll.shell32.SetCurrentProcessExplicitAppUserModelID('Touchstone.Reimagined')
+        from touchstone.ui import taskbar
+        ctypes.windll.shell32.SetCurrentProcessExplicitAppUserModelID(taskbar.APP_ID)
     root=tk.Tk()
     if sys.platform=='win32':
         icon=PROJECT/'assets'/'touchstone.ico'
         if icon.is_file():
             root.iconbitmap(default=str(icon))
             root.iconbitmap(str(icon))
+        taskbar.attach(root)
     return root
 
 def main():

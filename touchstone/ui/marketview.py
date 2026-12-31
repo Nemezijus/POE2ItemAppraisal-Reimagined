@@ -109,6 +109,13 @@ class Comparison:
         label(top,self.league.get(),bold=True,anchor='w').grid(row=0,column=2,columnspan=3,sticky='ew')
         self.base.grid(row=1,column=2,columnspan=3,sticky='ew',pady=4)
         self.rarity.grid(row=2,column=2,sticky='w')
+        self.any_ring=tk.BooleanVar(w,False)
+        if item.cls=='Rings':
+            tk.Checkbutton(top,text='Any ring',variable=self.any_ring,bg=BG,activebackground=BG,
+                           fg=FG,activeforeground=FG,selectcolor='#243739',font=FONT10,
+                           cursor='hand2',command=lambda:self.base.config(
+                               state='disabled' if self.any_ring.get() else 'normal')
+                           ).grid(row=1,column=3,columnspan=2,sticky='w',padx=(8,0))
         label(top,'Min iLvl',DIM).grid(row=2,column=3,padx=(12,5))
         self.level.grid(row=2,column=4,sticky='ew')
         table=tk.Frame(page,bg=BG)
@@ -133,7 +140,7 @@ class Comparison:
                       key=lambda i:preferred.index(rows[i][-1]))[:3]
         if preset and item.rarity=='Rare':
             chosen=[i for i,row in enumerate(rows) if row[1]]
-            label(page,'Target minimums. Uncheck rolls to broaden the search.',DIM).pack()
+
         if rows:
             for i,text in enumerate(('Affixes','Tier','Min','Max')):
                 label(table,text,DIM,10,True).grid(row=0,column=i,sticky='w' if not i else '',padx=4)
@@ -168,6 +175,12 @@ class Comparison:
                 self.filters.append((on,ids,low,high))
             else:
                 label(table,'Unmapped',DIM).grid(row=i+1,column=2,columnspan=2)
+        self.scope=label(page,'',DIM,wraplength=550)
+        if self.filters:
+            self.scope.pack()
+            for on,*_ in self.filters:
+                on.trace_add('write',self.update_scope)
+            self.update_scope()
         self.search=tk.Button(page,text='Search',command=self.start,bg=GOLD,fg=BG,
                  disabledforeground='#605544',width=19,pady=5,relief='flat',cursor='hand2',font=(FONT,11,'bold'))
         self.search.pack(pady=(11,22))
@@ -193,6 +206,16 @@ class Comparison:
             self.canvas.yview_scroll(-int(e.delta/120)*4,'units')
         return 'break'
 
+    def update_scope(self,*_):
+        ids=[keys for on,keys,_,_ in self.filters if on.get()]
+        if trade.compact_search(ids):
+            sources={keys[0].partition('.')[0] for keys in ids}
+            text=('Standard explicit rolls only' if sources=={'explicit'} else
+                  'Matching roll sources: '+', '.join(sorted(sources)))
+            self.scope.config(text=text+'. Uncheck affixes to include more variants.')
+        else:
+            self.scope.config(text='Uncheck affixes to broaden the search.' if ids else 'Searching by item details only.')
+
     def countdown(self):
         if self.timer:
             self.win.after_cancel(self.timer)
@@ -207,9 +230,9 @@ class Comparison:
         try:
             league=self.league.get()
             active=[(ids,lo.get().strip(),hi.get().strip()) for on,ids,lo,hi in self.filters if on.get()]
-            self.base_name=self.base.get().strip()
+            self.base_name='Any ring' if self.any_ring.get() else self.base.get().strip()
             self.kind=self.rarity.get()
-            body=trade.query(self.base_name,self.kind,self.level.get().strip(),active)
+            body=trade.query(self.base_name,self.kind,self.level.get().strip(),active,any_ring=self.any_ring.get())
         except trade.TradeError as exc:
             self.clear()
             self.failure(exc)
@@ -251,7 +274,7 @@ class Comparison:
         self.status.config(fg=DIM,text=f"{total:,} {'match' if total==1 else 'matches'}     {len(rows)} asking prices shown     {'Cached ' if cached else ''}{stamp}")
         if total == 0:
             self.status.config(fg=FG,text='No matches' + (f'     Cached {stamp}' if cached else ''))
-            label(self.results,'Search succeeded. Try lowering the minimum item level or removing an affix.',DIM,wraplength=510).pack()
+            label(self.results,'Search succeeded. Try lowering a minimum or unchecking an affix.',DIM,wraplength=510).pack()
         elif not rows:
             label(self.results,'Matches found, but the sample has no available asking prices.',DIM,wraplength=510).pack()
         if rows:self.legend.pack(before=self.results,pady=(0,8))
