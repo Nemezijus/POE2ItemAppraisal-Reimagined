@@ -4,6 +4,7 @@ import re
 import json
 from pathlib import Path
 from touchstone.appraisal.engine import appraise
+from touchstone.appraisal import targets, equipped
 from touchstone.services import prices
 from touchstone.crafting import pivots
 from touchstone.appraisal.profiles import tag, DATA
@@ -63,6 +64,7 @@ class Session:
     def __init__(self,r,raw,route,choices=None):
         self.origin=r
         self.choices=dict(choices or {})
+        self.choices.setdefault('source_aware',True)
         self.early=None
         self.route=route
         self.history=[(r,raw,0,'Starting item','Copy the changed item after each numbered group. No copy needed between letters.')]
@@ -90,11 +92,11 @@ class Session:
             self.adaptive and self.index>=2 and self.history[2][0].recipe==pivots.LAST)
 
     def rebuild(self):
-        paths=pivots.routes(self.origin,self.focus,self.reserve) if self.adaptive else routes(self.origin,self.choices.get('opening_goal'))
+        paths=pivots.routes(self.origin,self.focus,self.reserve) if self.adaptive else routes(self.origin,self.choices.get('opening_goal'),legacy=not self.choices['source_aware'])
         if self.adaptive and self.last_try:
             paths={k:paths['Budget']+pivots.ATTEMPT for k in paths}
         self.helmet=(self.origin.recipe=='ES helmet' and len(self.origin.steps)==5
-                     and paths[self.route][0][0].startswith('Greater Essence'))
+                     and len(paths.get('Premium',()))==5 and paths[self.route][0][0].startswith('Greater Essence'))
         self.options={name:selected(steps,self.choices) for name,steps in paths.items()}
         self.blocks=batches(self.options[self.route])
         if self.early:
@@ -139,6 +141,7 @@ class Session:
         choices=data.get('choices',{})
         if not isinstance(choices,dict) or not isinstance(choices.get('catalysts',True),bool) or choices.get('bone','Preserved') not in ('Preserved','Ancient','Altered'):
             raise ValueError()
+        choices.setdefault('source_aware',False)
         goal=choices.get('opening_goal')
         if goal is not None and (not isinstance(goal,list) or len(goal)!=6 or not all(isinstance(k,str) for k in goal)):
             raise ValueError()
@@ -246,6 +249,9 @@ class Session:
         side=next(('Prefix' if 'Sinistral' in k else 'Suffix' for k,_ in block if 'Sinistral' in k or 'Dextral' in k),None)
         if side and side!=m.side:
             return self.reject('Wrong side rolled. Stop. The locked plan no longer matches the item.')
+        for key,(_,_,source,_) in targets.special_rows(start,self.choices.get('opening_goal') if self.choices['source_aware'] else None).items():
+            if orb==source and equipped.effect(m)!=key:
+                return self.reject('The added modifier does not match the selected essence. Verify the item before continuing.')
         element=DAMAGE.get(orb.split()[-1])
         if element and (m.group!=element or m.side!='Suffix'):
             return self.reject('Expected '+element+' resistance. Check the result before continuing.')

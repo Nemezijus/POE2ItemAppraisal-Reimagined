@@ -128,7 +128,7 @@ class Comparison:
         shades=[]
         if preset:
             details=[(row[5] if row[5] in ('P','S') else ('P' if i==0 else 'S'),
-                      f'T {row[4]}' if row[4] else 'Mixed') for i,row in enumerate(preset[1])]
+                      {'C':'Craft','D':'Desecr.'}.get(row[4],f'T {row[4]}' if row[4] else 'Mixed')) for i,row in enumerate(preset[1])]
         else:
             for mod in item.mods:
                 for part in evidence.value(mod).splitlines():

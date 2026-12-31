@@ -395,7 +395,9 @@ class App:
         goal=selected_goal(self.item,self.plans.reference)
         if goal:
             choices['goal']=goal
-            if self.item.rarity=='Magic':choices['opening_goal']=goal
+            if self.item.rarity in ('Magic','Rare'):choices['opening_goal']=goal
+        if route not in routes(self.item,choices.get('opening_goal')):
+            return
         self.session=Session(self.item,self.raw,route,choices)
         self.session_view()
 

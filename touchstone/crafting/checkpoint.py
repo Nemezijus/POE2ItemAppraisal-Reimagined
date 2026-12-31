@@ -10,8 +10,11 @@ def keys(option):
 
 
 def selected_goal(item,index):
+    if item.action in ('Vendor','Keep — Chance base','Excluded','Identify first'):return None
     options=targets.targets(item)
-    return keys(options[min(max(index,0),len(options)-1)]) if options else None
+    if not options:return None
+    option=options[min(max(index,0),len(options)-1)]
+    return keys(option) if not option[0] and len(option[1])==6 else None
 
 
 def lines(item,option):
@@ -25,12 +28,21 @@ def lines(item,option):
             yield side,desc,tier,False
 
 
+def provenance(rolls):
+    count=getattr(rolls,'count',1)
+    source='Weapon set II' if getattr(rolls,'secondary',False) else 'Equipped gear'
+    return f"{source}   {count} observed item{'s' if count!=1 else ''}"
+
+
 def target_text(item,option):
     out=[f'Target: Rare {item.base}',f'Item Class: {item.cls}',f'Item Level: {item.level}',
-         'Observed modifier combination. New rolls show target ranges.']
+         provenance(option[1])+'. Natural rolls show possible ranges. Special sources are inferred.']
+    if len(option[1])<6:out.append('Partial reference. Sixth affix unknown.')
     if option[0]:out.append(f'Requires replacing {option[0]} current modifier(s).')
-    for side,text,tier,held in lines(item,option):
-        out.append(f"{side} T{tier or '?'} ({'keep' if held else 'aim for'}): {text}")
+    for (_,row),(side,text,tier,held) in zip(option[1],lines(item,option)):
+        badge=row[2] if tier in ('C','D') else f'T{tier or "?"}'
+        out.append(f"{side} {badge} ({'keep' if held else 'aim for'}): {text}")
+    if not option[0]:out.extend(targets.advice(item,keys(option)))
     return '\n'.join(out)
 
 
@@ -41,7 +53,10 @@ def market_target(item,option):
     for (key,_),(side,text,tier,_) in zip(option[1],lines(item,option)):
         for part in text.split(' / '):
             shape=natural.effect(part)
-            ids=marketcheck.stat_ids(item,shape,states.get(key,()))
+            origin={'C':('Crafted',),'D':('Desecrated',)}.get(tier,())
+            ids=marketcheck.stat_ids(item,shape,states.get(key,origin))
+            if origin:
+                ids=[x for x in ids if x.startswith(origin[0].lower()+'.')]
             lows=[lo for lo,_ in bounds(part)]
             amount=sum(lows)/len(lows) if lows else None
             if shape in filters:
@@ -51,7 +66,7 @@ def market_target(item,option):
                 filters[shape]=(label,ids,f'{total:g}' if total is not None else '','Strong',None,side[0])
             else:
                 filters[shape]=(part,ids,f'{amount:g}' if amount is not None else '','Strong',tier,side[0])
-    preview=replace(item,name='Six-affix target',rarity='Rare',mods=[],limit=3,equipped=None)
+    preview=replace(item,name='Six-affix target' if len(option[1])==6 else 'Five-roll reference',rarity='Rare',mods=[],limit=3,equipped=None)
     return preview,(equipped.pool_key(item),list(filters.values()))
 
 
@@ -67,7 +82,7 @@ def assess(session,warning,paused):
     current=session.current
     goal=session.choices.get('goal',[])
     options=targets.targets(current,goal)
-    compatible=[o for o in options if not o[0]]
+    compatible=[o for o in options if not o[0] and len(o[1])==6]
     changed=bool(goal and compatible and keys(compatible[0])!=goal)
     finished=session.index>=len(session.blocks)
     if finished or paused or warning:
@@ -90,6 +105,8 @@ def assess(session,warning,paused):
             reason='The affix types match. Check the tiers separately.'
         else:
             reason='An observed combination keeps every current roll.'
+    elif options and len(options[0][1])<6:
+        reason='Five known rolls only. Do not spend to chase an unknown sixth.'
     elif options:
         reason='Matching examples require replacing a roll. Avoid speculative removal.'
     else:

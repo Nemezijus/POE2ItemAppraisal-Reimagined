@@ -484,8 +484,12 @@ def overview(view,r):
                 affix_line(t,width,side,'Open '+side.lower()+(' after upgrade' if after else ''))
     t.tag_add('itemFrame',start,'end-1c')
     line(' ','buyGap')
-    options=[] if r.restricted or r.profile in ('Passive','Recovery') or r.action in ('Vendor','Keep — Chance base','Excluded','Identify first') else targets.targets(r)
-    if not options:return
+    locked=set(r.states)-{'Fractured','Crafted','Desecrated'}
+    options=[] if locked or r.profile in ('Passive','Recovery') or r.action in ('Vendor','Keep — Chance base','Excluded','Identify first') else targets.targets(r)
+    if not options:
+        if not locked and r.action in ('Craft','Price-check') and r.profile not in ('Passive','Recovery'):
+            line('No compatible five- or six-roll example in the archive.','guideScope')
+        return
     target_view(view,r,options)
 
 
@@ -522,19 +526,27 @@ def target_view(view,r,options):
     t.window_create('end',window=prev,align='center')
     t.insert('end','\t')
     app.icons.inline(t,r.base,38,'targetTitle')
-    t.insert('end',f'Six-affix target   {idx+1} / {len(options)}\t')
+    heading='Six-affix target' if len(rolls)==6 else 'Five-roll reference'
+    t.insert('end',f'{heading}   {idx+1} / {len(options)}\t')
     t.window_create('end',window=nxt,align='center')
     t.insert('end','\n')
     t.tag_add('targetTitle',start,'end-1c')
-    line('Observed combination. New rolls show the best natural tier at this item level.','guideScope')
+    line(checkpoint.provenance(rolls)+'    Natural ranges at this item level','guideScope')
+    if len(rolls)<6:line('Sixth affix unknown. Reference only.','guideScope')
     if missing:line(f'Reference only. Requires replacing {missing} existing '+('roll.' if missing==1 else 'rolls.'),'guideScope')
     held={equipped.effect(m):m for m in r.mods}
-    for key,(tier,_,_,desc) in rolls:
+    for key,(tier,_,source,desc) in rolls:
         side='Prefix' if key.startswith('P') else 'Suffix'
         if key in held:
             m=held[key]
             affix_line(t,width,side,evidence.value(m).replace('\n',' / '),*card.tier_parts(m),states=m.states)
+        elif tier in ('C','D'):
+            state='Crafted' if tier=='C' else 'Desecrated'
+            affix_line(t,width,side,desc,'Craft' if tier=='C' else 'Well',states=(state,))
         else:
             affix_line(t,width,side,desc,f'T {tier}')
+    if not missing:
+        for note in checkpoint.targets.advice(r,checkpoint.keys(option)):
+            line(note,'guideScope')
     t.tag_add('targetFrame',start,'end-1c')
     line(' ','gap')

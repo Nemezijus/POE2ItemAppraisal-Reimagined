@@ -20,7 +20,8 @@ except (ImportError, OSError):
     Image = None
 
 LIMIT = 2 * 1024 * 1024
-CACHE = CACHE_DIR / 'icons'
+BUNDLED = CACHE_DIR / 'icons'
+CACHE = CACHE_DIR / 'local-icons'
 SOURCES = {'web.poecdn.com': '/gen/image/', 'cdn.poe2db.tw': ('/image/Art/2DItems/', '/image/Art/2DArt/UIImages/Common/Icon')}
 
 
@@ -90,9 +91,13 @@ def cache_file(url, folder=CACHE):
     return folder / (hashlib.sha256(url.encode()).hexdigest()+'.png')
 
 
-def load(url, folder=CACHE, fetch=download):
-    """Run on a worker. Cache normalized PNGs by URL, never by clipboard text."""
-    path = cache_file(url, folder)
+def cached_paths(url, folder=None):
+    if folder is not None:
+        return (cache_file(url,folder),)
+    return cache_file(url,CACHE),cache_file(url,BUNDLED)
+
+
+def _read_cached(path):
     try:
         if path.stat().st_size <= LIMIT:
             data = path.read_bytes()
@@ -105,6 +110,17 @@ def load(url, folder=CACHE, fetch=download):
             return png(data)
     except (OSError, ValueError, SyntaxError):
         pass
+
+
+def load(url, folder=None, fetch=download):
+    """Prefer local repairs. Never write into the shared thumbnail collection."""
+    paths = cached_paths(url,folder)
+    for candidate in paths:
+        data = _read_cached(candidate)
+        if data is not None:
+            return data
+    path = paths[0]
+    folder = path.parent
     if not fetch or (Image is None and url.endswith('.webp')):
         return None
     data = png(fetch(url))

@@ -1,5 +1,5 @@
 """Conservative, single-attempt plans. Each branch ends at a reappraisal."""
-from touchstone.appraisal import equipped
+from touchstone.appraisal import equipped, targets
 import re
 from touchstone.crafting import pivots
 from touchstone.appraisal.standouts import priority as premium_roll, matches, qualifies
@@ -231,7 +231,34 @@ def bone_family(r):
         return 'Cranium'
     return 'Rib'
 
-def routes(r,goal=None):
+def source_routes(r,goal):
+    """Stop at a verifiable checkpoint instead of promising a random replacement."""
+    special=targets.special_rows(r,goal)
+    if not special:return None
+    if r.rarity=='Rare':
+        if len(r.mods)==5 and len(special)==1 and next(iter(special.values()))[0]=='D':
+            step=[('Preserved '+bone_family(r),'Reveal the open slot at the Well of Souls. Stop if the target is absent.')]
+            return {'Budget':step,'Premium':step}
+        # A rare cannot receive a magic upgrade. Do not prescribe an ordinary
+        # exalt or a random replacement to force a special-only roll.
+        return {}
+    if r.rarity!='Magic' or len(r.mods)!=2:return None
+    for key,(kind,_,source,desc) in special.items():
+        if source.startswith('Greater') and not source.endswith('the Infinite'):
+            first=[(source,'Upgrade once for '+desc+'. Paste the rare and compare before spending more.')]
+            if len(special)==1:
+                return first,0 if key.startswith('P') else 1
+            return {'Budget':first,'Premium':first}
+    existing={equipped.effect(m) for m in r.mods}
+    natural=[equipped.label(k) for k in goal if k.startswith('P') and k not in existing and k not in special]
+    if not natural:return {}
+    def roll(grade):
+        return [('Omen of Sinistral Coronation','Force a prefix while preserving the original pair.'),
+                (grade+' Regal Orb','Look for '+' or '.join(natural)+'. Stop and compare before any special craft.')]
+    return {name:roll(grade) for name,grade in [('Budget','Greater'),('Premium','Perfect')]}
+
+
+def routes(r,goal=None,*,legacy=False):
     if r and r.recipe==pivots.LAST:
         return {'Budget':pivots.ATTEMPT}
     if r and r.recipe in (pivots.CHECK,pivots.STOP):
@@ -280,6 +307,9 @@ def routes(r,goal=None):
     slots=[sum(m.side==side for m in r.mods) for side in ('Prefix','Suffix')]
     if max(slots)>r.limit:
         return {}
+    source_plan=source_routes(r,goal) if goal and not legacy else None
+    if r.rarity=='Rare' and isinstance(source_plan,dict):
+        return source_plan
     if r.rarity=='Magic':
         if r.verdict=='Price-check' or r.level<70:
             return {}
@@ -295,7 +325,12 @@ def routes(r,goal=None):
             return {}
         if r.recipe==pivots.RECIPE:
             return pivots.routes(r)
-        name,side,desc=upgrade(r,goal)
+        if isinstance(source_plan,dict):return source_plan
+        if source_plan:
+            first,side=source_plan
+            name,desc=first[0]
+        else:
+            name,side,desc=upgrade(r,goal)
         premium=[(name,desc)]
         if name=='Perfect Regal Orb':
             premium.insert(0,('Omen of Sinistral Coronation','Target a prefix. Confirm activation before using the Regal Orb.'))
@@ -343,6 +378,8 @@ def routes(r,goal=None):
         if suggestion:target[side]=suggestion.split(' · ',1)[1]
     if goal:
         held={equipped.effect(m) for m in r.mods}
+        if source_plan:
+            held.update(targets.special_rows(r,goal))
         for index,letter in enumerate('PS'):
             desired=[equipped.label(k) for k in goal if k.startswith(letter) and k not in held]
             if desired:

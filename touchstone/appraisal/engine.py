@@ -228,8 +228,10 @@ def parse(raw):
     if not 1<=r.level<=100:
         return review('Missing or invalid item level.')
     status=status_text(text[level.end():])
-    flags=re.findall(r'\b(?:Corrupted|Mirrored|Fractured|Desecrated|Sanctified|Synthesised|Split|Unmodifiable|Forgemark|Bloodmarked|Talismanised|Vaal Implicit|Abyssal|Crafted)\b',status,re.I)
-    if re.search(r'\{ Corruption Enhancement',text,re.I):
+    flags=re.findall(r'\b(?:Mirrored|Fractured|Desecrated|Sanctified|Synthesised|Split|Unmodifiable|Forgemark|Bloodmarked|Talismanised|Vaal Implicit|Abyssal|Crafted)\b',status,re.I)
+    # Corrupted Blood in a modifier describes an effect, not the item's status.
+    if re.search(r'^(?:Corrupted(?: Item)?$|\{\s*(?:Corrupted\b|Corruption Enhancement\b))|\(corrupted\)$',
+                 status,re.I|re.M):
         flags.append('Corrupted')
     flags.extend(re.findall(r'\b(?:Unrevealed|Bloodmark|Runeforged|Hallowed|Duplicated|Soulbound)\b',status,re.I))
     r.states=tuple(dict.fromkeys(x.title() for x in flags))

@@ -106,13 +106,15 @@ Adds 17 to 29 Physical Damage to Attacks
         a.show(raw)
         a.select('Craft plans')
         self.root.update()
-        for i,name in enumerate(('Thawing','Thawing','Grounding')):
+        for i,name in enumerate(('Grounding','Thawing','Thawing')):
             if i:self.click(chr(8594))
             view=a.output('View')
             self.assertNotIn('Insulation',view)
             self.assertIn('Greater Essence of '+name,view)
             self.assertIn('Guaranteed T3',view)
             self.assertIn('T1 target',view)
+        self.click(chr(8592))
+        self.click(chr(8592))
         self.click('Start Premium')
         self.assertEqual(a.session.blocks[0][0][0],'Greater Essence of Grounding')
         with TemporaryDirectory() as d:

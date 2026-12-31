@@ -24,6 +24,22 @@ class IconTests(unittest.TestCase):
         self.assertIsNone(icons.lookup('https://not-an-icon.example/'))
         self.assertFalse(icons.allowed('https://web.poecdn.com.invalid/gen/image/test.png'))
 
+    def test_shared_thumbnails_stay_read_only(self):
+        url=icons.lookup('Divine Orb')
+        with tempfile.TemporaryDirectory() as d, patch.object(icons,'CACHE',Path(d)/'local-icons'), patch.object(icons,'BUNDLED',Path(d)/'icons'):
+            local,shared=icons.cached_paths(url)
+            shared.parent.mkdir()
+            shared.write_bytes(PNG)
+            self.assertTrue(icons.load(url,fetch=None))
+            self.assertFalse(local.exists())
+            shared.write_bytes(b'invalid')
+            fetch=Mock(return_value=PNG)
+            repaired=icons.load(url,fetch=fetch)
+            self.assertEqual(local.read_bytes(),repaired)
+            self.assertEqual(shared.read_bytes(),b'invalid')
+            self.assertEqual(icons.load(url,fetch=None),repaired)
+            fetch.assert_called_once_with(url)
+
     def test_cache(self):
         url=icons.lookup('Divine Orb')
         with tempfile.TemporaryDirectory() as d:

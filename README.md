@@ -4,7 +4,7 @@ To pin Touchstone on Windows, launch it with Launch Reimagined.cmd and pin the r
 
 ## Item icons
 
-Equipment, the current Roll Guide item, crafting materials, plan costs and rates use a local URL index in **data/icons.tsv**. Only visible icons are fetched. Requests go to web.poecdn.com or, for missing artwork, cdn.poe2db.tw. The requested URL identifies the artwork. Touchstone sends no clipboard text or trade query with an icon request. PNG thumbnails in **cache/icons** can be committed to this private repository. Currency snapshots stay local. Set **TOUCHSTONE_OFFLINE_ICONS=1** to use cached images only. The offline smoke test skips icons entirely.
+Equipment, the current Roll Guide item, crafting materials, plan costs and rates use a local URL index in **data/icons.tsv**. Only visible icons are fetched. Requests go to web.poecdn.com or, for missing artwork, cdn.poe2db.tw. The requested URL identifies the artwork. Touchstone sends no clipboard text or trade query with an icon request. Touchstone reads existing thumbnails in **cache/icons** without modifying them. Downloads and repairs go to **cache/local-icons**. Git ignores new files throughout **cache/**, including currency snapshots. Previously tracked thumbnails remain available on a fresh checkout. Set **TOUCHSTONE_OFFLINE_ICONS=1** to use cached images only. The offline smoke test skips icons entirely.
 
 For smooth resizing and WebP support on a fresh checkout, run **python -m pip install --target .deps -r requirements.txt**. Tk can display PNGs without Pillow. See [artwork sources](docs/TRADE_NOTICE.txt).
 
@@ -201,7 +201,11 @@ Select Weapons, Armour or Jewellery, then choose Search trade on a card to run t
 
 ## Six-affix references
 
-The craft overview uses complete natural three-prefix, three-suffix combinations from the local gear archive. Run python GearCollector/build_targets.py to rebuild data/targets.json.gz after updating the local samples. It excludes mirrored gear, extra modifier pools and secondary weapon sets. The exported data contains only family identifiers and counts. References prioritise preserving strong existing rolls, then other rolls, then sample frequency. Shown values for new affixes are aspirational brackets at the copied item level. A reference does not guarantee a legal sequence of crafting steps or a profit.
+Craft plans ranks observed combinations by the rolls they preserve, then reference completeness, weapon set and sample support. A blue **Craft** row is a matched essence outcome. A green **Well** row is a possible desecration reveal. Missing natural rolls show the best tier available at the copied item level. Five-roll references leave the sixth unknown and cannot be pinned as six-roll goals. Secondary weapons are labelled. The target is an example, not a promise that every roll can be forced.
+
+[Coverage by equipment and source](docs/CraftingTargets.md) includes the limits of the sample. Rebuild the anonymous targets and report with `python GearCollector/build_targets.py` from the local profiles. The offline source table in `GearCollector/target_sources.tsv` links observed effects to equipment-compatible [essences](https://poe2db.tw/us/Essence) and [Well effects](https://poe2db.tw/us/Desecrated_Modifiers). Check these rules again after balance changes. A C-number marker identifies a crafted effect. A bare C, rune, allocation or implicit is never promoted to an explicit roll. Fracture alone does not grant another affix.
+
+When a special target needs a destructive replacement or an uncertain reveal, the path can end after the first verifiable step. The estimate covers the steps shown only. Reappraise the result before spending more.
 
 ### Working with a target
 

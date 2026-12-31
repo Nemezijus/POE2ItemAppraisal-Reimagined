@@ -92,6 +92,7 @@ class Equipped(TestCase):
         a.populate()
         self.assertIn('86/96',a.output('View'))
         a.show(amulet)
+        a.plans.reference=1  # Select the observed cold-resistance target.
         a.pin_route('Premium')
         self.assertEqual(a.session.blocks[0][0][0],'Greater Essence of Thawing')
         a.show(first.replace('Fire Resistance','Cold Resistance'))

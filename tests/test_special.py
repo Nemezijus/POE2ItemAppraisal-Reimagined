@@ -6,6 +6,41 @@ from touchstone.appraisal.engine import appraise
 from touchstone.crafting.plans import routes
 
 class Equipment(TestCase):
+    def test_corrupted_blood_is_not_item_corruption(self):
+        raw="""Item Class: Daggers
+Rarity: Magic
+Conqueror's Ritual Dagger of the Jaguar
+--------
+Physical Damage: 31-83 (augmented)
+Critical Hit Chance: 16.00%
+Attacks per Second: 1.70
+--------
+Requires: Level 78, 100 (unmet) Dex, 80 Int
+--------
+Item Level: 81
+--------
+{ Implicit Modifier }
+Ambushing Hits with this Weapon inflict Corrupted Blood on
+Hit equal to 32(21-37)% of Damage dealt
+--------
+{ Prefix Modifier "Conqueror's" (Tier: 3) — Damage, Physical, Attack }
+56(55-64)% increased Physical Damage
++136(124-149) to Accuracy Rating
+{ Suffix Modifier "of the Jaguar" (Tier: 2) — Attribute }
++29(28-30) to Dexterity"""
+        item=appraise(raw)
+        self.assertFalse(item.restricted)
+        self.assertNotIn('Corrupted',item.states)
+        self.assertIn('Corrupted Blood',item.extras[0])
+        self.assertEqual([m.tier for m in item.mods],[3,2])
+        for marked in (raw+'\n--------\nCorrupted',raw+'\n--------\nCorrupted Item',
+                       raw.replace('Implicit Modifier','Corrupted Implicit Modifier'),
+                       raw.replace('Implicit Modifier','Corruption Enhancement')):
+            result=appraise(marked)
+            self.assertIn('Corrupted',result.states)
+            self.assertTrue(result.restricted)
+            self.assertFalse(routes(result))
+
     def test_locket(self):
         r=appraise(SPECIAL[0])
         self.assertEqual((r.verdict,r.level,len(r.extras)),('Price-check',81,2))

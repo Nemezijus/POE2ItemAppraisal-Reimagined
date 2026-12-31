@@ -36,12 +36,8 @@ Thumbs.db
 Desktop.ini
 .DS_Store
 
-# Include PNG thumbnails, keep other local cache files private
-#/cache/
-/cache/*
-!/cache/icons/
-/cache/icons/*
-!/cache/icons/*.png
+# Existing tracked thumbnails stay read-only. Ignore all new cache files.
+/cache/
 
 # Local dependencies
 /.deps/

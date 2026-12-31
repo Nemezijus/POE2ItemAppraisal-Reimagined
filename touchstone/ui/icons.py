@@ -114,7 +114,7 @@ class Icons:
         for key,(_,checks) in self.slots.items():
             if now < self.failures.get(key[0],0) or not any(check() for check in checks):
                 continue
-            if now < self.paused and not icons.cache_file(key[0]).exists():
+            if now < self.paused and not any(p.exists() for p in icons.cached_paths(key[0])):
                 continue
             self.pending = True
             threading.Thread(target=self.fetch,args=(key,),daemon=True).start()

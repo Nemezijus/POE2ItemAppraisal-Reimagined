@@ -203,6 +203,9 @@ class PlanView:
         return ''
 
     def paused(self,s):
+        if (s.index and s.choices.get('goal')!=s.choices.get('opening_goal')
+                and checkpoint.targets.special_rows(s.current,s.choices.get('goal'))):
+            return True
         return bool(s.alert or (s.index and s.history[-1][-1].startswith(('Miss','Weak','Pause','Stop')) and not (s.early and s.index==s.early[0])))
 
     def fold(self,key,label,close='Collapse'):
@@ -257,8 +260,11 @@ class PlanView:
         if s:
             self.follow(s,r)
         else:
-            self.preview_goal=checkpoint.selected_goal(r,self.reference) if r and r.rarity=='Magic' else None
+            self.preview_goal=checkpoint.selected_goal(r,self.reference) if r and r.rarity in ('Magic','Rare') else None
             opts=routes(r,self.preview_goal)
+            if not opts and r.action!='Vendor' and self.preview_goal and checkpoint.targets.special_rows(r,self.preview_goal) and not eligible(r):
+                self.line('Stop and compare prices before any replacement. No safe direct upgrade.','caution')
+                return
             if not opts and not eligible(r):
                 self.line('No spend recommended' if r else 'Copy an item first','route')
                 self.line(self.app.brief['text'] if r and r.action=='Vendor' else r.reasons[-1] if r else 'Try the magic amulet or the endgame bow.','sub')
@@ -289,6 +295,8 @@ class PlanView:
                     self.line(blocks[0][-1][1],'caution')
                 warning=self.warning(steps)
                 tip='Stop after the first result and reassess.' if len(blocks)==1 else 'Finish with '+blocks[-1][-1][0]+'. Stop earlier on a weak roll.'
+                if self.preview_goal and len(blocks)==1 and checkpoint.targets.special_rows(r,self.preview_goal):
+                    tip='Opening cost only. Reappraise the rare before further spending.'
                 if r.recipe==pivots.RECIPE:
                     tip='Stop after the first new prefix. Switch to Premium on a good hit.' if title=='Budget' else 'Two targeted prefixes, then an optional suffix reveal. Reassess after each copy.'
                 self.line(warning or tip,'caution' if warning else 'detail')
@@ -313,7 +321,12 @@ class PlanView:
         if i and not s.alert:
             caution=warning or paused or not remaining or result.message.startswith('Check value')
             self.line(result.message,'caution' if caution else 'green')
-        if not s.adaptive and not s.alert:
+        source_notes=checkpoint.targets.advice(s.current,s.choices.get('goal'))
+        if not s.alert and source_notes:
+            if i and paused and s.choices.get('goal')!=s.choices.get('opening_goal'):
+                self.line('Special target selected. Reappraise the current rare before spending on the new goal.','caution')
+            for note_text in source_notes:self.line(note_text,'caution')
+        if not source_notes and not s.adaptive and not s.alert:
             next_block=s.blocks[i] if remaining else []
             side=side_for(next_block)
             free=bool(remaining and not paused and not warning and
@@ -370,14 +383,14 @@ class PlanView:
             controls.append(('Restore full route',lambda:self.branch(None)))
         elif i and not s.alert and not paused and full not in self.open:
             controls.append(self.fold('last','Bad roll on last step','Hide last step'))
-        if (not s.adaptive and note.startswith('Pivot') and title=='Premium' and not s.alert
+        if (not source_notes and not s.adaptive and note.startswith('Pivot') and title=='Premium' and not s.alert
             and not s.early and not s.current.restricted and len(s.current.mods)==4
             and all(sum(m.side==side for m in s.current.mods)==2 for side in ('Prefix','Suffix'))):
             side='Prefix' if r.cls=='Rings' else 'Suffix'
             hand='Sinistral' if side=='Prefix' else 'Dextral'
             materials=['Omen of '+hand+' Necromancy',s.choices.get('bone','Preserved')+' Collarbone']
             self.buttons([('Finish with '+side.lower()+' reveal   '+price(materials,self.rates).split('   /')[0],lambda:self.branch(side))])
-        if (not s.adaptive and not s.alert and i and title=='Premium' and not s.early
+        if (not source_notes and not s.adaptive and not s.alert and i and title=='Premium' and not s.early
             and not s.current.restricted and not s.helmet and not note.startswith('Pivot')
             and s.current.rarity=='Rare' and len(s.current.mods) in (3,4)
             and all(sum(m.side==side for m in s.current.mods)<3 for side in ('Prefix','Suffix'))
@@ -405,10 +418,12 @@ class PlanView:
                 controls=[('Paste result',app.paste),self.fold('goals',label,'Hide target')]
                 if 'goals' in self.open:
                     option=result.options[min(max(self.reference,0),len(result.options)-1)]
-                    if not option[0] and checkpoint.keys(option)!=s.choices.get('goal'):
+                    if (not option[0] and len(option[1])==6 and checkpoint.keys(option)!=s.choices.get('goal')
+                            and (s.index or s.route in routes(s.origin,checkpoint.keys(option)))):
                         def adopt():
                             s.choices['goal']=checkpoint.keys(option)
-                            if s.index==0 and s.origin.rarity=='Magic':
+                            if s.index==0 and s.origin.rarity in ('Magic','Rare'):
+                                s.choices['source_aware']=True
                                 s.choices['opening_goal']=s.choices['goal']
                                 s.rebuild()
                             self.reference=0
@@ -460,7 +475,10 @@ class PlanView:
         if not side and r.recipe=='ES helmet' and i==3:
             side='Prefix'
         if not side and name.startswith('Greater Essence'):
+            goal=s.choices.get('opening_goal') if s else self.preview_goal
+            matching=next((k for k,v in checkpoint.targets.special_rows(r,goal).items() if v[2]==name),'')
             side='Suffix' if name.split()[-1] in ('Insulation','Thawing','Grounding','Haste') else 'Prefix'
+            if matching:side='Suffix' if matching.startswith('S') else 'Prefix'
         if not side and bone:
             side='Suffix' if 'open suffix' in block[-1][1] else 'Prefix'
         if i==1:self.line(' ','gap')
@@ -500,7 +518,7 @@ class PlanView:
                     self.line('Ancient '+family+' removes rolls below modifier level 40. Compare the premium before switching.','detail')
         if title=='Premium' and not done:
             opening=s.choices.get('opening_goal') if s else self.preview_goal
-            full=batches(routes(r,opening)['Premium'])
+            full=batches(routes(r,opening,legacy=bool(s and not s.choices.get('source_aware'))).get('Premium',[]))
             if i<=len(full) and any(n.endswith(' Catalyst') for n,_ in full[i-1]) and not (s and s.early):
                 active=any(n.endswith(' Catalyst') for n,_ in block)
                 self.buttons([('Skip catalysts' if active else 'Include life catalysts',lambda v=not active:self.choose('catalysts',v))])
