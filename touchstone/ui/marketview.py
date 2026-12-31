@@ -142,8 +142,14 @@ class Comparison:
             chosen=[i for i,row in enumerate(rows) if row[1]]
 
         if rows:
-            for i,text in enumerate(('Affixes','Tier','Min','Max')):
-                label(table,text,DIM,10,True).grid(row=0,column=i,sticky='w' if not i else '',padx=4)
+            header=tk.Frame(table,bg=BG)
+            header.grid(row=0,column=0,sticky='w',padx=4)
+            label(header,'Affixes',DIM,10,True).pack(side='left')
+            self.toggle_all=tk.Button(header,command=self.toggle_affixes,width=11,
+                    bg='#243438',fg=FG,activebackground='#324951',activeforeground=FG,
+                    relief='flat',bd=0,pady=2,cursor='hand2',font=(FONT,10,'bold'))
+            for i,text in enumerate(('Tier','Min','Max'),1):
+                label(table,text,DIM,10,True).grid(row=0,column=i,padx=4)
         for i,(text,ids,minimum,role) in enumerate(rows):
             side,tier=details[i]
             side_name={'P':'Prefix','S':'Suffix'}.get(side,'Unknown')
@@ -177,6 +183,7 @@ class Comparison:
                 label(table,'Unmapped',DIM).grid(row=i+1,column=2,columnspan=2)
         self.scope=label(page,'',DIM,wraplength=550)
         if self.filters:
+            self.toggle_all.pack(side='left',padx=(12,0))
             self.scope.pack()
             for on,*_ in self.filters:
                 on.trace_add('write',self.update_scope)
@@ -206,8 +213,15 @@ class Comparison:
             self.canvas.yview_scroll(-int(e.delta/120)*4,'units')
         return 'break'
 
+    def toggle_affixes(self):
+        select=not all(on.get() for on,*_ in self.filters)
+        for on,*_ in self.filters:
+            if on.get()!=select:
+                on.set(select)
+
     def update_scope(self,*_):
         ids=[keys for on,keys,_,_ in self.filters if on.get()]
+        self.toggle_all.config(text='Deselect all' if len(ids)==len(self.filters) else 'Select all')
         if trade.compact_search(ids):
             sources={keys[0].partition('.')[0] for keys in ids}
             text=('Standard explicit rolls only' if sources=={'explicit'} else

@@ -279,6 +279,33 @@ Item Level: 82
 
 
     @patch.object(market,'remaining',return_value=0)
+    @patch.object(market,'check')
+    def test_toggle_affixes(self,check,remaining):
+        root=app.tk.Tk()
+        self.addCleanup(root.destroy)
+        root.withdraw()
+        with patch('sys.argv',['test','--smoke']):
+            view=app.App(root)
+            view.show(app.EXAMPLES[8],True)
+            view.market_button.invoke()
+            panel=view.comparison
+            self.assertGreater(len(panel.filters),1)
+            first,_,low,high=panel.filters[0]
+            high.insert(0,'99')
+            minimum=low.get()
+            first.set(False)
+            self.assertEqual(panel.toggle_all['text'],'Select all')
+            panel.toggle_all.invoke()
+            self.assertTrue(all(on.get() for on,*_ in panel.filters))
+            self.assertEqual(panel.toggle_all['text'],'Deselect all')
+            panel.toggle_all.invoke()
+            self.assertFalse(any(on.get() for on,*_ in panel.filters))
+            self.assertEqual(panel.toggle_all['text'],'Select all')
+            self.assertEqual((low.get(),high.get()),(minimum,'99'))
+            self.assertIn('item details only',panel.scope['text'])
+            check.assert_not_called()
+
+    @patch.object(market,'remaining',return_value=0)
     def test_preview_requires_click(self,remaining):
         root = app.tk.Tk()
         root.withdraw()

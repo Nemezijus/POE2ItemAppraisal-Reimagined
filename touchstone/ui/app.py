@@ -390,11 +390,13 @@ class App:
         if not self.item or route not in routes(self.item):
             return
         self.plans.open.clear()
-        from touchstone.appraisal.targets import targets
-        from touchstone.crafting.checkpoint import keys
-        options=targets(self.item)
-        self.session=Session(self.item,self.raw,route,self.plans.choices)
-        if options:self.session.choices['goal']=keys(options[self.plans.reference%len(options)])
+        from touchstone.crafting.checkpoint import selected_goal
+        choices=dict(self.plans.choices)
+        goal=selected_goal(self.item,self.plans.reference)
+        if goal:
+            choices['goal']=goal
+            if self.item.rarity=='Magic':choices['opening_goal']=goal
+        self.session=Session(self.item,self.raw,route,choices)
         self.session_view()
 
     def save_route(self):

@@ -60,7 +60,9 @@ class Jewellery(TestCase):
         self.assertEqual(opts['Premium'][0][0],'Preserved Collarbone')
         self.assertIn('open prefix',opts['Premium'][0][1])
 
-    def test_controls(self):
+    # Exercise optional life catalysts on the generic route without a six-roll reference.
+    @patch("touchstone.appraisal.targets.targets",return_value=[])
+    def test_controls(self,_targets):
         root=tk.Tk()
         self.addCleanup(root.destroy)
         root.withdraw()

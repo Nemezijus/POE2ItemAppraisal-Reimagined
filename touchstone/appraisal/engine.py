@@ -313,4 +313,4 @@ def parse(raw):
     premium={'physical attack','all elemental'}<=groups or {'increased armour','elemental mitigation'}<=groups or {'increased evasion','deflection'}<=groups
     return r.finish('Keep' if len(strong)==2 and min(m.tier for m in strong)==1 else 'Budget candidate',
                     summary+(' • preferred pair' if premium else ' • both slots useful'),
-                    f'Price-check first. Add {element} resistance if crafting.')
+                    'Price-check first. Choose a target before upgrading.')

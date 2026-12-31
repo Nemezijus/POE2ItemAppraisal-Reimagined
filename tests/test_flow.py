@@ -91,17 +91,54 @@ class Flow(TestCase):
         self.assertIn('131',[lo.get() for _,_,lo,_ in panel.filters])
         check.assert_not_called()
 
+    def test_gold_ring_target_controls_essence(self):
+        raw="""Item Class: Rings
+Rarity: Magic
+Flaring Gold Ring of the Phantom
+--------
+Item Level: 82
+--------
+{ Prefix Modifier "Flaring" (Tier: 1) }
+Adds 17 to 29 Physical Damage to Attacks
+{ Suffix Modifier "of the Phantom" (Tier: 1) }
++33 to Dexterity"""
+        a=self.a
+        a.show(raw)
+        a.select('Craft plans')
+        self.root.update()
+        for i,name in enumerate(('Thawing','Thawing','Grounding')):
+            if i:self.click(chr(8594))
+            view=a.output('View')
+            self.assertNotIn('Insulation',view)
+            self.assertIn('Greater Essence of '+name,view)
+            self.assertIn('Guaranteed T3',view)
+            self.assertIn('T1 target',view)
+        self.click('Start Premium')
+        self.assertEqual(a.session.blocks[0][0][0],'Greater Essence of Grounding')
+        with TemporaryDirectory() as d:
+            filename=Path(d)/'save.json'
+            a.session.save(filename)
+            self.assertEqual(Session.load(filename).blocks,a.session.blocks)
+
+    def test_no_matching_resistance(self):
+        from touchstone.crafting.plans import routes
+        goal=['P# to maximum life','P# to maximum mana','P#% increased energy shield',
+              'S# to strength','S# to intelligence','S#% to cold resistance']
+        for steps in routes(self.a.item,goal).values():
+            self.assertNotIn('Essence',str(steps))
+            self.assertEqual(steps[0][0],'Omen of Sinistral Coronation')
+
     def test_reassess(self):
         a=self.a
         self.click('Start Premium')
         self.paste(FIRST)
-        self.assertIn('Your selected target still fits',a.output('View'))
+        self.assertIn('The affix types match',a.output('View'))
         self.paste(SECOND)
         self.assertIn('Pivot available',a.output('View'))
         self.assertIn('Chaos resistance',a.output('View'))
         self.click('View alternative')
         self.click('Use target')
-        self.assertIn('Your selected target still fits',a.output('View'))
+        self.assertIn('The affix types match',a.output('View'))
         with TemporaryDirectory() as d:
             filename=Path(d)/'save.json'
             a.session.save(filename)

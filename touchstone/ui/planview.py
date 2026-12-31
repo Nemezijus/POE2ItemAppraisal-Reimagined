@@ -257,7 +257,8 @@ class PlanView:
         if s:
             self.follow(s,r)
         else:
-            opts=routes(r)
+            self.preview_goal=checkpoint.selected_goal(r,self.reference) if r and r.rarity=='Magic' else None
+            opts=routes(r,self.preview_goal)
             if not opts and not eligible(r):
                 self.line('No spend recommended' if r else 'Copy an item first','route')
                 self.line(self.app.brief['text'] if r and r.action=='Vendor' else r.reasons[-1] if r else 'Try the magic amulet or the endgame bow.','sub')
@@ -284,6 +285,8 @@ class PlanView:
                 self.line(title+'    ·    '+str(len(blocks))+(' step' if len(blocks)==1 else ' steps'),'hero')
                 self.line(prices.estimate(steps,self.rates),'money')
                 self.line('First    '+ '  →  '.join(n for n,_ in blocks[0]),'material')
+                if blocks[0][-1][1].startswith('Guaranteed T3'):
+                    self.line(blocks[0][-1][1],'caution')
                 warning=self.warning(steps)
                 tip='Stop after the first result and reassess.' if len(blocks)==1 else 'Finish with '+blocks[-1][-1][0]+'. Stop earlier on a weak roll.'
                 if r.recipe==pivots.RECIPE:
@@ -405,6 +408,9 @@ class PlanView:
                     if not option[0] and checkpoint.keys(option)!=s.choices.get('goal'):
                         def adopt():
                             s.choices['goal']=checkpoint.keys(option)
+                            if s.index==0 and s.origin.rarity=='Magic':
+                                s.choices['opening_goal']=s.choices['goal']
+                                s.rebuild()
                             self.reference=0
                             self.refresh()
                         controls.append(('Use target',adopt))
@@ -492,8 +498,9 @@ class PlanView:
                                lambda g=grade:self.choose('bone',g)) for grade in variants])
                 if name.startswith('Preserved'):
                     self.line('Ancient '+family+' removes rolls below modifier level 40. Compare the premium before switching.','detail')
-        if title=='Premium' and not done and any(n.endswith(' Catalyst') for n,_ in routes(r)['Premium']):
-            full=batches(routes(r)['Premium'])
+        if title=='Premium' and not done:
+            opening=s.choices.get('opening_goal') if s else self.preview_goal
+            full=batches(routes(r,opening)['Premium'])
             if i<=len(full) and any(n.endswith(' Catalyst') for n,_ in full[i-1]) and not (s and s.early):
                 active=any(n.endswith(' Catalyst') for n,_ in block)
                 self.buttons([('Skip catalysts' if active else 'Include life catalysts',lambda v=not active:self.choose('catalysts',v))])

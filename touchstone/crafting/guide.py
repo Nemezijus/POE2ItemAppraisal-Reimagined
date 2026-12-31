@@ -69,7 +69,6 @@ class Session:
         self.alert=''
         self.adaptive=r.recipe==pivots.RECIPE
         self.reserve=False
-        self.helmet=r.recipe=='ES helmet' and len(r.steps)==5
         self.rebuild()
 
     @property
@@ -91,9 +90,11 @@ class Session:
             self.adaptive and self.index>=2 and self.history[2][0].recipe==pivots.LAST)
 
     def rebuild(self):
-        paths=pivots.routes(self.origin,self.focus,self.reserve) if self.adaptive else routes(self.origin)
+        paths=pivots.routes(self.origin,self.focus,self.reserve) if self.adaptive else routes(self.origin,self.choices.get('opening_goal'))
         if self.adaptive and self.last_try:
             paths={k:paths['Budget']+pivots.ATTEMPT for k in paths}
+        self.helmet=(self.origin.recipe=='ES helmet' and len(self.origin.steps)==5
+                     and paths[self.route][0][0].startswith('Greater Essence'))
         self.options={name:selected(steps,self.choices) for name,steps in paths.items()}
         self.blocks=batches(self.options[self.route])
         if self.early:
@@ -137,6 +138,9 @@ class Session:
             return Advanced.restore(data)
         choices=data.get('choices',{})
         if not isinstance(choices,dict) or not isinstance(choices.get('catalysts',True),bool) or choices.get('bone','Preserved') not in ('Preserved','Ancient','Altered'):
+            raise ValueError()
+        goal=choices.get('opening_goal')
+        if goal is not None and (not isinstance(goal,list) or len(goal)!=6 or not all(isinstance(k,str) for k in goal)):
             raise ValueError()
         s=cls(appraise(items[0]),items[0],data['route'],choices)
         reserve=data.get('reserve',False)

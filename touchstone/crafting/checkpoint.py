@@ -9,6 +9,11 @@ def keys(option):
     return [key for key,_ in option[1]]
 
 
+def selected_goal(item,index):
+    options=targets.targets(item)
+    return keys(options[min(max(index,0),len(options)-1)]) if options else None
+
+
 def lines(item,option):
     existing={equipped.effect(m):m for m in item.mods}
     for key,(tier,_,_,desc) in option[1]:
@@ -82,7 +87,7 @@ def assess(session,warning,paused):
             reason=(f'Keep {equipped.label(swap[0])} instead of {equipped.label(swap[1])}.' if swap else
                     'Another observed combination keeps every current roll.')
         elif goal:
-            reason='Your selected target still fits.'
+            reason='The affix types match. Check the tiers separately.'
         else:
             reason='An observed combination keeps every current roll.'
     elif options:

@@ -198,13 +198,22 @@ def judge(r):
         return r.finish('Vendor',', '.join(f'T{m.tier} {m.group}' for m in mods)+'.','Below the combination target for '+r.recipe.lower()+'.')
     return r
 
-def upgrade(r):
+def upgrade(r,goal=None):
     groups={m.group for m in r.mods}
     tags={tag(g) for g in groups}
     if r.profile in ('Defence','Utility','Skill amulet','Attack ring','Block','Mobility','Attack gloves'):
         for g,n in [('fire','Insulation'),('cold','Thawing'),('lightning','Grounding')]:
-            if g not in groups:
-                return 'Greater Essence of '+n,1,'Add '+g+' resistance. Verify the suffix before continuing.'
+            key='S#% to '+g+' resistance'
+            if g in groups or (goal and key not in goal):
+                continue
+            desc=f'Guaranteed T3 {g} resistance (+31–35%).'
+            if goal:
+                from touchstone.appraisal.affixes import catalog
+                rows=catalog(equipped.pool_key(r)).get(key,())
+                tier=next((t for t,level,_,_ in rows if level<=r.level),None)
+                if tier and tier<3:
+                    desc+=f' Skip this path if you need the T{tier} target.'
+            return 'Greater Essence of '+n,1,desc
     if r.profile=='Caster' and 'spell' not in tags:
         return 'Greater Essence of Sorcery',0,'Add spell damage while preserving the original pair.'
     if r.profile=='Martial' and r.cls not in ('Traps','Talismans') and 'physical attack' not in groups and 'added physical' not in groups and 'hit' not in groups:
@@ -222,7 +231,7 @@ def bone_family(r):
         return 'Cranium'
     return 'Rib'
 
-def routes(r):
+def routes(r,goal=None):
     if r and r.recipe==pivots.LAST:
         return {'Budget':pivots.ATTEMPT}
     if r and r.recipe in (pivots.CHECK,pivots.STOP):
@@ -276,8 +285,8 @@ def routes(r):
             return {}
         if len(r.mods)==1:
             side=slots.index(0)
-            goal=equipped.guidance(r,['Prefix','Suffix'][side])
-            if goal:target[side]=goal.split(' · ',1)[1]
+            suggestion=equipped.guidance(r,['Prefix','Suffix'][side])
+            if suggestion:target[side]=suggestion.split(' · ',1)[1]
             msg='Fill the open '+['prefix','suffix'][side]+'. Aim for '+target[side]+'. Stop if the pair misses.'
             perfect=equipped.guidance(r,['Prefix','Suffix'][side],False,70)
             advice='Aim for '+perfect+'.' if perfect else 'Check for a strong compatible partner. Stop on a miss.'
@@ -286,7 +295,7 @@ def routes(r):
             return {}
         if r.recipe==pivots.RECIPE:
             return pivots.routes(r)
-        name,side,desc=upgrade(r)
+        name,side,desc=upgrade(r,goal)
         premium=[(name,desc)]
         if name=='Perfect Regal Orb':
             premium.insert(0,('Omen of Sinistral Coronation','Target a prefix. Confirm activation before using the Regal Orb.'))
@@ -297,8 +306,8 @@ def routes(r):
             premium.append(('Greater Exalted Orb','Only after a useful upgrade. Both sides are open. Look for '+target[0]+' or '+target[1]+'. Stop on a weak result.'))
             return two(budget,premium)
         slots[side]+=1
-        if r.recipe=='ES helmet' and len(r.steps)==5:
-            return two(budget,r.steps)
+        if r.recipe=='ES helmet' and len(r.steps)==5 and side==1:
+            return two(budget,premium+r.steps[1:])
     elif r.rarity=='Rare':
         if r.level<50 or max(slots)>3 or sum(slots)>=6 or len(r.mods)<3 or len([m for m in r.mods if m.strong and tag(m.group) in DATA['priorities'][r.profile]])<3:
             return {}
@@ -321,7 +330,7 @@ def routes(r):
         target[1]='critical chance or critical damage'
     if r.cls=='Amulets' and side==0 and 'spirit' not in groups:
         target[0]='Spirit. Keep high life or energy shield if it fits'
-    elif r.cls in ('Rings','Amulets') and side==0 and 'life' not in groups and not any('Quality' in s for s in r.core):
+    elif r.cls in ('Rings','Amulets') and side==0 and 'life' not in groups and (not goal or 'P# to maximum life' in goal) and not any('Quality' in s for s in r.core):
         premium.extend([('20 × Flesh Catalyst','Only from zero quality on the rare. Budget for 20 units. Stop at 20% life quality.'),
                         ('Omen of Catalysing Exaltation','Activate before using the Exalted Orb. It consumes quality to favour life without guaranteeing it.')])
         target[0]='maximum life'
@@ -329,14 +338,20 @@ def routes(r):
         target[0]={'Attack ring':'mana' if r.recipe=='Caster ring' else 'flat attack damage',
                    'Skill amulet':'spirit or energy shield','Utility':'flask utility',
                    'Attack gloves':'flat attack damage'}.get(r.profile,'a complementary defence')
-    if not any(n.endswith(' Catalyst') for n,_ in premium) and r.recipe!='ES helmet':
-        goal=equipped.guidance(r,['Prefix','Suffix'][side],True,50 if r.rarity=='Rare' else 35)
-        if goal:target[side]=goal.split(' · ',1)[1]
+    if not goal and not any(n.endswith(' Catalyst') for n,_ in premium) and r.recipe!='ES helmet':
+        suggestion=equipped.guidance(r,['Prefix','Suffix'][side],True,50 if r.rarity=='Rare' else 35)
+        if suggestion:target[side]=suggestion.split(' · ',1)[1]
+    if goal:
+        held={equipped.effect(m) for m in r.mods}
+        for index,letter in enumerate('PS'):
+            desired=[equipped.label(k) for k in goal if k.startswith(letter) and k not in held]
+            if desired:
+                target[index]=' or '.join(desired)
     if all(v<3 for v in slots):
         premium.append((['Omen of Sinistral Exaltation','Omen of Dextral Exaltation'][side],
                         'Activate immediately before the orb to force a '+['prefix','suffix'][side]+'.'))
     premium.append(('Greater Exalted Orb' if r.rarity=='Magic' else 'Perfect Exalted Orb',
-                    'Aim for '+target[side]+'. Copy after the roll.'))
+                    ('Look for ' if goal else 'Aim for ')+target[side]+'. Copy after the roll.'))
     if not budget:
         budget=[step for step in premium[:-1] if step[0] in ('Omen of Sinistral Exaltation','Omen of Dextral Exaltation')]
         budget.append(('Greater Exalted Orb','Only with the correct side forced by full slots or the omen. Aim for '+target[side]+'.'))
